@@ -179,6 +179,67 @@ const Library = () => {
           </div>
         </section>
 
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Subject Collections &amp; Periodicals">
+            <FacilityCards
+              items={[
+                {
+                  icon: BookOpen,
+                  title: 'Core Textbooks & Reference Works',
+                  description:
+                    'Course-aligned volumes across Science, Commerce, Management, Computer Applications, Humanities, and Languages.',
+                },
+                {
+                  icon: Archive,
+                  title: 'Newspapers, Journals & Magazines',
+                  description:
+                    'Daily newspapers and academic periodicals keep students updated on current affairs, business trends, and science.',
+                },
+                {
+                  icon: Search,
+                  title: 'Previous Question Papers & Syllabi',
+                  description:
+                    'University question banks and reference guides help students prepare systematically for semester examinations.',
+                },
+              ]}
+            />
+          </FacilitySection>
+        </div>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-xs sm:p-9">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">How to Use the Library</p>
+            <h2 className="mt-1 text-2xl font-bold text-[#153b2a]">Student Orientation &amp; Access Steps</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                step: '01',
+                title: 'Collect Library Card',
+                detail: 'New students register at the library counter after admission to receive their borrowing card.',
+              },
+              {
+                step: '02',
+                title: 'Search EASYLIB Catalogue',
+                detail: 'Locate textbooks, reference titles, or journals quickly using the EASYLIB ADVANCED MULTIUSER system.',
+              },
+              {
+                step: '03',
+                title: 'Borrow or Study On-Site',
+                detail: 'Check out books for home study or use the quiet reading hall, scanner, and British Council e-resources.',
+              },
+            ].map(({ step, title, detail }) => (
+              <div key={step} className="acad-card rounded-2xl border border-[#d6e6dc] bg-[#f7fbf8] p-5">
+                <span className="inline-flex rounded-full bg-[#177249] px-3 py-1 text-xs font-bold text-white">
+                  Step {step}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <div className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
           <FacilitySection title="Access & Booking Information">
             <FacilityCards

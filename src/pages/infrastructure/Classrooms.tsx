@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardList, FileText, Layers, Lightbulb, Monitor, Presentation, ScreenShare, Users, Wifi, Wind } from 'lucide-react';
+import { Accessibility, BookOpen, CheckCircle2, ClipboardList, FileText, Layers, Lightbulb, Monitor, Presentation, ScreenShare, Users, Wifi, Wind } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
@@ -101,6 +101,56 @@ const Classrooms = () => {
             />
           </FacilitySection>
         </div>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">Classroom Pedagogy</p>
+            <h2 className="mt-1 text-2xl font-bold text-[#153b2a]">How ICT &amp; Board Teaching Work Together</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { step: '01', title: 'Concept Explanation', detail: 'Faculty introduce core concepts and derivations step-by-step on green boards.' },
+              { step: '02', title: 'Visual Projection', detail: 'LCD projectors display diagrams, slides, case studies, and multimedia examples.' },
+              { step: '03', title: 'Shared Study Material', detail: 'Notes, assignments, and question banks are shared for structured revision.' },
+              { step: '04', title: 'Interactive Discussion', detail: 'Students ask questions, present topics, and collaborate in small groups.' },
+            ].map(({ step, title, detail }) => (
+              <div key={step} className="acad-card rounded-2xl border border-[#d6e6dc] bg-white p-5 shadow-2xs">
+                <span className="inline-flex rounded-full bg-[#ff8c00]/15 px-2.5 py-1 text-xs font-bold text-[#b85d00]">
+                  Stage {step}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="reveal-on-scroll acad-reveal grid gap-6 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-xs sm:grid-cols-2 sm:p-9">
+          <div className="flex items-start gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+              <Wind className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-lg font-bold text-[#153b2a]">Daylight, Ventilation &amp; Seating Comfort</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">
+                Large windows provide natural light and airflow across lecture rooms, while clear sightlines ensure every
+                student can follow board work and projected slides comfortably.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#ff8c00]/15 text-[#177249]">
+              <Accessibility className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-lg font-bold text-[#153b2a]">Campus Connectivity &amp; Accessibility</h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">
+                Lifts connect floors across the academic block, and campus Wi-Fi helps faculty and students access digital
+                references during classroom sessions.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <section className="reveal-on-scroll acad-reveal grid gap-5 rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
           <div className="sm:border-r sm:border-white/25 sm:pr-10">

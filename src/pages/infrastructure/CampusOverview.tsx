@@ -1,4 +1,4 @@
-import { Accessibility, BookOpen, BusFront, Car, Coffee, Eye, HeartHandshake, MapPin, Shield, ShieldCheck, TrainFront, TramFront, Trees, Users, Wifi } from 'lucide-react';
+import { Accessibility, BookOpen, BusFront, Car, CheckCircle2, Clock3, Coffee, Eye, FlaskConical, HeartHandshake, MapPin, Monitor, Shield, ShieldCheck, TrainFront, TramFront, Trees, Users, Wifi } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { CampusTourModal } from '@/components/CampusTourModal';
@@ -166,6 +166,70 @@ const CampusOverview = () => {
             />
           </FacilitySection>
         </div>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Specialized Academic Laboratories (11 Labs)">
+            <FacilityCards
+              items={[
+                {
+                  icon: FlaskConical,
+                  title: 'Physical Sciences Laboratories',
+                  description: 'Dedicated Physics and Chemistry laboratories equipped for undergraduate practicals and experiments.',
+                },
+                {
+                  icon: Trees,
+                  title: 'Life Sciences Laboratories',
+                  description: 'Botany, Zoology, Biotechnology, and Microbiology labs support microscopy, culturing, and specimen study.',
+                },
+                {
+                  icon: Monitor,
+                  title: 'Wi-Fi Computer Laboratories',
+                  description: 'Networked computer labs support programming, database work, data analytics, and project development.',
+                },
+                {
+                  icon: BookOpen,
+                  title: 'Practical Assessment Readiness',
+                  description: 'Structured lab schedules prepare students for Bengaluru City University practical examinations.',
+                },
+              ]}
+              columns="sm:grid-cols-2 lg:grid-cols-4"
+            />
+          </FacilitySection>
+        </div>
+
+        <section className="reveal-on-scroll acad-reveal grid gap-6 lg:grid-cols-2">
+          <div className="rounded-3xl border border-[#d6e6dc] border-l-4 border-l-[#ff8c00] bg-[#eff6f1] p-6 sm:p-8">
+            <div className="flex items-center gap-2.5 text-[#177249]">
+              <Clock3 className="size-5" aria-hidden="true" />
+              <h2 className="text-xl font-bold text-[#153b2a]">Campus &amp; Office Hours</h2>
+            </div>
+            <dl className="mt-4 divide-y divide-[#d6e6dc] rounded-2xl border border-[#d6e6dc] bg-white px-5">
+              <div className="flex flex-wrap justify-between gap-2 py-3 text-sm">
+                <dt className="font-bold text-[#153b2a]">Monday – Friday</dt>
+                <dd className="font-medium text-[#177249]">8:30 AM – 3:30 PM</dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-2 py-3 text-sm">
+                <dt className="font-bold text-[#153b2a]">Saturday</dt>
+                <dd className="font-medium text-[#177249]">8:30 AM – 12:30 PM</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-xs sm:p-8">
+            <h2 className="text-xl font-bold text-[#153b2a]">Visitor &amp; Campus Guidance</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#43534a]">
+              {[
+                'Parents and prospective students may enquire at the main administrative office during working hours.',
+                'Contact (+91) 80 2338 1734 / 2335 9474 before visiting for parking or group tours.',
+                'CCTV monitoring and reception guidance help visitors navigate campus blocks smoothly.',
+              ].map(point => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#177249]" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="reveal-on-scroll acad-reveal rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
           <div>

@@ -1,7 +1,7 @@
-import { Award, CalendarCheck, DoorOpen, GraduationCap, Mic2, Projector, Sparkles, Users, Volume2 } from 'lucide-react';
+import { Award, CalendarCheck, CheckCircle2, DoorOpen, GraduationCap, Mic2, Projector, Sparkles, Users, Volume2 } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
+import { FacilityCards, FacilityIntro, FacilitySection, FacilityStats } from './FacilityContent';
 
 const features = [
   { icon: Users, title: '800 Seats', description: 'The auditorium accommodates college-wide gatherings and larger audiences with a capacity of 800 seats.' },
@@ -153,6 +153,31 @@ const Auditorium = () => {
               </p>
             </div>
           </div>
+        </section>
+        <FacilityStats
+          title="Auditorium Capacity &amp; Setup"
+          items={[
+            { value: '800', label: 'Audience seats' },
+            { value: '1', label: 'Dedicated green room' },
+            { value: 'AV + Wi-Fi', label: 'Sound & projection' },
+          ]}
+        />
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] border-l-4 border-l-[#ff8c00] bg-white p-6 shadow-xs sm:p-9">
+          <h2 className="text-xl font-bold text-[#153b2a]">Auditorium Usage &amp; Event Guidelines</h2>
+          <p className="mt-1.5 text-sm text-[#43534a]">Shared practices for smooth academic and cultural programmes:</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[
+              'Reserve the hall and AV support in advance through the college office.',
+              'Coordinate stage setup and sound checks before programme start times.',
+              'Maintain seating discipline and keep aisles clear during assemblies.',
+            ].map(rule => (
+              <li key={rule} className="flex items-start gap-2.5 rounded-2xl border border-[#d6e6dc] bg-[#f7fbf8] p-4 text-sm text-[#43534a]">
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#177249]" aria-hidden="true" />
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </InfrastructureLayout>

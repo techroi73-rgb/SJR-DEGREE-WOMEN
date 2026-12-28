@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Eye, FlaskConical, Monitor, Presentation, ShieldCheck, Volume2, Wifi } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Eye, FlaskConical, HeartHandshake, Monitor, Presentation, ShieldCheck, Users, Volume2, Wifi } from 'lucide-react';
 import { CampusTourModal } from '@/components/CampusTourModal';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { Button } from '@/components/ui/button';
@@ -188,6 +188,68 @@ const InfrastructureHome = () => {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="reveal-on-scroll acad-reveal">
+          <div className="mb-6 max-w-2xl">
+            <div className="mb-2 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            <h2 className="text-2xl font-bold text-[#153b2a] sm:text-3xl">How Our Facilities Support Students</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                icon: BookOpen,
+                title: 'Academic Focus',
+                description:
+                  '22 classrooms, 11 laboratories, and a 30,000+ book library give students structured spaces for lectures, practicals, and independent study.',
+              },
+              {
+                icon: HeartHandshake,
+                title: 'Holistic Wellness & Culture',
+                description:
+                  'Indoor and outdoor sports, gymnasium, yoga training, and an 800-seat auditorium nurture physical fitness, creativity, and teamwork.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Safety & Daily Convenience',
+                description:
+                  'CCTV surveillance, lifts, an on-campus vegetarian canteen, and proximity to Rajajinagar Metro keep daily campus life safe and convenient.',
+              },
+            ].map(({ icon: Icon, title, description }) => (
+              <div key={title} className="acad-card rounded-2xl border border-[#d6e6dc] bg-white p-6 shadow-xs">
+                <span className="acad-icon grid size-11 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#43534a]">{description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
+          <div>
+            <h2 className="text-2xl font-bold">Plan a Campus Visit</h2>
+            <p className="mt-1.5 text-sm text-green-50/90">
+              Take an interactive virtual tour or contact the SJR College for Women office in Rajajinagar, Bengaluru.
+            </p>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3 sm:mt-0 sm:shrink-0">
+            <CampusTourModal>
+              {openModal => (
+                <Button onClick={openModal} className="bg-[#ff8c00] text-white hover:bg-[#e07b00]">
+                  <Eye className="mr-2 size-4" aria-hidden="true" />
+                  Take Virtual Tour
+                </Button>
+              )}
+            </CampusTourModal>
+            <Button asChild variant="outline" className="border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white">
+              <Link to="/contact">
+                <Users className="mr-2 size-4" aria-hidden="true" />
+                Contact Office
+              </Link>
+            </Button>
+          </div>
         </section>
       </div>
     </InfrastructureLayout>

@@ -155,6 +155,55 @@ const SportsFacilities = () => {
             <FacilityCards items={achievements} />
           </FacilitySection>
         </section>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-xs sm:p-9">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">Participation Pathway</p>
+            <h2 className="mt-1 text-2xl font-bold text-[#153b2a]">From Campus Practice to Championships</h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                step: '01',
+                title: 'Daily Fitness & Indoor Games',
+                detail: 'Students use the gymnasium, yoga sessions, table tennis, chess, and carrom facilities during free hours.',
+              },
+              {
+                step: '02',
+                title: 'Team Coaching & Trials',
+                detail: 'The Physical Education Director conducts structured drills and selection trials for Kabaddi, Throwball, Volleyball, and Badminton.',
+              },
+              {
+                step: '03',
+                title: 'Intercollegiate & State Meets',
+                detail: 'Selected athletes represent SJR College for Women at BCU intercollegiate, state, and All India Inter-University tournaments.',
+              },
+            ].map(({ step, title, detail }) => (
+              <div key={step} className="acad-card rounded-2xl border border-[#d6e6dc] bg-[#f7fbf8] p-5">
+                <span className="inline-flex rounded-full bg-[#177249] px-3 py-1 text-xs font-bold text-white">
+                  Stage {step}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">Department of Physical Education</p>
+            <h2 className="mt-1 text-2xl font-bold">Sports Equipment, Gymnasium &amp; Yoga Support</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-green-50/90">
+              Students interested in joining college teams, fitness conditioning, or yoga practice can register with the
+              Department of Physical Education and access sports rooms on campus.
+            </p>
+          </div>
+          <div className="mt-4 shrink-0 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 text-center sm:mt-0">
+            <p className="text-3xl font-extrabold text-[#ffcf80]">9+</p>
+            <p className="text-xs font-semibold text-green-50">Indoor &amp; Outdoor Disciplines</p>
+          </div>
+        </section>
       </div>
     </InfrastructureLayout>
   );

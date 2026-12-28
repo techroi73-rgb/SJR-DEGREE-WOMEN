@@ -1,4 +1,5 @@
-import { CheckCircle2, Clock3, Coffee, CookingPot, HeartHandshake, Salad, Sandwich, ShieldCheck, Soup, Sparkles, Utensils } from 'lucide-react';
+import { CheckCircle2, Clock3, Coffee, CookingPot, MapPin, Salad, Sandwich, ShieldCheck, Soup, Sparkles, Utensils, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import canteen from '@/assets/canteen-dining.jpg';
@@ -85,7 +86,7 @@ const Canteen = () => {
                     'Breakfast items, midday meals, and evening snacks are prepared fresh to suit everyday student schedules.',
                 },
                 {
-                  icon: HeartHandshake,
+                  icon: Users,
                   title: 'Support for Campus Programmes',
                   description:
                     'Alongside daily service, the canteen provides refreshment catering for college seminars, meetings, and events.',
@@ -129,6 +130,57 @@ const Canteen = () => {
               ))}
             </ul>
           </div>
+        </section>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Campus Dining Convenience">
+            <FacilityCards
+              items={[
+                {
+                  icon: Coffee,
+                  title: 'Break-Time Refreshments',
+                  description: 'Quick counter service for tea, coffee, juices, and light snacks between morning and afternoon lectures.',
+                },
+                {
+                  icon: Soup,
+                  title: 'Wholesome Midday Meals',
+                  description: 'Freshly cooked South Indian and North Indian vegetarian meal options available on campus.',
+                },
+                {
+                  icon: Salad,
+                  title: 'Dietary Consideration',
+                  description: 'Pure vegetarian preparation with provisions for special dietary needs upon request.',
+                },
+                {
+                  icon: CookingPot,
+                  title: 'College Event Catering',
+                  description: 'Supports departmental seminars, workshops, and campus events with organised refreshment arrangements.',
+                },
+              ]}
+              columns="sm:grid-cols-2 lg:grid-cols-4"
+            />
+          </FacilitySection>
+        </div>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-9">
+          <div className="flex items-start gap-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 text-[#ffcf80]">
+              <MapPin className="size-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-xl font-bold sm:text-2xl">Convenient On-Campus Access</h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-green-50/90">
+                Situated within the Rajajinagar campus, the canteen gives students and faculty a comfortable place to dine
+                without stepping outside college premises.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/infrastructure/campus-overview"
+            className="mt-4 inline-flex shrink-0 items-center justify-center rounded-xl bg-[#ff8c00] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#e07b00] sm:mt-0"
+          >
+            View Campus Overview
+          </Link>
         </section>
       </div>
     </InfrastructureLayout>
