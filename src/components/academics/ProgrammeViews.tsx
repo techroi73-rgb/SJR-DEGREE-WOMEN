@@ -103,7 +103,7 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
         aria-labelledby="programme-overview"
         className="about-animate-up grid items-stretch gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2"
       >
-        <div className="flex flex-col justify-between">
+        <div className="flex flex-col justify-between gap-5">
           <div>
             <div className="flex items-center gap-3">
               <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
@@ -113,9 +113,31 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
             </div>
             <p className="mt-4 leading-relaxed text-[#43534a]">{course.introduction}</p>
             <p className="mt-3 leading-relaxed text-[#43534a]">{course.overview}</p>
+
+            {course.skills.length > 0 && (
+              <div className="mt-5 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#177249]">
+                  Core Competencies &amp; Focus Areas
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {course.skills.map(skill => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-[#d6e6dc] bg-white px-3 py-1 text-xs font-semibold text-[#153b2a]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <p className="mt-4 rounded-xl border-l-4 border-l-[#ff8c00] bg-[#fff9f1] px-4 py-2.5 text-xs leading-relaxed text-[#43534a] sm:text-sm">
+              <strong className="text-[#153b2a]">Career &amp; Progression:</strong> {course.careers}
+            </p>
           </div>
 
-          <dl className="mt-6 grid gap-3 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4 text-sm sm:grid-cols-3">
+          <dl className="grid gap-3 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-[11px] font-bold uppercase text-[#177249]">Eligibility</dt>
               <dd className="mt-0.5 font-medium text-[#153b2a]">{course.eligibility}</dd>
