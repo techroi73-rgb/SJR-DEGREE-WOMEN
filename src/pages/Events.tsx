@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, Clock, MapPin, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, Clock, MapPin, X } from 'lucide-react';
 import { MediaCenterLayout } from '@/components/layout/MediaCenterLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
@@ -107,73 +107,73 @@ const Events = () => {
   return (
     <MediaCenterLayout page="events" showRelated={false}>
       <section aria-labelledby="events-section-heading">
-        <div className="mb-8 text-center">
-          <h2 id="events-section-heading" className="text-3xl font-bold text-[#153b2a] sm:text-4xl">
-            Events
+        <div className="mb-9 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#ff8c00]/30 bg-[#fff7eb] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#cc6d00]">
+            <span className="size-1.5 rounded-full bg-[#177249]" aria-hidden="true" />
+            Campus Schedule
+          </span>
+          <h2 id="events-section-heading" className="mt-2.5 text-3xl font-extrabold text-[#177249] sm:text-4xl">
+            Upcoming <span className="text-[#ff8c00]">Events</span>
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#52645a]">
             Stay tuned for our events, celebrations, and academic activities arranged in date and month-wise order.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-2">
           {eventsList.map(event => (
             <article
               key={event.id}
-              className="acad-card group flex flex-col overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-xs"
+              className="acad-card group flex flex-col overflow-hidden rounded-2xl border border-[#d6e6dc] border-l-4 border-l-[#177249] bg-white shadow-xs sm:flex-row"
             >
-              <div className="aspect-[16/10] overflow-hidden bg-[#edf5ef]">
+              <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-[#edf5ef] sm:aspect-auto sm:w-52">
                 <img
                   src={event.image}
                   alt={event.alt}
                   loading="lazy"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
+                <div className="absolute left-3 top-3 rounded-xl border border-white/25 bg-[#153b2a]/90 px-3 py-1.5 text-xs font-bold text-white shadow-md backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays className="size-3.5 text-[#ffcf80]" aria-hidden="true" />
+                    {event.dateLabel}
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-[#edf5ef] px-2.5 py-1 font-bold text-[#177249]">
-                      <CalendarDays className="size-3.5" aria-hidden="true" />
-                      {event.dateLabel}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full border border-[#ff8c00]/35 bg-[#fff7eb] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#b85d00]">
+                      {event.category}
                     </span>
-                    <span className="font-semibold text-[#52645a]">{event.time}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#52645a]">
+                      <Clock className="size-3.5 text-[#177249]" aria-hidden="true" />
+                      {event.time}
+                    </span>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-bold leading-snug text-[#153b2a]">
+                  <h3 className="mt-2.5 text-lg font-bold leading-snug text-[#153b2a] transition-colors group-hover:text-[#177249]">
                     {event.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#43534a]">
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#43534a]">
                     {event.summary}
                   </p>
                 </div>
 
-                <div className="mt-4">
-                  <ul className="space-y-1.5 border-t border-[#e8efe9] pt-3 text-xs text-[#52645a]">
-                    <li className="flex items-center gap-2">
-                      <CalendarDays className="size-3.5 shrink-0 text-[#177249]" aria-hidden="true" />
-                      <span><strong className="text-[#153b2a]">Date:</strong> {event.dateLabel}</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Clock className="size-3.5 shrink-0 text-[#177249]" aria-hidden="true" />
-                      <span><strong className="text-[#153b2a]">Time:</strong> {event.time}</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <MapPin className="size-3.5 shrink-0 text-[#ff8c00]" aria-hidden="true" />
-                      <span><strong className="text-[#153b2a]">Venue:</strong> {event.venue}</span>
-                    </li>
-                  </ul>
-
-                  <div className="mt-4 border-t border-[#e8efe9] pt-3 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedEvent(event)}
-                      className="text-sm font-bold text-[#177249] transition-colors hover:text-[#ff8c00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8c00]"
-                    >
-                      Details
-                    </button>
-                  </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8efe9] pt-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52645a]">
+                    <MapPin className="size-3.5 shrink-0 text-[#ff8c00]" aria-hidden="true" />
+                    {event.venue}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEvent(event)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#edf5ef] px-3 py-1.5 text-xs font-bold text-[#177249] transition-colors hover:bg-[#177249] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8c00]"
+                  >
+                    View Details
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </article>
