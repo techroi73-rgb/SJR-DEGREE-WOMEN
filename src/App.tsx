@@ -93,7 +93,9 @@ const PlacementPhotos = lazy(() => import("./pages/placements/PlacementPhotos"))
 const StudentServicesPage = lazy(() => import("./pages/student-services/StudentServicesPage").then(m => ({ default: m.StudentServicesPage })));
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Events = lazy(() => import("./pages/Events"));
+const EventDetail = lazy(() => import("./pages/EventDetail"));
 const News = lazy(() => import("./pages/News"));
+const NewsDetail = lazy(() => import("./pages/NewsDetail"));
 const Videos = lazy(() => import("./pages/Videos"));
 const NaacIqac = lazy(() => import("./pages/NaacIqac"));
 const DisclosurePage = lazy(() => import("./pages/mandatory-disclosure/DisclosurePage").then(m => ({ default: m.DisclosurePage })));
@@ -262,7 +264,9 @@ const App = () => {
             
             {/* Media Center Routes */}
             <Route path={mediaCenterPages.events.href} element={<Events />} />
+            <Route path="/events/:id" element={<EventDetail />} />
             <Route path={mediaCenterPages.news.href} element={<News />} />
+            <Route path="/news/:id" element={<NewsDetail />} />
             <Route path={mediaCenterPages.gallery.href} element={<Gallery />} />
             <Route path={mediaCenterPages.video.href} element={<Videos />} />
 
