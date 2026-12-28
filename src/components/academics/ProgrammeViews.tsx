@@ -104,37 +104,15 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
         className="about-animate-up grid items-stretch gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2"
       >
         <div className="flex flex-col justify-between gap-5">
-          <div>
+          <div className="space-y-3.5">
             <div className="flex items-center gap-3">
               <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
               <h2 id="programme-overview" className="text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
                 Overview
               </h2>
             </div>
-            <p className="mt-4 leading-relaxed text-[#43534a]">{course.introduction}</p>
-            <p className="mt-3 leading-relaxed text-[#43534a]">{course.overview}</p>
-
-            {course.skills.length > 0 && (
-              <div className="mt-5 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#177249]">
-                  Core Competencies &amp; Focus Areas
-                </p>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  {course.skills.map(skill => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-[#d6e6dc] bg-white px-3 py-1 text-xs font-semibold text-[#153b2a]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <p className="mt-4 rounded-xl border-l-4 border-l-[#ff8c00] bg-[#fff9f1] px-4 py-2.5 text-xs leading-relaxed text-[#43534a] sm:text-sm">
-              <strong className="text-[#153b2a]">Career &amp; Progression:</strong> {course.careers}
-            </p>
+            <p className="leading-relaxed text-[#43534a]">{course.introduction}</p>
+            <p className="leading-relaxed text-[#43534a]">{course.overview}</p>
           </div>
 
           <dl className="grid gap-3 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4 text-sm sm:grid-cols-3">
@@ -154,24 +132,24 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
         </div>
 
         {/* Right: Dark Green Key Features Panel */}
-        <div className="flex flex-col justify-between rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-md sm:p-7">
+        <div className="flex flex-col justify-between gap-4 rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-md sm:p-7">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">{keyFeaturesMeta.subtitle}</p>
             <h3 className="mt-1 text-2xl font-bold">Key Features</h3>
-            <ul className="mt-5 space-y-3.5">
-              {keyFeaturesMeta.features.map(({ icon: Icon, title, detail }) => (
-                <li key={title} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-white">{title}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-green-50/90">{detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
+          <ul className="flex flex-1 flex-col justify-between gap-3">
+            {keyFeaturesMeta.features.map(({ icon: Icon, title, detail }) => (
+              <li key={title} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-white">{title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-green-50/90">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Subject Combinations (rendered inside Overview when present so all course pages have the exact same sections) */}
