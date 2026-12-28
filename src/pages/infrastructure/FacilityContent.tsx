@@ -2,22 +2,43 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 interface FacilityIntroProps {
+  eyebrow?: string;
   title: string;
   photo?: string;
   alt?: string;
+  highlights?: readonly string[];
   children: ReactNode;
 }
 
-export const FacilityIntro = ({ title, photo, alt, children }: FacilityIntroProps) => (
+export const FacilityIntro = ({ eyebrow, title, photo, alt, highlights, children }: FacilityIntroProps) => (
   <section
     className={`about-animate-up overflow-hidden rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] shadow-sm ${
       photo ? 'grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''
     }`}
   >
-    <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
-      <div className="mb-3 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
-      <h2 className="text-2xl font-bold leading-tight text-[#153b2a] sm:text-3xl lg:text-4xl">{title}</h2>
-      <div className="mt-4 space-y-3 leading-relaxed text-[#43534a]">{children}</div>
+    <div className="flex flex-col justify-between gap-5 p-6 sm:p-8 lg:p-10">
+      <div>
+        {eyebrow ? (
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#d6e6dc] bg-[#e9f4ee] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1f6241]">
+            <span className="size-1.5 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            {eyebrow}
+          </span>
+        ) : (
+          <div className="mb-3 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+        )}
+        <h2 className="mt-3 text-2xl font-bold leading-tight text-[#153b2a] sm:text-3xl lg:text-4xl">{title}</h2>
+        <div className="mt-4 space-y-3 leading-relaxed text-[#43534a]">{children}</div>
+      </div>
+      {highlights && highlights.length > 0 && (
+        <ul className="grid gap-2.5 rounded-2xl border border-[#d6e6dc] bg-white/85 p-4 sm:grid-cols-2">
+          {highlights.map((item) => (
+            <li key={item} className="flex items-start gap-2 text-xs font-medium leading-snug text-[#1e3d2e] sm:text-sm">
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
     {photo && (
       <div className="group overflow-hidden bg-[#f8fbf8]">

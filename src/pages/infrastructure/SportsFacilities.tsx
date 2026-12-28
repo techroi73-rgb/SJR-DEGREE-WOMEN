@@ -1,4 +1,4 @@
-import { CircleDot, Crown, Dumbbell, Hand, HeartHandshake, Medal, Target, Trophy, Users } from 'lucide-react';
+import { Award, Calendar, CircleDot, Crown, Dumbbell, Hand, HeartHandshake, Medal, ShieldCheck, Target, Trophy, Users } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
@@ -50,9 +50,16 @@ const SportsFacilities = () => {
     <InfrastructureLayout pageTitle="Sports Facilities" showRelated={false}>
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <FacilityIntro
+          eyebrow="Athletics, Fitness & Yoga"
           title="Sports in Holistic Education"
           photo="/images/submitted-infra/sports-1.webp"
           alt="Students participating in sports at SJR College for Women"
+          highlights={[
+            'Indoor: TT, Chess, Carrom, Gym & Yoga',
+            'Outdoor: Kabaddi, Throwball, Volleyball, Badminton',
+            'Guided by Physical Education Director',
+            'Intercollegiate & national-level participation',
+          ]}
         >
           <p>
             Outdoor and indoor sports, fitness training, and yoga give students different ways to stay active. Regular
@@ -112,6 +119,33 @@ const SportsFacilities = () => {
                 </li>
               ))}
             </ul>
+          </FacilitySection>
+        </div>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Training, Fitness &amp; Tournament Support">
+            <FacilityCards
+              items={[
+                {
+                  icon: ShieldCheck,
+                  title: 'Physical Education Mentorship',
+                  description:
+                    'Students receive structured coaching, fitness guidance, and safety supervision from the Physical Education Director.',
+                },
+                {
+                  icon: Calendar,
+                  title: 'Annual Sports Meet & Trials',
+                  description:
+                    'Regular practice sessions and campus selection trials prepare students for university and state-level tournaments.',
+                },
+                {
+                  icon: Award,
+                  title: 'Holistic Wellness & Team Spirit',
+                  description:
+                    'Combining team sports with gymnasium conditioning and yoga builds endurance, leadership, and camaraderie.',
+                },
+              ]}
+            />
           </FacilitySection>
         </div>
 

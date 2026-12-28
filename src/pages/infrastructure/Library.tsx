@@ -1,4 +1,4 @@
-import { Archive, BookCopy, BookOpen, Calendar, Clock, Database, HelpCircle, Monitor, Search, Users, Wifi } from 'lucide-react';
+import { Archive, BookCopy, BookOpen, Calendar, CheckCircle2, Clock, Database, FileText, HelpCircle, Monitor, Search, ShieldCheck, Users, Wifi } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection, FacilityStats } from './FacilityContent';
@@ -39,9 +39,16 @@ const Library = () => {
     <InfrastructureLayout pageTitle="Library" showRelated={false}>
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <FacilityIntro
+          eyebrow="Central Library & Digital Resource Centre"
           title="A Place to Read, Study, and Research"
           photo="/images/submitted-infra/library-3.webp"
           alt="Students reading beside bookshelves in the library"
+          highlights={[
+            '30,000+ books across 12,000 titles',
+            '6,500 reference books & journals',
+            'EASYLIB ADVANCED MULTIUSER catalogue',
+            'British Council Library & SC/ST Book Bank',
+          ]}
         >
           <p>The library supports students and faculty with print and digital collections, a reference hall, and space for independent study.</p>
           <p>Staff can help readers find material and use the EASYLIB ADVANCED MULTIUSER catalogue and lending services.</p>
@@ -118,6 +125,59 @@ const Library = () => {
             <FacilityCards items={services} columns="sm:grid-cols-2" />
           </FacilitySection>
         </div>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Membership &amp; Borrowing Guidelines">
+            <FacilityCards
+              items={[
+                {
+                  icon: CheckCircle2,
+                  title: 'Student & Faculty Library Cards',
+                  description:
+                    'Registered students and faculty members receive library cards to borrow textbooks and general reading books for home study.',
+                },
+                {
+                  icon: BookCopy,
+                  title: 'SC/ST Book Bank Support',
+                  description:
+                    'A dedicated SC/ST book bank provides semester-long access to core prescribed textbooks for eligible students.',
+                },
+                {
+                  icon: ShieldCheck,
+                  title: 'Reference & Periodicals Etiquette',
+                  description:
+                    'Reference volumes, dictionaries, encyclopedias, newspapers, and current journals are consulted inside the quiet reading hall.',
+                },
+              ]}
+            />
+          </FacilitySection>
+        </div>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:p-9">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">Digital &amp; Research Access</p>
+              <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Integrated Print &amp; E-Resource Support</h2>
+              <p className="mt-2 text-sm leading-relaxed text-green-50/90 sm:text-base">
+                Students and faculty combine traditional print collections with EASYLIB catalogue search, internet-connected
+                terminals, scanner facilities, and British Council Library access for academic assignments and project work.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                { icon: Search, label: 'EASYLIB Multiuser Catalogue' },
+                { icon: Database, label: 'British Council Library' },
+                { icon: Monitor, label: 'Internet & Scanner Access' },
+                { icon: FileText, label: 'Question Banks & Journals' },
+              ].map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-semibold">
+                  <Icon className="size-4 shrink-0 text-[#ffcf80]" aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <div className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
           <FacilitySection title="Access & Booking Information">

@@ -1,4 +1,4 @@
-import { BusFront, Car, Coffee, Eye, MapPin, Shield, TrainFront, TramFront, Trees, Users, Wifi } from 'lucide-react';
+import { Accessibility, BookOpen, BusFront, Car, Coffee, Eye, HeartHandshake, MapPin, Shield, ShieldCheck, TrainFront, TramFront, Trees, Users, Wifi } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { CampusTourModal } from '@/components/CampusTourModal';
@@ -38,7 +38,16 @@ const CampusOverview = () => {
   return (
     <InfrastructureLayout pageTitle="Campus Overview">
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <FacilityIntro title="A Campus That Inspires">
+        <FacilityIntro
+          eyebrow="Rajajinagar Campus · Bengaluru"
+          title="A Campus That Inspires"
+          highlights={[
+            '22 lecture rooms & 11 specialized labs',
+            'Central Library with 30,000+ books',
+            '800-seat auditorium & indoor/outdoor sports',
+            'Close to Metro, bus & city rail hubs',
+          ]}
+        >
           <p>
             Located at 1/D, 59th &apos;C&apos; Cross Rd, IV &apos;M&apos; Block, Gopalapura, Rajajinagar, Bengaluru, the
             campus brings classrooms, laboratories, a library, and spaces for recreation within easy reach of one another.
@@ -125,6 +134,36 @@ const CampusOverview = () => {
               rest of the city.
             </p>
             <FacilityCards items={connections} />
+          </FacilitySection>
+        </div>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Student Amenities &amp; Campus Support">
+            <FacilityCards
+              items={[
+                {
+                  icon: ShieldCheck,
+                  title: 'Safe & Monitored Campus',
+                  description: 'CCTV surveillance across entrances, corridors, classrooms, and the library supports a secure learning environment.',
+                },
+                {
+                  icon: Accessibility,
+                  title: 'Barrier-Free Movement',
+                  description: 'Lifts and thoughtfully planned walkways make academic blocks, labs, and offices easy to reach.',
+                },
+                {
+                  icon: HeartHandshake,
+                  title: 'Student-Friendly Common Spaces',
+                  description: 'Dedicated reading rooms, canteen seating, and landscaped corners encourage both study and peer interaction.',
+                },
+                {
+                  icon: BookOpen,
+                  title: 'Coordinated Academic Blocks',
+                  description: 'Close proximity between 22 classrooms, 11 laboratories, and the central library saves transition time between sessions.',
+                },
+              ]}
+              columns="sm:grid-cols-2 lg:grid-cols-4"
+            />
           </FacilitySection>
         </div>
 

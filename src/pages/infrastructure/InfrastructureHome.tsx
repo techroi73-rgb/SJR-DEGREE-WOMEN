@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Eye, Presentation, Volume2 } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Eye, FlaskConical, Monitor, Presentation, ShieldCheck, Volume2, Wifi } from 'lucide-react';
 import { CampusTourModal } from '@/components/CampusTourModal';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { Button } from '@/components/ui/button';
@@ -147,6 +147,48 @@ const InfrastructureHome = () => {
             { value: '12,000', label: 'Library titles' },
           ]}
         />
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
+          <div className="mb-6 max-w-2xl">
+            <div className="mb-2 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            <h2 className="text-2xl font-bold text-[#153b2a] sm:text-3xl">Campus Support &amp; Academic Infrastructure</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">
+              Supporting amenities across the Rajajinagar campus ensure safe, connected, and practical learning every day.
+            </p>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Monitor,
+                title: 'Computing & Wi-Fi',
+                description: 'Internet-enabled computer laboratories and campus Wi-Fi support coursework and digital research.',
+              },
+              {
+                icon: FlaskConical,
+                title: '11 Specialized Labs',
+                description: 'Dedicated science and computing laboratories support hands-on experiments and practical examinations.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'CCTV & Accessibility',
+                description: 'Monitored campus corridors, lifts, and barrier-free access support safe daily movement.',
+              },
+              {
+                icon: Wifi,
+                title: 'EASYLIB & E-Resources',
+                description: 'Automated library catalogue and British Council Library access complement classroom study.',
+              },
+            ].map(({ icon: Icon, title, description }) => (
+              <li key={title} className="acad-card rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white p-5 shadow-xs">
+                <span className="acad-icon grid size-10 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </InfrastructureLayout>
   );

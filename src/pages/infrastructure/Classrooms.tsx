@@ -1,4 +1,4 @@
-import { BookOpen, Lightbulb, Monitor, Presentation, ScreenShare, Users, Wifi, Wind } from 'lucide-react';
+import { BookOpen, ClipboardList, FileText, Layers, Lightbulb, Monitor, Presentation, ScreenShare, Users, Wifi, Wind } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
@@ -27,9 +27,16 @@ const Classrooms = () => {
     <InfrastructureLayout pageTitle="Classrooms" showRelated={false}>
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <FacilityIntro
+          eyebrow="Academic Learning Spaces"
           title="Technology-Enhanced Learning Spaces"
           photo="/images/submitted-infra/classroom-3.webp"
           alt="Faculty member teaching students in a college classroom"
+          highlights={[
+            '22 well-ventilated lecture rooms',
+            'LCD projection & green boards',
+            'Campus Wi-Fi for digital resources',
+            'Supports lectures & group discussions',
+          ]}
         >
           <p>
             Classrooms pair familiar board-based teaching with LCD projection and digital resources. Faculty can work
@@ -65,6 +72,33 @@ const Classrooms = () => {
         <div className="reveal-on-scroll acad-reveal">
           <FacilitySection title="Classroom Features">
             <FacilityCards items={features} columns="sm:grid-cols-2 lg:grid-cols-4" />
+          </FacilitySection>
+        </div>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Teaching &amp; Learning Support">
+            <FacilityCards
+              items={[
+                {
+                  icon: ClipboardList,
+                  title: 'Structured Academic Delivery',
+                  description:
+                    'Each classroom supports scheduled theory lectures, problem-solving walkthroughs, and department-wise mentoring.',
+                },
+                {
+                  icon: FileText,
+                  title: 'Shared Notes & Question Banks',
+                  description:
+                    'Faculty supplement classroom instruction with printed handouts, digital notes, assignments, and university question banks.',
+                },
+                {
+                  icon: Layers,
+                  title: 'Seminars & Group Activities',
+                  description:
+                    'Flexible classroom interaction encourages student presentations, peer discussions, and collaborative project reviews.',
+                },
+              ]}
+            />
           </FacilitySection>
         </div>
 
