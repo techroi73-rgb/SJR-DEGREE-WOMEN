@@ -28,7 +28,7 @@ const NewsDetail = () => {
   const otherStories = newsStories.filter(item => item.id !== story.id).slice(0, 3);
 
   return (
-    <MediaCenterLayout page="news" showRelated={false}>
+    <MediaCenterLayout page="news" titleOverride={story.title} showRelated={false}>
       <div className="mx-auto max-w-4xl space-y-10">
         <div>
           <Link
@@ -50,9 +50,6 @@ const NewsDetail = () => {
               <Tag className="size-3.5" aria-hidden="true" />
               {story.category}
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[#153b2a] sm:text-3xl">
-              {story.title}
-            </h2>
 
             <div className="mt-4 flex flex-wrap gap-4 border-y border-[#e8efe9] py-3 text-sm text-[#52645a]">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#153b2a]">

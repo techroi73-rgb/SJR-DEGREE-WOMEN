@@ -7,24 +7,26 @@ import { SectionPageLayout } from './SectionPageLayout';
 
 interface MediaCenterLayoutProps {
   page: keyof typeof mediaCenterPages;
+  titleOverride?: string;
   previewNote?: string;
   showRelated?: boolean;
   children: ReactNode;
 }
 
-export const MediaCenterLayout = ({ page, previewNote, showRelated = true, children }: MediaCenterLayoutProps) => {
+export const MediaCenterLayout = ({ page, titleOverride, previewNote, showRelated = true, children }: MediaCenterLayoutProps) => {
   const { label, href } = mediaCenterPages[page];
+  const heroTitle = titleOverride || label;
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${label} | ${instituteName}`;
+    document.title = `${heroTitle} | ${instituteName}`;
     return () => { document.title = previousTitle; };
-  }, [label]);
+  }, [heroTitle]);
 
   return (
     <SectionPageLayout
-      pageTitle={label}
-      breadcrumbPath={label}
+      pageTitle={heroTitle}
+      breadcrumbPath={titleOverride ? [label, titleOverride] : label}
       section={{ label: 'Media Center', href: mediaCenterPages.events.href }}
       showFloatingApply={false}
       brandedBreadcrumb
