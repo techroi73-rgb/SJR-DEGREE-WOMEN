@@ -1,6 +1,6 @@
-import { CircleDot, Crown, Dumbbell, Hand, Medal, Target, Trophy, Users } from 'lucide-react';
+import { CircleDot, Crown, Dumbbell, Hand, HeartHandshake, Medal, Target, Trophy, Users } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
-import tableTennis from '@/assets/sjr-table-tennis.jpg';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
 
 const indoorFacilities = [
@@ -8,6 +8,7 @@ const indoorFacilities = [
   { icon: Crown, title: 'Chess', description: 'Students develop strategy through practice and can take part in competitive play.' },
   { icon: Target, title: 'Carrom', description: 'The indoor games facilities include space for carrom.' },
   { icon: Dumbbell, title: 'Gymnasium', description: 'Students can train with guidance from the Physical Education Director.' },
+  { icon: HeartHandshake, title: 'Yoga', description: 'Regular yoga training supports flexibility, focus, stress management, and holistic well-being.' },
 ];
 
 const outdoorFacilities = [
@@ -18,30 +19,111 @@ const outdoorFacilities = [
 ];
 
 const achievements = [
-  { icon: Medal, title: 'Athletics', description: 'Nandhan S. placed second in men’s triple jump at the Bengaluru City University intercollegiate athletics meet.' },
-  { icon: Crown, title: 'Chess', description: 'Meghana M. placed third at the intercollegiate chess tournament and represented Bengaluru City University at the South Zone tournament.' },
-  { icon: Trophy, title: 'Judo', description: 'Uday Kumar and Yuvaraj placed third in their respective weight classes at the intercollegiate judo tournament.' },
+  {
+    icon: Trophy,
+    title: 'Judo',
+    description: 'Divya J (II B.Com) secured Gold Medal in BCU Intercollegiate Judo Competition and represented All India Inter-University at Bhopal, Madhya Pradesh.',
+  },
+  {
+    icon: Medal,
+    title: 'Boxing',
+    description: 'Divya J (II B.Com) and Divya A R (III BBA) both secured Gold Medal in Tamil Nadu State Level Boxing Invitation Tournament.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Yoga',
+    description: 'Pallavi (II BBA) secured 2nd place in Intercollegiate Men & Women Yoga Competition and represented All India Inter-University at S-VYASA, Bengaluru.',
+  },
 ];
 
-const SportsFacilities = () => (
-  <InfrastructureLayout pageTitle="Sports Facilities" showRelated={false}>
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:space-y-16 sm:py-14">
-      <FacilityIntro title="Sports in Holistic Education" photo={tableTennis} alt="Students playing table tennis at the college">
-        <p>Indoor games, outdoor team sports, and fitness training give students different ways to stay active. Regular practice builds discipline and confidence, while team play gives students opportunities to lead and work together.</p>
-      </FacilityIntro>
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-7">
-        <FacilitySection title="Indoor Facilities"><FacilityCards items={indoorFacilities} columns="sm:grid-cols-2" /></FacilitySection>
-        <FacilitySection title="Outdoor Facilities"><FacilityCards items={outdoorFacilities} columns="sm:grid-cols-2" /></FacilitySection>
+const sportsGallery = [
+  { src: '/images/gallery-drive/sports-1.webp', caption: 'Throwball team match on campus ground' },
+  { src: '/images/gallery-drive/sports-2.webp', caption: 'Outdoor intercollegiate sports practice' },
+  { src: '/images/gallery-drive/sports-3.webp', caption: 'College gymnasium cardio equipment' },
+  { src: '/images/submitted-infra/sports-2.webp', caption: 'Indoor chess & gymnasium hall' },
+];
+
+const SportsFacilities = () => {
+  useScrollReveal();
+
+  return (
+    <InfrastructureLayout pageTitle="Sports Facilities" showRelated={false}>
+      <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <FacilityIntro
+          title="Sports in Holistic Education"
+          photo="/images/submitted-infra/sports-1.webp"
+          alt="Students participating in sports at SJR College for Women"
+        >
+          <p>
+            Outdoor and indoor sports, fitness training, and yoga give students different ways to stay active. Regular
+            practice builds discipline and confidence, while team play gives students opportunities to lead and work together.
+          </p>
+        </FacilityIntro>
+
+        {/* 4-Photo Sports & Gymnasium Showcase */}
+        <section className="reveal-on-scroll acad-reveal">
+          <div className="mb-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">Grounds &amp; Gymnasium</p>
+            <h2 className="text-2xl font-bold text-[#153b2a] sm:text-3xl">Sports &amp; Fitness in Action</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {sportsGallery.map(({ src, caption }) => (
+              <figure key={src} className="acad-card group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-xs">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={src}
+                    alt={caption}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="border-t-2 border-[#ff8c00] px-4 py-2.5 text-xs font-semibold text-[#153b2a]">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <div className="reveal-on-scroll acad-reveal space-y-12">
+          <FacilitySection title="Indoor Facilities">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {indoorFacilities.map(({ icon: Icon, title, description }) => (
+                <li key={title} className="acad-card flex h-full flex-col rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white p-5 shadow-xs">
+                  <span className="acad-icon grid size-10 shrink-0 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3 font-bold leading-snug text-[#153b2a]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{description}</p>
+                </li>
+              ))}
+            </ul>
+          </FacilitySection>
+
+          <FacilitySection title="Outdoor Facilities">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {outdoorFacilities.map(({ icon: Icon, title, description }) => (
+                <li key={title} className="acad-card flex h-full flex-col rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#ff8c00] bg-white p-5 shadow-xs">
+                  <span className="acad-icon grid size-10 shrink-0 place-items-center rounded-xl bg-[#ff8c00]/15 text-[#177249]">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3 font-bold leading-snug text-[#153b2a]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{description}</p>
+                </li>
+              ))}
+            </ul>
+          </FacilitySection>
+        </div>
+
+        <section className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
+          <FacilitySection title="Sports Achievements at a Glance">
+            <p className="mb-5 text-sm font-medium text-[#43534a]">Selected results from the 2025–26 college annual report.</p>
+            <FacilityCards items={achievements} />
+          </FacilitySection>
+        </section>
       </div>
-      <section className="rounded-2xl bg-[#177249]/5 p-5 sm:p-8">
-        <FacilitySection title="Sports Achievements at a Glance">
-          <p className="mb-4 text-neutral-700">Selected results from the 2022–23 college annual report.</p>
-          <FacilityCards items={achievements} />
-          <a className="mt-5 inline-block text-sm font-semibold text-[#177249] underline underline-offset-4 hover:decoration-[#ff8c00]" href="https://sjrc.edu.in/wp-content/uploads/2024/02/SJRC-Annual-Report-2022-23.pdf" target="_blank" rel="noopener noreferrer">College Annual Report (PDF)</a>
-        </FacilitySection>
-      </section>
-    </div>
-  </InfrastructureLayout>
-);
+    </InfrastructureLayout>
+  );
+};
 
 export default SportsFacilities;

@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Textarea } from '../../components/ui/textarea';
 import { Button } from '../../components/ui/button';
 import { useToast } from '../../hooks/use-toast';
-import { GraduationCap, User, BookOpen, Upload, FileCheck, AlertCircle } from 'lucide-react';
+import { GraduationCap, User, BookOpen, Upload, FileCheck, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 const OnlineApplication = () => {
   const { toast } = useToast();
@@ -68,7 +68,7 @@ const OnlineApplication = () => {
             <div className="bg-primary/5 border border-primary/20 rounded-2xl p-12">
               <FileCheck className="w-20 h-20 text-primary mx-auto mb-6" />
               <h2 className="text-3xl font-bold text-primary mb-4">Application Submitted Successfully!</h2>
-              <p className="text-gray-700 mb-2">Thank you for applying to Sri Jagadguru Renukacharya College of Science, Arts & Commerce.</p>
+              <p className="text-gray-700 mb-2">Thank you for applying to SJR College for Women, Rajajinagar.</p>
               <p className="text-gray-600 mb-6">A confirmation email has been sent to <strong>{formData.email}</strong>.</p>
               <p className="text-sm text-gray-500">Our admissions team will review your application and contact you within 5-7 working days.</p>
               <Button className="mt-8" onClick={() => { setSubmitted(false); setFormData({ fullName: '', gender: '', dob: '', aadhaar: '', category: '', nationality: '', religion: '', caste: '', bloodGroup: '', mobile: '', altContact: '', email: '', parentName: '', parentContact: '', parentOccupation: '', annualIncome: '', permanentAddress: '', correspondenceAddress: '', tenthBoard: '', tenthYear: '', tenthPercentage: '', twelfthBoard: '', twelfthYear: '', twelfthStream: '', twelfthPercentage: '', subjectsStudied: '', registerNumber: '', course: '', specialization: '', medium: '' }); setDeclarationChecked(false); }}>
@@ -92,12 +92,54 @@ const OnlineApplication = () => {
 
   return (
     <AdmissionsLayout pageTitle="Online Admission Application" breadcrumbPath="Online Application" category="Admissions" branded>
-      <section className="py-12 bg-white">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="text-center mb-10">
-            <GraduationCap className="w-16 h-16 text-primary mx-auto mb-4" />
-            <h2 className="text-3xl font-bold text-primary mb-3">Online Admission Application</h2>
-            <p className="text-gray-600">Fill in all the required details accurately. Fields marked with <span className="text-destructive">*</span> are mandatory.</p>
+      <section className="py-10 bg-white sm:py-12">
+        <div className="container mx-auto px-4 max-w-5xl">
+          {/* Visual Intro & Application Checklist (No unrelated images) */}
+          <div className="mb-10 grid items-stretch gap-6 rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] p-6 shadow-xs sm:p-8 md:grid-cols-[1.15fr_0.95fr]">
+            <div className="flex flex-col justify-between gap-4">
+              <div>
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#177249]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#177249]">
+                  <GraduationCap className="size-4" aria-hidden="true" />
+                  Admissions 2026–27
+                </div>
+                <h2 className="text-2xl font-bold text-[#153b2a] sm:text-3xl">Online Admission Application</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#43534a]">
+                  Apply to SJR College for Women, Rajajinagar. Complete all 5 sections accurately; fields marked with{' '}
+                  <span className="font-bold text-destructive">*</span> are mandatory.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#177249] sm:grid-cols-4">
+                {['A. Personal', 'B. Contact', 'C. Academic', 'D–E. Course & Docs'].map(step => (
+                  <span key={step} className="rounded-lg border border-[#d6e6dc] bg-white px-2.5 py-2 text-center shadow-2xs">
+                    {step}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-[#d6e6dc] bg-[#153b2a] p-5 text-white shadow-sm">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">Before You Begin</p>
+                <h3 className="mt-1 text-lg font-bold">Keep These Details Ready</h3>
+                <ul className="mt-3 space-y-2 text-xs leading-relaxed text-green-50/90 sm:text-sm">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#ffcf80]" aria-hidden="true" />
+                    <span>10th (SSLC) &amp; 12th (II PUC) Marks Cards</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#ffcf80]" aria-hidden="true" />
+                    <span>Transfer Certificate &amp; Caste/Income Certificate (if applicable)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#ffcf80]" aria-hidden="true" />
+                    <span>Recent Passport-Size Photograph &amp; Active Mobile Number</span>
+                  </li>
+                </ul>
+              </div>
+              <p className="mt-4 border-t border-white/15 pt-3 text-[11px] text-green-100/80">
+                Admissions Helpdesk: 080-23359474 · Rajajinagar, Bengaluru
+              </p>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">

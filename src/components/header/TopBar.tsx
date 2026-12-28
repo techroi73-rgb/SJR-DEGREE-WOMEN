@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, ChevronDown, Facebook, Youtube } from 'lucide-react';
+import { Phone, Mail, MapPin, ChevronDown, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { instituteContact } from '@/data/institute';
 import { collegeLinks } from '@/data/navigation/collegeLinks';
@@ -25,6 +25,14 @@ export const TopBar = ({ contactPhone }: { contactPhone?: string }) => (
           <MapPin size={13} strokeWidth={2.25} className="size-[12px] shrink-0 text-white sm:size-[13px]" aria-hidden="true" />
           Rajajinagar, Bengaluru
         </span>
+        <span className="font-normal text-white/80 xl:hidden">|</span>
+        <Link
+          to="/work-with-us"
+          className="inline-flex items-center gap-1 rounded bg-white/15 px-2 py-0.5 font-bold text-white underline-offset-2 transition-colors hover:bg-white/25 hover:underline xl:hidden"
+        >
+          <Briefcase size={12} strokeWidth={2.25} aria-hidden="true" />
+          Work With Us
+        </Link>
       </div>
       <nav aria-label="College links" className="hidden flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-bold text-white xl:flex">
         {mandatoryDisclosureItems.map(item => (
@@ -43,30 +51,19 @@ export const TopBar = ({ contactPhone }: { contactPhone?: string }) => (
           </details>
         ))}
         {collegeLinks.map(({ href, label }) => (
-          <Link key={href} to={href} className="text-white hover:text-white/90 transition-colors font-bold">
+          <Link
+            key={href}
+            to={href}
+            className={
+              href === '/work-with-us'
+                ? 'inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-0.5 text-xs font-bold text-[#153b2a] shadow-2xs transition-colors hover:bg-[#edf5ef] hover:text-[#177249]'
+                : 'font-bold text-white transition-colors hover:text-white/90'
+            }
+          >
+            {href === '/work-with-us' && <Briefcase size={12} strokeWidth={2.4} aria-hidden="true" />}
             {label}
           </Link>
         ))}
-        <div className="flex items-center gap-2.5 pl-2.5 border-l border-white/60">
-          <a
-            href={instituteContact.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SJR College for Women on Facebook (opens in new tab)"
-            className="text-white transition-colors hover:text-white/80"
-          >
-            <Facebook size={13} aria-hidden="true" />
-          </a>
-          <a
-            href={instituteContact.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="SJR College for Women on YouTube (opens in new tab)"
-            className="text-white transition-colors hover:text-white/80"
-          >
-            <Youtube size={13} aria-hidden="true" />
-          </a>
-        </div>
       </nav>
     </div>
   </div>

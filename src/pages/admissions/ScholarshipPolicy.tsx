@@ -1,165 +1,211 @@
-import React from 'react';
-import { AdmissionsLayout } from '../../components/layout/AdmissionsLayout';
-import { Card } from '../../components/ui/card';
 import {
-  Target, Heart, Users, Trophy, GraduationCap,
-  CheckCircle, AlertTriangle, Award, BookOpen, Star, Medal,
-  FileText, Upload, ClipboardCheck, UserCheck, Bell
+  ArrowRight, Award, CheckCircle2, ClipboardList, FileText,
+  Scale, ShieldCheck, Users,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AdmissionsLayout } from '@/components/layout/AdmissionsLayout';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
-const objectives = [
-  { icon: Target, text: 'Encourage academic excellence and merit.' },
-  { icon: Heart, text: 'Support students from economically weaker sections.' },
-  { icon: Users, text: 'Promote equal educational opportunities.' },
-  { icon: Trophy, text: 'Recognize achievements in academics, sports, and cultural activities.' },
-  { icon: GraduationCap, text: 'Reduce financial barriers to higher education.' },
-];
-
-const scholarshipTypes = [
+const policyPrinciples = [
+  {
+    icon: Scale,
+    title: 'Merit & Need Transparency',
+    description: 'All institutional scholarships are evaluated objectively based on academic performance, verified family income, and committee review.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Regulatory Compliance',
+    description: 'Government scholarship disbursements follow State (SSP) and National (NSP) eligibility guidelines and verification protocols.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Attendance & Conduct',
+    description: 'Recipients are expected to maintain satisfactory attendance (minimum 75%) and adhere to the college’s code of conduct.',
+  },
   {
     icon: Award,
-    title: 'Merit-Based Scholarship',
-    description: 'Awarded to students with outstanding academic performance.',
-  },
-  {
-    icon: Heart,
-    title: 'Need-Based Scholarship',
-    description: 'Provided to students from economically disadvantaged backgrounds.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Management Scholarship',
-    description: 'Offered at the discretion of the management based on merit and institutional contribution.',
-  },
-  {
-    icon: Medal,
-    title: 'Special Category Scholarship',
-    description: 'For students excelling in sports, NCC, NSS, or cultural achievements.',
+    title: 'Timely Disbursement',
+    description: 'Approved fee concessions and endowment awards are adjusted against tuition records or disbursed directly through verified accounts.',
   },
 ];
 
-const eligibilityCriteria = [
-  'Must be a bonafide student of the institution.',
-  'Must meet minimum academic performance requirements.',
-  'Family income should fall within prescribed limits (for need-based scholarships).',
-  'Good conduct and attendance record.',
-  'Submission of required supporting documents.',
+const eligibilityNorms = [
+  {
+    title: 'Merit-Based Concessions',
+    items: [
+      'Consistent academic performance in qualifying II PUC / Degree examinations',
+      'Regular attendance and active participation in departmental academics',
+      'Recommendation by the Head of Department and Scholarship Committee',
+    ],
+  },
+  {
+    title: 'Need-Based Financial Aid',
+    items: [
+      'Valid Income Certificate issued by the competent revenue authority',
+      'Supporting documentation for single-parent, orphan, or special-hardship cases',
+      'Verification of family details by the institutional Scholarship Committee',
+    ],
+  },
+  {
+    title: 'Renewal & Continuation',
+    items: [
+      'Passing all subjects in previous semester university examinations',
+      'Maintaining minimum 75% attendance across theory and practical classes',
+      'Submitting annual renewal documentation within the notified deadline',
+    ],
+  },
 ];
 
-const applicationSteps = [
-  { icon: FileText, step: 'Fill out the online scholarship application form.' },
-  { icon: Upload, step: 'Upload required supporting documents.' },
-  { icon: ClipboardCheck, step: 'Application review by Scholarship Committee.' },
-  { icon: UserCheck, step: 'Final approval by Management.' },
-  { icon: Bell, step: 'Notification to selected students.' },
-];
-
-const termsConditions = [
-  'Scholarship is subject to annual review.',
-  'Students must maintain required academic performance.',
-  'Misrepresentation of information will lead to cancellation.',
-  'Management reserves the right to amend policy.',
+const policyWorkflow = [
+  { step: '01', title: 'Notification', detail: 'Scholarship circulars and deadlines are announced on the college notice board and website.' },
+  { step: '02', title: 'Application', detail: 'Students submit the Management Scholarship form or SSP/NSP portal application with documents.' },
+  { step: '03', title: 'Scrutiny', detail: 'The Scholarship Committee verifies original certificates, income proofs, and academic records.' },
+  { step: '04', title: 'Approval & Grievance Support', detail: 'Approved awards are notified; students may approach the committee for any status or portal queries.' },
 ];
 
 const ScholarshipPolicy = () => {
-  return (
-    <AdmissionsLayout pageTitle="Scholarship Policy" breadcrumbPath="Scholarship Policy" category="Admissions" branded>
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto space-y-16">
+  useScrollReveal();
 
-            {/* Introduction */}
-            <div className="text-center">
-              <Star className="w-14 h-14 text-primary mx-auto mb-5" />
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                The Scholarship Policy of the institution is designed to promote academic excellence and provide financial assistance to deserving students. Through merit-based and need-based scholarships, the institution aims to ensure inclusive and equitable access to quality education.
+  return (
+    <AdmissionsLayout
+      pageTitle="Scholarship Policy"
+      breadcrumbPath="Scholarship Policy"
+      category="Admissions"
+      branded
+    >
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:space-y-14 sm:px-6 sm:py-14 lg:px-8">
+        {/* 1. Clean Scholarship Policy Hero */}
+        <section
+          aria-labelledby="policy-hero"
+          className="about-animate-up grid items-center gap-8 rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-xl sm:p-10 lg:grid-cols-[1.2fr_0.8fr]"
+        >
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ffcf80]">
+              <FileText className="size-3.5" aria-hidden="true" />
+              Institutional Governance
+            </span>
+            <h2 id="policy-hero" className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
+              Scholarship Policy &amp; Award Guidelines
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-green-50/90 sm:text-base">
+              SJR College for Women maintains a transparent, student-first scholarship policy to ensure fair evaluation, timely verification, and equitable access to institutional and government financial aid.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/admissions/management-scholarship"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#ff8c00] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#e07b00]"
+              >
+                Apply for Management Aid <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/admissions/scholarships"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20"
+              >
+                View All Scholarships
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-xs">
+            <div className="flex items-center gap-2 text-[#ffcf80]">
+              <Users className="size-4" aria-hidden="true" />
+              <p className="text-xs font-bold uppercase tracking-wider">Scholarship Committee</p>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-green-50/90">
+              All scholarship applications are reviewed by the institutional Scholarship Committee under the Principal’s supervision to ensure fairness and accountability.
+            </p>
+          </div>
+        </section>
+
+        {/* 2. Core Policy Principles */}
+        <section aria-labelledby="policy-principles" className="reveal-on-scroll acad-reveal">
+          <div className="mb-6">
+            <div className="mb-2 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            <h2 id="policy-principles" className="text-2xl font-bold text-[#153b2a] sm:text-3xl">
+              Core Policy Principles
+            </h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {policyPrinciples.map(({ icon: Icon, title, description }) => (
+              <article
+                key={title}
+                className="acad-card rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white p-6 shadow-xs"
+              >
+                <span className="acad-icon mb-4 grid size-11 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="text-lg font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#43534a]">{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. Eligibility, Attendance & Renewal Criteria */}
+        <section aria-labelledby="eligibility-norms" className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#eff6f1] p-6 sm:p-9">
+          <div className="mb-6">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">Criteria &amp; Renewal</p>
+            <h2 id="eligibility-norms" className="text-2xl font-bold text-[#153b2a] sm:text-3xl">
+              Eligibility &amp; Continuation Norms
+            </h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {eligibilityNorms.map(({ title, items }) => (
+              <div key={title} className="acad-card rounded-2xl border border-[#d6e6dc] bg-white p-6 shadow-xs">
+                <h3 className="text-lg font-bold text-[#153b2a]">{title}</h3>
+                <ul className="mt-4 space-y-2.5 text-sm text-[#384c40]">
+                  {items.map(item => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#177249]" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. 4-Step Review & Redressal Process */}
+        <section aria-labelledby="policy-workflow" className="reveal-on-scroll acad-reveal">
+          <h2 id="policy-workflow" className="mb-6 text-2xl font-bold text-[#153b2a] sm:text-3xl">
+            Application Review &amp; Support Process
+          </h2>
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {policyWorkflow.map(({ step, title, detail }) => (
+              <li
+                key={step}
+                className="acad-card rounded-2xl border border-[#d6e6dc] border-l-4 border-l-[#ff8c00] bg-white p-5 shadow-xs"
+              >
+                <span className="text-lg font-extrabold text-[#177249]">{step}</span>
+                <h3 className="mt-2 text-base font-bold text-[#153b2a]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* 5. Governance & Audit Standards */}
+        <section aria-labelledby="governance-audit" className="reveal-on-scroll acad-reveal rounded-3xl border border-[#d6e6dc] bg-[#f8fbf8] p-6 sm:p-8">
+          <h2 id="governance-audit" className="mb-5 text-2xl font-bold text-[#153b2a]">
+            Committee Oversight &amp; Record Keeping
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="acad-card rounded-2xl border border-[#d6e6dc] bg-white p-6">
+              <h3 className="text-lg font-bold text-[#153b2a]">Verification &amp; Single-Scheme Compliance</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#43534a]">
+                Applicants must declare any other government or private scholarship received during the academic year so institutional aid reaches students with the highest demonstrated need.
               </p>
             </div>
-
-            {/* Objectives */}
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-8 text-center">Objectives of the Scholarship</h2>
-              <div className="grid gap-4 max-w-2xl mx-auto">
-                {objectives.map((obj, i) => (
-                  <div key={i} className="flex items-start gap-4 p-4 rounded-lg bg-card border shadow-sm">
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <obj.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <p className="text-foreground pt-1.5">{obj.text}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="acad-card rounded-2xl border border-[#d6e6dc] bg-white p-6">
+              <h3 className="text-lg font-bold text-[#153b2a]">Student Grievance &amp; Portal Support</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#43534a]">
+                Students facing verification mismatches or portal delays on SSP or NSP can consult the Scholarship Committee during office hours for document correction and institutional endorsement.
+              </p>
             </div>
-
-            {/* Types of Scholarships */}
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-8 text-center">Types of Scholarships</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                {scholarshipTypes.map((s, i) => (
-                  <Card key={i} className="p-6 hover:shadow-lg transition-shadow">
-                    <div className="flex items-center gap-4 mb-3">
-                      <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                        <s.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-lg font-bold text-primary">{s.title}</h3>
-                    </div>
-                    <p className="text-muted-foreground">{s.description}</p>
-                  </Card>
-                ))}
-              </div>
-            </div>
-
-            {/* Eligibility Criteria */}
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-8 text-center">Eligibility Criteria</h2>
-              <Card className="p-8">
-                <div className="space-y-4">
-                  {eligibilityCriteria.map((c, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                      <p className="text-foreground">{c}</p>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-
-            {/* Application Process */}
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-8 text-center">Application Process</h2>
-              <div className="space-y-4 max-w-2xl mx-auto">
-                {applicationSteps.map((s, i) => (
-                  <div key={i} className="flex items-center gap-4 p-4 rounded-lg bg-card border shadow-sm">
-                    <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0">
-                      {i + 1}
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <s.icon className="w-5 h-5 text-primary flex-shrink-0" />
-                      <p className="text-foreground">{s.step}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Terms & Conditions */}
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-8 text-center">Terms & Conditions</h2>
-              <Card className="p-8 border-l-4 border-l-[#ff8c00]">
-                <div className="space-y-4">
-                  {termsConditions.map((t, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
-                      <p className="text-foreground">{t}</p>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            </div>
-
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </AdmissionsLayout>
   );
 };

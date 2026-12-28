@@ -13,11 +13,11 @@ const kannadaParagraphs = [
 const kannadaSignoff = 'ನಮ್ಮ ಕಾಲೇಜು ನಮ್ಮ ಹೆಮ್ಮೆ — ಡಾ. ಪ್ರೇಮ ಸಿದ್ಧರಾಜು, ಪ್ರಾಂಶುಪಾಲರು.';
 
 const englishTranslationParagraphs = [
-  'Sri Jagadguru Renukacharya Education Society has completed 75 years, and its constituent institution SJR College for Women has stepped into 30 years of service. It is a matter of pride that thousands of graduates from this college are working across diverse fields around the world and remain connected through the alumni association "Anubandha".',
-  'Our students regularly win prizes in co-curricular activities at international levels, participate in national seminars, achieve over 90% pass results in university examinations each year—with hundreds scoring 100 marks in individual subjects—and have earned four university ranks and several gold medals in Bangalore University examinations.',
-  'Every year, over a hundred students are selected through campus placements in companies such as Infosys, Wipro, IBM, and Accenture. Our cultural forum organizes diverse programmes throughout the year to encourage young women’s talents in dance, music, rangoli, kamsale, veeragase, mehendi, and inter-collegiate competitions.',
-  'The Arts, Commerce & Management, and Science departments regularly organize seminars and symposia tailored to their disciplines, supported by an experienced and dedicated senior teaching faculty.',
-  'For the holistic growth of students, the campus provides a spacious auditorium, reading room, library, indoor and outdoor sports facilities (throwball, volleyball, kho-kho), modern laboratories for Physics, Chemistry, Botany, Biotechnology, Psychology, and Computer Science, along with an English Language Lab and a Business Lab.',
+  'Education is not merely the acquisition of knowledge; it is the awakening of purpose, confidence, and the courage to shape one’s own future. At SJR College for Women, we are deeply committed to nurturing young women into intellectually strong, socially responsible, and professionally competent individuals. Our institution provides a dynamic learning environment where academic rigor is complemented by creativity, critical thinking, and real-world exposure.',
+  'We strive to empower our students to question, explore, innovate, and lead—preparing them not only for successful careers but also for meaningful lives. Consistent academic excellence, strong university results, and career placements with leading organizations reflect our focused and outcome-oriented approach to education.',
+  'Beyond classrooms and laboratories, we believe true education lies in holistic development. Through cultural activities, sports, research initiatives, leadership programs, and community engagement, students are encouraged to discover their unique strengths and express their talents with confidence and integrity.',
+  'Our well-equipped infrastructure and student-support systems ensure that every learner has the resources and guidance required to thrive. At the heart of our journey is a dedicated team of educators who mentor, inspire, and walk alongside students as they grow academically and personally.',
+  'As Principal, it is my privilege to lead an institution that values discipline with compassion, excellence with ethics, and ambition with social consciousness. I invite every student to make the most of the opportunities offered here—to learn with curiosity, act with responsibility, and dream without limits. Together, let us continue to build a future defined by knowledge, character, and empowered womanhood.',
 ];
 
 export const PrincipalMessage = ({ fullMessage = false }: { fullMessage?: boolean }) => {
@@ -73,7 +73,7 @@ export const PrincipalMessage = ({ fullMessage = false }: { fullMessage?: boolea
         </div>
 
         {/* Executive Portrait & Address Dossier */}
-        <article className="luxury-glass-card overflow-hidden shadow-xl md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
+        <article className="about-animate-up luxury-glass-card overflow-hidden rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#ff8c00] shadow-xl md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
           {/* Big HD Square Portrait Column */}
           <figure className="relative aspect-square w-full overflow-hidden bg-[#0a2316] md:aspect-auto md:h-full">
             <img
@@ -117,6 +117,15 @@ export const PrincipalMessage = ({ fullMessage = false }: { fullMessage?: boolea
                 <p key={index} className="leading-relaxed">
                   {paragraph}
                 </p>
+              ))}
+            </div>
+
+            {/* Highlight Pills */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {['35+ Years Legacy', 'Holistic Development', 'Strong Placement Record', 'Value-Based Education'].map(tag => (
+                <span key={tag} className="rounded-full border border-[#177249]/20 bg-[#edf5ef] px-3 py-1 text-xs font-semibold text-[#177249]">
+                  {tag}
+                </span>
               ))}
             </div>
 

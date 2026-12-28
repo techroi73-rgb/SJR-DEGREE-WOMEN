@@ -2,20 +2,22 @@ import { useState } from 'react';
 import { MediaCenterLayout } from '@/components/layout/MediaCenterLayout';
 import { Lightbox } from '@/components/gallery/Lightbox';
 import { galleryCategories, photos } from '@/components/gallery/data';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const Gallery = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  useScrollReveal();
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [selected, setSelected] = useState<number | null>(null);
 
   const visiblePhotos =
-    selectedCategory === 'All'
+    selectedCategory === 'ALL'
       ? photos
       : photos.filter(photo => photo.category === selectedCategory);
 
   return (
     <MediaCenterLayout page="gallery" showRelated={false}>
       <section aria-label="Official SJR College for Women photo gallery" className="space-y-6">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery by category">
+        <div className="about-animate-up flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery by category">
           {galleryCategories.map(category => {
             const active = selectedCategory === category;
             return (
@@ -28,7 +30,7 @@ const Gallery = () => {
                   setSelectedCategory(category);
                   setSelected(null);
                 }}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
                   active
                     ? 'bg-[#177249] text-white shadow-sm'
                     : 'border border-neutral-200 bg-[#f8fbf8] text-[#177249] hover:border-[#177249]'
@@ -42,25 +44,21 @@ const Gallery = () => {
 
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {visiblePhotos.map((photo, index) => (
-            <li key={photo.id} className="min-w-0">
+            <li key={photo.id} className={`about-animate-up about-stagger-${(index % 8) + 1} min-w-0`}>
               <button
                 type="button"
                 aria-label={`View ${photo.title}`}
                 onClick={() => setSelected(index)}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left transition-colors hover:border-[#177249] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#177249]"
+                className="acad-card group block w-full overflow-hidden rounded-xl border border-neutral-200 bg-[#177249]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#177249]"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#177249]/5">
+                <div className="aspect-[4/3] w-full overflow-hidden">
                   <img
                     src={photo.src}
                     alt={photo.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
+                    className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                   />
-                </div>
-                <div className="p-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-[#177249]">{photo.category}</span>
-                  <p className="mt-0.5 text-sm font-semibold text-[#177249]">{photo.title}</p>
                 </div>
               </button>
             </li>
@@ -71,6 +69,7 @@ const Gallery = () => {
       <Lightbox
         photos={visiblePhotos}
         selectedImage={selected}
+        imageOnly
         onClose={() => setSelected(null)}
         onNavigate={direction =>
           setSelected(index =>

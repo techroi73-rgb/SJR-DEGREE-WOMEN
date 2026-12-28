@@ -7,7 +7,7 @@ import { MapPin, Clock, Bus, Wifi, Car, Coffee, Shield, Heart } from 'lucide-rea
 import campusImage from '@/assets/sjr-administrative-block.jpg';
 import facilityLibrary from '@/assets/sjr-library.jpg';
 import facilitySports from '@/assets/sjr-table-tennis.jpg';
-import facilityComputerLab from '@/assets/sjr-computer-project.jpg';
+const facilityComputerLab = '/images/gallery-drive/labs-1.webp';
 
 const BangaloreCampus = () => {
   const campusFeatures = [

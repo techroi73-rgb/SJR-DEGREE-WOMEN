@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import campus from '@/assets/sjr-administrative-block.jpg';
-import library from '@/assets/sjr-library.jpg';
-import classroom from '@/assets/sjr-classroom.jpg';
 
 interface CampusTourModalProps {
   children: (openModal: () => void) => React.ReactNode;
 }
 
 const campusPhotos = [
-  { src: campus, label: 'Administrative block' },
-  { src: library, label: 'Library reading room' },
-  { src: classroom, label: 'Classroom' },
+  { src: '/images/submitted-infra/campus-hero.webp', label: 'Campus Entrance' },
+  { src: '/images/submitted-infra/campus-alt1.webp', label: 'Campus View' },
+  { src: '/images/submitted-infra/classroom-1.webp', label: 'Classroom' },
+  { src: '/images/submitted-infra/library-1.webp', label: 'Library Reading Room' },
+  { src: '/images/submitted-infra/library-3.webp', label: 'Library Collection' },
+  { src: '/images/submitted-infra/computer-lab-1.webp', label: 'Computer Laboratory' },
+  { src: '/images/submitted-infra/sports-1.webp', label: 'Sports Facilities' },
+  { src: '/images/submitted-infra/auditorium-1.webp', label: 'Auditorium Main View' },
+  { src: '/images/submitted-infra/auditorium-2.webp', label: 'Auditorium Stage' },
 ];
 
 export const CampusTourModal = ({ children }: CampusTourModalProps) => {
@@ -21,13 +24,13 @@ export const CampusTourModal = ({ children }: CampusTourModalProps) => {
     <>
       {children(() => setIsOpen(true))}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[85dvh] w-[95vw] max-w-4xl overflow-y-auto">
-          <DialogTitle>Campus Tour</DialogTitle>
-          <div className="grid gap-4 sm:grid-cols-3">
+        <DialogContent className="max-h-[85dvh] w-[95vw] max-w-5xl overflow-y-auto">
+          <DialogTitle>Campus Virtual Tour — SJR College for Women</DialogTitle>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {campusPhotos.map(photo => (
-              <figure key={photo.label}>
-                <img src={photo.src} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />
-                <figcaption className="mt-2 text-sm text-muted-foreground">{photo.label}</figcaption>
+              <figure key={photo.src} className="overflow-hidden rounded-lg border border-neutral-200">
+                <img src={photo.src} alt={photo.label} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <figcaption className="bg-[#f8fbf8] px-3 py-2 text-sm font-medium text-[#177249]">{photo.label}</figcaption>
               </figure>
             ))}
           </div>

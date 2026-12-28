@@ -27,6 +27,7 @@ const SecretarysMessage = lazy(() => import("./pages/about/SocietyLeadership").t
 const OfficeBearers = lazy(() => import("./pages/about/SocietyLeadership").then(m => ({ default: m.OfficeBearers })));
 const ExecutiveCommittee = lazy(() => import("./pages/about/SocietyLeadership").then(m => ({ default: m.ExecutiveCommittee })));
 const Faculties = lazy(() => import("./pages/about/Faculties"));
+const NonTeachingStaff = lazy(() => import("./pages/about/NonTeachingStaff"));
 const BangaloreCampus = lazy(() => import("./pages/about/BangaloreCampus"));
 const InstitutionMentor = lazy(() => import("./pages/about/InstitutionMentor"));
 const EducationSociety = lazy(() => import("./pages/about/EducationSociety"));
@@ -97,6 +98,7 @@ const NaacIqac = lazy(() => import("./pages/NaacIqac"));
 const DisclosurePage = lazy(() => import("./pages/mandatory-disclosure/DisclosurePage").then(m => ({ default: m.DisclosurePage })));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
 const Nirf = lazy(() => import("./pages/Nirf"));
+const WorkWithUs = lazy(() => import("./pages/WorkWithUs"));
 
 const queryClient = new QueryClient();
 
@@ -135,6 +137,8 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/work-with-us" element={<WorkWithUs />} />
+            <Route path="/careers" element={<LegacyRedirect to="/work-with-us" />} />
             
             {/* About Routes */}
             <Route path="/about/overview" element={<AboutCollege />} />
@@ -157,6 +161,8 @@ const App = () => {
             <Route path="/principal-message" element={<PrincipalMessagePage />} />
             <Route path="/about/faculties" element={<Faculties />} />
             <Route path="/faculty" element={<Faculties />} />
+            <Route path="/about/non-teaching-staff" element={<NonTeachingStaff />} />
+            <Route path="/non-teaching-staff" element={<NonTeachingStaff />} />
             <Route path="/about/milestones" element={<MilestonesPage />} />
             <Route path="/milestones" element={<MilestonesPage />} />
             <Route path="/about/campus" element={<BangaloreCampus />} />

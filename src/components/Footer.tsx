@@ -1,6 +1,6 @@
 import { ArrowUpRight, Facebook, FileText, Globe, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { availableProgrammes, instituteContact, instituteName, naacGrade, naacResources } from '@/data/institute';
+import { availableProgrammes, instituteContact, instituteName, naacResources } from '@/data/institute';
 
 const quickLinks = [
   { label: 'About Us', href: '/about/overview' },
@@ -26,7 +26,7 @@ export const Footer = ({ contactPhone }: { contactPhone?: string }) => (
             <img src="/branding/center.png" alt="" width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
             <span>{instituteName}</span>
           </Link>
-          <p className="mt-3 max-w-xs text-xs leading-relaxed text-green-50/90">Established in 1988. Affiliated to Bengaluru City University.</p>
+          <p className="mt-3 max-w-xs text-xs leading-relaxed text-green-50/90">Established in 1990. Affiliated to Dr. Manmohansingh Bengaluru City University.</p>
           <div className="mt-4 flex items-center gap-2.5">
             <a
               href={instituteContact.facebook}
@@ -74,7 +74,7 @@ export const Footer = ({ contactPhone }: { contactPhone?: string }) => (
 
         <nav aria-label="NAAC and IQAC resources" className="min-w-0 border-l border-white/15 pl-3 max-[359px]:col-span-2 sm:pl-4 xl:px-5">
           <h2 className={headingStyle}>NAAC &amp; IQAC</h2>
-          <p className="mb-2 text-sm font-semibold text-white">NAAC grade {naacGrade}</p>
+          <p className="mb-2 text-sm font-semibold text-white">Completed NAAC 4th cycle (2023–2028)</p>
           <ul className="space-y-2 text-sm">
             {naacResources.map(resource => {
               const Icon = resource.pdf ? FileText : ArrowUpRight;

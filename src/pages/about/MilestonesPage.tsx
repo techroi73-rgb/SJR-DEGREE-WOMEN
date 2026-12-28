@@ -1,120 +1,178 @@
-import { Calendar, Award } from 'lucide-react';
+import { Award, Calendar, GraduationCap, Landmark, Sparkles } from 'lucide-react';
 import { AboutLayout } from '@/components/layout/AboutLayout';
 
 interface Milestone {
   year: string;
   title: string;
   description: string;
-  source: string;
+  category: 'Institution' | 'Programme' | 'Recognition' | 'NAAC';
 }
+
+const categoryStyle: Record<Milestone['category'], string> = {
+  Institution: 'bg-[#177249]/10 text-[#177249]',
+  Programme: 'bg-[#ff8c00]/15 text-[#b45309]',
+  Recognition: 'bg-sky-50 text-sky-700',
+  NAAC: 'bg-[#153b2a] text-[#ffcf80]',
+};
+
+const milestoneStats = [
+  { icon: Landmark, value: '1990', label: 'Year Founded' },
+  { icon: Sparkles, value: '2002', label: 'UGC 2(f) & 12(B)' },
+  { icon: Award, value: '4 Cycles', label: 'NAAC Completed' },
+  { icon: GraduationCap, value: '2026–27', label: 'B.Com with BDA' },
+];
 
 const milestones: Milestone[] = [
   {
-    year: '1988',
-    title: 'Establishment as Pre-University College',
-    description: 'SJR College for Women was established by SJR Education Society (SJRES) as a Pre-University College at Rajajinagar, Bengaluru.',
-    source: 'sjrcw.edu.in/about-us/',
-  },
-  {
     year: '1990',
-    title: 'Degree College Foundation & UG Commencement',
-    description: 'The foundation stone was laid for the Degree College and undergraduate programmes commenced.',
-    source: 'sjrcw.edu.in/about-us/ & RTI-SJRCW.pdf',
+    category: 'Institution',
+    title: 'Established as SJR College for Women',
+    description: 'Established in 1990 as SJR College for Women by Sri Jagadguru Renukacharya Education Society. Affiliated to Dr. Manmohansingh Bengaluru City University.',
   },
   {
-    year: '1991–93',
-    title: 'Introduction of B.Sc Life Science Combinations',
-    description: 'CBM combination was introduced in 1991–92 under HOD Prof. D. E. Nagarathnamma, followed by the CBZ combination in 1992–93.',
-    source: 'sjrcw.edu.in/botany/',
+    year: '1990–91',
+    category: 'Programme',
+    title: 'Undergraduate Programmes Launched',
+    description: 'Launched B.A. HEP (History, Economics, Political Science), B.Sc. PMCS (Physics, Maths, Computer Science), and B.Com.',
+  },
+  {
+    year: '1991–92',
+    category: 'Programme',
+    title: 'B.Sc. PCM & PME Combinations Added',
+    description: 'Introduced B.Sc. PCM (Physics, Chemistry, Maths) and B.Sc. PME (Physics, Maths, Electronics).',
+  },
+  {
+    year: '1992–93',
+    category: 'Programme',
+    title: 'B.Sc. CBZ Combination Added',
+    description: 'Introduced B.Sc. CBZ (Chemistry, Botany, Zoology).',
+  },
+  {
+    year: '1993–94',
+    category: 'Programme',
+    title: 'B.A. ESPSY Combination Added',
+    description: 'Introduced B.A. ESPSY (Economics, Sociology, Psychology).',
+  },
+  {
+    year: '1994–95',
+    category: 'Programme',
+    title: 'BBA Programme Launched',
+    description: 'Introduced the Bachelor of Business Administration (BBA) programme.',
   },
   {
     year: '2002',
-    title: 'UGC 2(f) & 12(B) Recognition and IQAC Establishment',
-    description: 'Recognised by the University Grants Commission (UGC) under Sections 2(f) and 12(B). The Internal Quality Assurance Cell (IQAC) was established on 1 July 2002.',
-    source: 'sjrcw.edu.in/about-us/ & AQAR 2022–23',
+    category: 'Recognition',
+    title: 'UGC Recognition (29th Jan 2002)',
+    description: 'Recognised by the University Grants Commission (UGC) under Sections 2(f) and 12(B) on 29th January 2002.',
   },
   {
     year: '2003',
-    title: 'First NAAC Accreditation Cycle',
-    description: 'Completed the first cycle of NAAC accreditation with a "B" Grade.',
-    source: 'sjrcw.edu.in/naac/',
+    category: 'NAAC',
+    title: '1st Cycle NAAC Accreditation',
+    description: 'Completed the 1st cycle of NAAC accreditation.',
   },
   {
-    year: '2005',
-    title: 'Biotechnology Combination Launched',
-    description: 'Started the B.Sc Chemistry, Botany, and Biotechnology (CBBT) combination.',
-    source: 'sjrcw.edu.in/botany/',
+    year: '2003–04',
+    category: 'Programme',
+    title: 'B.A. Optional English & Psychology Added',
+    description: 'Introduced B.A. Opt. Eng, Sociology, Psychology combination.',
+  },
+  {
+    year: '2005–06',
+    category: 'Programme',
+    title: 'Biotechnology Combinations Launched',
+    description: 'Introduced B.Sc. CBBT (Chemistry, Botany, Bio-Technology) and CZBT (Chemistry, Zoology, Bio-Technology).',
+  },
+  {
+    year: '2007–08',
+    category: 'Programme',
+    title: 'BCA Programme Launched',
+    description: 'Introduced the Bachelor of Computer Applications (BCA) programme.',
   },
   {
     year: '2009',
-    title: 'Second NAAC Accreditation Cycle',
-    description: 'Completed the second cycle of NAAC accreditation with a "B" Grade (CGPA 2.62).',
-    source: 'sjrcw.edu.in/naac/',
+    category: 'NAAC',
+    title: '2nd Cycle NAAC Accreditation',
+    description: 'Completed the 2nd cycle of NAAC accreditation.',
   },
   {
     year: '2013–14',
-    title: 'Postgraduate Department (M.Com) Established',
-    description: 'Established the Master of Commerce (M.Com) department under Bangalore University to provide postgraduate commerce education for women.',
-    source: 'sjrcw.edu.in/pg-courses/',
+    category: 'Programme',
+    title: 'M.Com Postgraduate Programme Launched',
+    description: 'Introduced the Master of Commerce (M.Com) postgraduate programme.',
   },
   {
-    year: '2015',
-    title: 'Silver Jubilee Celebration',
-    description: 'Celebrated 25 years of the Degree College in 2015, honouring decades of women’s higher education.',
-    source: 'sjrcw.edu.in/about-us/',
+    year: '2016–17',
+    category: 'NAAC',
+    title: '3rd Cycle NAAC, M.A. English & Journalism Combinations',
+    description: 'Completed the 3rd cycle of NAAC accreditation (2016). Launched M.A. English, B.A. J.Psy Com.Eng (Journalism, Psychology, English), and B.A. J.Psy Opt.Eng (Journalism, Psychology, Optional English).',
   },
   {
-    year: '2016',
-    title: 'Third NAAC Accreditation Cycle — "A" Grade',
-    description: 'Awarded "A" Grade by NAAC in the third cycle with a CGPA of 3.09 on a 4-point scale (Jan 2016 – Jan 2021).',
-    source: 'sjrcw.edu.in & RTI-SJRCW.pdf',
+    year: '2023–28',
+    category: 'NAAC',
+    title: '4th Cycle NAAC Accreditation',
+    description: 'Completed NAAC 4th cycle (2023–2028).',
   },
   {
-    year: '2018',
-    title: 'Affiliation with Bengaluru City University',
-    description: 'Affiliated with Bengaluru City University (BCU) from the academic year 2018.',
-    source: 'sjrcw.edu.in/',
-  },
-  {
-    year: '2023',
-    title: 'Fourth NAAC Accreditation Cycle — "B++" Grade',
-    description: 'Accredited by NAAC in Cycle 4 with a "B++" Grade and CGPA of 2.95 (valid 10 April 2023 to 09 April 2028).',
-    source: 'AQAR-22-23-Report.pdf',
+    year: '2026–27',
+    category: 'Programme',
+    title: 'B.Com with BDA (Business Data Analytics) Launched',
+    description: 'Newly added B.Com with Business Data Analytics (BDA) programme in the academic year 2026–27.',
   },
 ];
 
 export default function MilestonesPage() {
   return (
     <AboutLayout pageTitle="College Milestones" breadcrumbPath="Milestones">
-      <section aria-labelledby="milestones-heading" className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <header className="mb-10 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eef4ef] text-[#177249]">
-            <Award size={24} aria-hidden="true" />
+      <section aria-labelledby="milestones-heading" className="mx-auto max-w-5xl space-y-10 px-4 py-10 sm:px-6 sm:py-14">
+        <header className="about-animate-up text-center">
+          <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl border border-[#d6e6dc] bg-[#edf5ef] text-[#177249] shadow-xs">
+            <Award size={28} aria-hidden="true" />
           </div>
-          <h2 id="milestones-heading" className="text-2xl font-bold text-[#153b2a] sm:text-3xl">
-            Three Decades of Empowering Women
+          <h2 id="milestones-heading" className="text-2xl font-bold text-[#153b2a] sm:text-3xl md:text-4xl">
+            Over 35 Years of Empowering Women
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-neutral-700">
-            Verified historical milestones of SJR College for Women from its founding in 1988 to its fourth NAAC accreditation cycle.
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-[#52645a] sm:text-base">
+            Established in 1990 · Affiliated to Dr. Manmohansingh Bengaluru City University · Completed NAAC 4th cycle (2023–2028).
           </p>
         </header>
 
-        <ol className="relative space-y-6 border-l-2 border-[#177249]/25 pl-6 sm:pl-8">
-          {milestones.map(item => (
-            <li key={item.year} className="relative rounded-xl border border-neutral-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+        {/* Key Highlight Bar */}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {milestoneStats.map(({ icon: Icon, value, label }, idx) => (
+            <li
+              key={label}
+              className={`about-card about-animate-up about-stagger-${idx + 1} rounded-2xl border border-[#d6e6dc] border-t-[3px] border-t-[#ff8c00] bg-white p-4 text-center shadow-xs`}
+            >
+              <Icon size={20} className="mx-auto text-[#177249]" aria-hidden="true" />
+              <p className="mt-1.5 text-xl font-bold text-[#153b2a]">{value}</p>
+              <p className="text-xs font-medium text-[#52645a]">{label}</p>
+            </li>
+          ))}
+        </ul>
+
+        {/* Animated Timeline */}
+        <ol className="relative space-y-5 border-l-2 border-[#177249]/25 pl-6 sm:pl-9">
+          {milestones.map((item, idx) => (
+            <li
+              key={item.year + item.title}
+              className={`about-card about-animate-up about-stagger-${(idx % 6) + 1} relative rounded-2xl border border-[#d6e6dc] bg-white p-5 shadow-sm sm:p-6`}
+            >
               <span
                 aria-hidden="true"
-                className="absolute -left-[33px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#177249] bg-[#ff8c00] sm:-left-[41px]"
+                className="absolute -left-[33px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#177249] bg-[#ff8c00] shadow-xs sm:-left-[45px]"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#177249] px-3 py-1 text-xs font-bold text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#177249] px-3.5 py-1 text-xs font-bold text-white shadow-2xs">
                   <Calendar size={12} aria-hidden="true" />
                   {item.year}
                 </span>
-                <span className="text-xs text-neutral-500">Source: {item.source}</span>
+                <span className={`rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider ${categoryStyle[item.category]}`}>
+                  {item.category}
+                </span>
               </div>
               <h3 className="mt-3 text-lg font-bold text-[#153b2a]">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-neutral-700">{item.description}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#43534a]">{item.description}</p>
             </li>
           ))}
         </ol>

@@ -9,4 +9,5 @@ export const aboutMenuData = [
   { label: 'Office Bearers', href: '/about/office-bearers' },
   { label: 'EC Members', href: '/about/ec-members' },
   { label: 'Faculties', href: '/about/faculties' },
+  { label: 'Non-Teaching Staff', href: '/about/non-teaching-staff' },
 ];

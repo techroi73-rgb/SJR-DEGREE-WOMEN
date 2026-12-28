@@ -1,61 +1,155 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Presentation, Volume2 } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Building, Coffee, Dumbbell, Eye, Presentation, Volume2 } from 'lucide-react';
+import { CampusTourModal } from '@/components/CampusTourModal';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
+import { Button } from '@/components/ui/button';
 import { infrastructureMenuData } from '@/data/navigation/infrastructureMenuData';
-import campus from '@/assets/sjr-administrative-block.jpg';
-import library from '@/assets/lib1.jpg';
-import sports from '@/assets/sjr-table-tennis.jpg';
-import classroom from '@/assets/sjr-classroom.jpg';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import canteen from '@/assets/canteen-dining.jpg';
-import auditorium from '@/assets/auditorium-page.jpg';
 import { FacilityStats } from './FacilityContent';
 
 const facilityMedia = {
-  'Campus Overview': { image: campus, icon: Building },
-  Library: { image: library, icon: BookOpen },
-  'Sports Facilities': { image: sports, icon: Dumbbell },
-  Classrooms: { image: classroom, icon: Presentation },
+  'Campus Overview': { image: '/images/submitted-infra/campus-alt1.webp', icon: Building },
+  Library: { image: '/images/submitted-infra/library-3.webp', icon: BookOpen },
+  'Sports Facilities': { image: '/images/submitted-infra/sports-1.webp', icon: Dumbbell },
+  Classrooms: { image: '/images/submitted-infra/classroom-3.webp', icon: Presentation },
   Canteen: { image: canteen, icon: Coffee },
-  Auditorium: { image: auditorium, icon: Volume2 },
+  Auditorium: { image: '/images/submitted-infra/auditorium-1.webp', icon: Volume2 },
 };
 
-const InfrastructureHome = () => (
-  <InfrastructureLayout pageTitle="Infrastructure" breadcrumbPath="Home">
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:space-y-16 sm:py-14">
-      <section aria-labelledby="infrastructure-overview">
-        <div className="mb-7 max-w-2xl">
-          <h2 id="infrastructure-overview" className="border-l-4 border-[#ff8c00] pl-4 text-2xl font-bold text-[#177249] sm:text-3xl">Facilities at a Glance</h2>
-          <p className="mt-4 leading-relaxed text-neutral-700">Explore the teaching, study, and recreation spaces that support student life at Ananda Rao Circle.</p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {infrastructureMenuData.map(({ label, href, description }) => {
-            const { image, icon: Icon } = facilityMedia[label];
-            return (
-              <li key={href}>
-                <Link to={href} className="group block h-full overflow-hidden rounded-xl border border-[#177249]/15 bg-white transition-colors hover:border-[#177249] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#177249]">
-                  <img src={image} alt="" loading="lazy" className="aspect-[2/1] w-full object-cover" />
-                  <div className="p-5">
-                    <h3 className="flex items-center gap-2 font-semibold text-[#177249] group-hover:underline">
-                      <Icon className="size-5 shrink-0" aria-hidden="true" />
-                      {label}
-                      <ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true" />
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-700">{description}</p>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      <FacilityStats title="Campus in Numbers" items={[
-        { value: '2.5', label: 'Acres' },
-        { value: '21', label: 'Lecture rooms' },
-        { value: '3', label: 'Computer laboratories' },
-        { value: '700', label: 'Auditorium seats' },
-      ]} />
-    </div>
-  </InfrastructureLayout>
-);
+const campusHighlightsStrip = [
+  { src: '/images/submitted-infra/classroom-2.webp', caption: 'ICT-Enabled Classrooms' },
+  { src: '/images/submitted-infra/library-4.webp', caption: 'Library Reference Hall' },
+  { src: '/images/submitted-infra/computer-lab-2.webp', caption: 'Wi-Fi Computer Laboratory' },
+  { src: '/images/submitted-infra/auditorium-2.webp', caption: '800-Seat Auditorium' },
+];
+
+const InfrastructureHome = () => {
+  useScrollReveal();
+
+  return (
+    <InfrastructureLayout pageTitle="Infrastructure" breadcrumbPath="Home" showRelated={false}>
+      <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        {/* Featured Hero */}
+        <section className="about-animate-up grid items-center gap-8 rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] p-6 shadow-sm sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#177249]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#177249]">
+              <Building size={14} aria-hidden="true" />
+              Rajajinagar Campus · Bengaluru
+            </span>
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
+              Facilities Designed for Learning &amp; Student Life
+            </h2>
+            <p className="mt-3 leading-relaxed text-[#43534a]">
+              Explore the classrooms, 11 specialized laboratories, central library, sports grounds, canteen, and
+              800-seat auditorium that support holistic education at SJR College for Women.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <CampusTourModal>
+                {openModal => (
+                  <Button onClick={openModal} className="bg-[#177249] text-white hover:bg-[#0f3222]">
+                    <Eye className="mr-2 size-4" aria-hidden="true" />
+                    Take Virtual Tour
+                  </Button>
+                )}
+              </CampusTourModal>
+              <Link
+                to="/infrastructure/campus-overview"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#177249]/30 bg-white px-4 py-2 text-sm font-bold text-[#177249] hover:bg-[#edf5ef]"
+              >
+                Campus Overview
+              </Link>
+            </div>
+          </div>
+
+          <figure className="acad-card group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-md">
+            <img
+              src="/images/submitted-infra/campus-alt1.webp"
+              alt="SJR College for Women campus building in Rajajinagar"
+              className="aspect-[16/10] w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
+            />
+            <figcaption className="border-t-2 border-[#ff8c00] px-4 py-3 text-xs font-semibold text-[#153b2a]">
+              1/D, 59th &apos;C&apos; Cross Rd, IV &apos;M&apos; Block, Rajajinagar, Bengaluru
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* 6 Facilities Cards */}
+        <section aria-labelledby="infrastructure-overview" className="reveal-on-scroll acad-reveal">
+          <div className="mb-7 max-w-2xl">
+            <div className="mb-2 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            <h2 id="infrastructure-overview" className="text-2xl font-bold text-[#153b2a] sm:text-3xl">
+              Facilities at a Glance
+            </h2>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {infrastructureMenuData.map(({ label, href, description }) => {
+              const { image, icon: Icon } = facilityMedia[label];
+              return (
+                <li key={href}>
+                  <Link
+                    to={href}
+                    className="acad-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white shadow-xs"
+                  >
+                    <div className="aspect-[16/9] overflow-hidden bg-[#edf5ef]">
+                      <img
+                        src={image}
+                        alt={label}
+                        loading="lazy"
+                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="flex items-center gap-2 font-bold text-[#153b2a] group-hover:text-[#177249]">
+                        <span className="acad-icon grid size-9 shrink-0 place-items-center rounded-lg bg-[#edf5ef] text-[#177249]">
+                          <Icon className="size-4" aria-hidden="true" />
+                        </span>
+                        {label}
+                        <ArrowUpRight className="ml-auto size-4 shrink-0 text-[#ff8c00]" aria-hidden="true" />
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#43534a]">{description}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* Horizontal Photo Showcase */}
+        <section className="reveal-on-scroll acad-reveal">
+          <h2 className="mb-5 text-xl font-bold text-[#153b2a] sm:text-2xl">Inside Our Campus Spaces</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {campusHighlightsStrip.map(({ src, caption }) => (
+              <figure key={caption} className="acad-card group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-2xs">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={src}
+                    alt={caption}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="border-t-2 border-[#ff8c00] px-4 py-2.5 text-xs font-semibold text-[#153b2a]">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <FacilityStats
+          title="Campus in Numbers"
+          items={[
+            { value: '22', label: 'Classrooms' },
+            { value: '11', label: 'Laboratories' },
+            { value: '800', label: 'Auditorium seats' },
+            { value: '12,000', label: 'Library titles' },
+          ]}
+        />
+      </div>
+    </InfrastructureLayout>
+  );
+};
 
 export default InfrastructureHome;

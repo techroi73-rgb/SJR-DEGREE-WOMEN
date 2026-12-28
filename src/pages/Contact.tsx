@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, Clock3, Facebook, Mail, MapPin, Phone, Youtube } from 'lucide-react';
+import { ArrowUpRight, Clock3, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ContactEnquiryForm } from '@/components/ContactEnquiryForm';
 import { Footer } from '@/components/Footer';
@@ -13,14 +13,13 @@ import {
 } from '@/components/ui/breadcrumb';
 import { instituteContact, instituteName } from '@/data/institute';
 
-const mapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.8453637325783!2d77.57355497484156!3d12.981740587334896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1610ef2a42a9%3A0x3ab2ebaed5a7fb32!2sSri%20Jagadguru%20Renukacharya%20College%20of%20Science%20Arts%20And%20Commerce!5e0!3m2!1sen!2sin!4v1794468228964!5m2!1sen!2sin';
-const directionsUrl = 'https://www.google.com/maps/search/?api=1&query=9%20Race%20Course%20Road%2C%20Ananda%20Rao%20Circle%2C%20Bengaluru%20560009';
+const mapEmbedUrl = 'https://www.google.com/maps?q=SJR%20College%20for%20Women%2C%201%2FD%2C%2059th%20C%20Cross%20Rd%2C%20IV%20M%20Block%2C%20Gopalapura%2C%20Rajajinagar%2C%20Bengaluru%2C%20Karnataka%20560023&output=embed';
+const directionsUrl = 'https://www.google.com/maps/search/?api=1&query=SJR%20College%20for%20Women%2C%201%2FD%2C%2059th%20C%20Cross%20Rd%2C%20IV%20M%20Block%2C%20Gopalapura%2C%20Rajajinagar%2C%20Bengaluru%2C%20Karnataka%20560023';
 const hours = [
-  { days: 'Monday–Friday', time: '9:00 AM–5:00 PM' },
-  { days: 'Saturday', time: '9:00 AM–1:00 PM' },
+  { days: 'Monday–Friday', time: '8:30 AM – 3:30 PM' },
+  { days: 'Saturday', time: '8:30 AM – 12:30 PM' },
   { days: 'Sunday', time: 'Closed' },
 ];
-const offices = ['Admissions Office', 'Academic Office', 'Student Services', 'Placement Cell'];
 const linkStyle = 'rounded-sm font-semibold text-[#177249] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#177249]';
 
 const details = [
@@ -37,7 +36,12 @@ const details = [
   {
     title: 'Phone',
     icon: Phone,
-    content: <a href={instituteContact.phoneHref} className={linkStyle}>{instituteContact.phone}</a>,
+    content: (
+      <div className="space-y-1">
+        <a href="tel:08023359474" className={`block ${linkStyle}`}>Landline: 080-23359474</a>
+        <a href={instituteContact.phoneHref} className={`block text-xs ${linkStyle}`}>{instituteContact.phone}</a>
+      </div>
+    ),
   },
   {
     title: 'Email',
@@ -121,6 +125,26 @@ const Contact = () => (
                 <span>Official YouTube Channel</span>
                 <ArrowUpRight size={13} className="text-[#8b6528]" aria-hidden="true" />
               </a>
+              <a
+                href={instituteContact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#c28422]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#177249] shadow-sm transition-colors hover:border-[#c28422] hover:bg-[#edf5ef]"
+              >
+                <Instagram size={15} className="text-[#E4405F]" aria-hidden="true" />
+                <span>Instagram Page</span>
+                <ArrowUpRight size={13} className="text-[#8b6528]" aria-hidden="true" />
+              </a>
+              <a
+                href={instituteContact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#c28422]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#177249] shadow-sm transition-colors hover:border-[#c28422] hover:bg-[#edf5ef]"
+              >
+                <Linkedin size={15} className="text-[#0A66C2]" aria-hidden="true" />
+                <span>LinkedIn Page</span>
+                <ArrowUpRight size={13} className="text-[#8b6528]" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
@@ -133,7 +157,7 @@ const Contact = () => (
             </div>
             <iframe
               src={mapEmbedUrl}
-              title="Google Maps location of Sri Jagadguru Renukacharya College"
+              title="Google Maps location of SJR College for Women, Rajajinagar"
               width="600"
               height="450"
               style={{ border: 0 }}
@@ -156,19 +180,6 @@ const Contact = () => (
             <ContactEnquiryForm />
           </section>
         </div>
-
-        <section aria-labelledby="contact-offices-title" className="flex flex-wrap items-start gap-3 rounded-xl border border-[#177249]/15 bg-white px-4 py-4 sm:items-center sm:px-6">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#177249]/10 text-[#177249]">
-            <Building2 size={20} aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 id="contact-offices-title" className="font-bold text-[#153b2a]">Department contacts</h2>
-            <p className="mt-1 text-sm leading-relaxed text-neutral-700">Use the college phone or email above for these offices.</p>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[#153b2a]">
-              {offices.map(office => <li key={office}>{office}</li>)}
-            </ul>
-          </div>
-        </section>
       </div>
     </main>
     <Footer />

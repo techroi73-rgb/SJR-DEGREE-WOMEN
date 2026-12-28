@@ -43,63 +43,63 @@ const PlacementsOverview: React.FC = () => {
       breadcrumbPath="Placement"
       related={['brochure', 'companies', 'statistics', 'training', 'collaboration']}
     >
-      {/* 1. Placement Cell — DISHA (Original Heading, Quote, & Intro) */}
-      <section aria-labelledby="disha-heading" className="rounded-2xl border border-[#d6cfb8] bg-[#fbfaf6] p-6 shadow-sm sm:p-8 lg:p-10">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#c28422]/30 bg-[#c28422]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#8b6528]">
-              <Sparkles size={13} className="text-[#c28422]" aria-hidden="true" />
-              <span>Placement Cell</span>
+      {/* 1. Placement Cell — DISHA (Executive Dark Emerald Hero without Image) */}
+      <section aria-labelledby="disha-heading" className="about-animate-up rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#0f2e20] p-6 text-white shadow-xl sm:p-8 lg:p-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center">
+          <div className="flex flex-col justify-between gap-5">
+            <div>
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#ffcf80]">
+                <Sparkles size={13} className="text-[#ffcf80]" aria-hidden="true" />
+                <span>Placement Cell</span>
+              </div>
+
+              <h2 id="disha-heading" className="font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                PLACEMENT CELL: “DISHA”.
+              </h2>
+
+              {/* Original Motivational Quotation */}
+              <div className="my-5 rounded-xl border-l-4 border-[#ff8c00] bg-white/10 p-4 text-white backdrop-blur-xs sm:p-5">
+                <Quote size={20} className="mb-2 text-[#ffcf80] opacity-90" aria-hidden="true" />
+                <blockquote className="font-sans text-sm font-semibold italic leading-relaxed text-white sm:text-base">
+                  "DO NOT HIRE A PERSON WHO DOES YOUR WORK FOR MONEY, BUT HIRE A PERSON WHO DOES IT FOR IT”.
+                </blockquote>
+              </div>
+
+              {/* Original Placement Introduction Paragraph */}
+              <p className="text-sm leading-relaxed text-green-50/90 sm:text-base">
+                Placements are increasingly playing a major role in Higher level educational Institutions. We are very proud of success of our Systematic approach in helping our students in a Consequential career path. The Placement cell “ Disha ” plays a vital role in Shaping the Careers of Students.
+              </p>
             </div>
 
-            <h2 id="disha-heading" className="font-sans text-3xl font-bold tracking-tight text-[#177249] sm:text-4xl">
-              PLACEMENT CELL: “DISHA”.
-            </h2>
-
-            {/* Original Motivational Quotation */}
-            <div className="my-5 rounded-xl border-l-4 border-[#c28422] bg-[#f4f0e6] p-4 text-[#177249] sm:p-5">
-              <Quote size={20} className="mb-2 text-[#8b6528] opacity-80" aria-hidden="true" />
-              <blockquote className="font-sans text-sm font-semibold italic leading-relaxed text-[#177249] sm:text-base">
-                "DO NOT HIRE A PERSON WHO DOES YOUR WORK FOR MONEY, BUT HIRE A PERSON WHO DOES IT FOR IT”.
-              </blockquote>
-            </div>
-
-            {/* Original Placement Introduction Paragraph */}
-            <p className="text-sm leading-relaxed text-[#43534a] sm:text-base">
-              Placements are increasingly playing a major role in Higher level educational Institutions. We are very proud of success of our Systematic approach in helping our students in a Consequential career path. The Placement cell “ Disha ” plays a vital role in Shaping the Careers of Students.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link to="/contact" className={placementAction}>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#ff8c00] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#e07b00]"
+              >
                 <span>Connect with Placement Cell</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link
                 to={placementPages.brochure.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#d6cfb8] bg-white px-4 py-2.5 text-sm font-semibold text-[#177249] transition-colors hover:bg-[#edf5ef]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/20"
               >
                 <span>View Placement Brochure</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Verified Campus Training Photograph */}
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#d6cfb8] bg-[#177249] shadow-md sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]">
-            <img
-              src="/images/placements/soft-skills-training.jpg"
-              alt="Employability and soft skills training session at SJR College for Women"
-              className="h-full w-full object-cover object-center"
-              loading="lazy"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4 text-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#dfa03e]">
-                Disha Training in Action
-              </p>
-              <p className="mt-0.5 text-xs text-white/90">
-                Employability and soft skills training session at SJR College for Women
-              </p>
-            </div>
-          </div>
+          <dl className="grid gap-3">
+            {[
+              { value: '6 Pillars', label: 'Skill, Aptitude & Career Readiness' },
+              { value: '7 Drives', label: '2023–24 Disha Campus Activities' },
+              { value: 'IT & BFSI', label: 'Verified Recruiting Partners' },
+            ].map(({ value, label }) => (
+              <div key={label} className="flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-xs">
+                <dt className="text-xs font-medium text-green-50/90 sm:text-sm">{label}</dt>
+                <dd className="text-lg font-extrabold text-[#ffcf80]">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

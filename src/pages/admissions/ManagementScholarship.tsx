@@ -111,21 +111,41 @@ const ManagementScholarship = () => {
 
   return (
     <AdmissionsLayout pageTitle="Management Scholarship Application" breadcrumbPath="Management Scholarship" category="Admissions" branded>
-      <section className="py-12 bg-background">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section className="py-10 bg-background sm:py-12">
+        <div className="container mx-auto px-4 max-w-5xl">
 
-          {/* Introduction */}
-          <Card className="p-8 mb-10 border-l-4 border-primary shadow-md">
+          {/* Scholarship Introduction & Checklist */}
+          <div className="mb-10 grid items-stretch gap-6 rounded-3xl border border-[#d6e6dc] border-l-4 border-l-[#ff8c00] bg-white p-6 shadow-sm sm:p-8 md:grid-cols-[1.15fr_0.9fr]">
             <div className="flex items-start gap-4">
-              <Award className="w-10 h-10 text-primary flex-shrink-0 mt-1" />
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
+                <Award className="size-6" aria-hidden="true" />
+              </span>
               <div>
-                <h2 className="text-2xl font-bold text-primary mb-2">Supporting Merit • Encouraging Excellence</h2>
-                <p className="text-muted-foreground leading-relaxed">
-                  The Management Scholarship is instituted to support meritorious and deserving students by providing financial assistance and encouraging academic excellence. Eligible students are invited to apply through the online application form below.
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">SJRC Management Aid</span>
+                <h2 className="mt-1 text-2xl font-bold text-[#153b2a]">Management Scholarship Application</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#43534a]">
+                  Apply for financial assistance under Merit, Need-Based, Management, or Special Category scholarships. Keep your passport photo, 10th/12th marks cards, and Income Certificate ready (PDF/JPG/PNG, max 2 MB each).
                 </p>
               </div>
             </div>
-          </Card>
+            <div className="rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#177249]">Required Documents</p>
+              <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#384c40] sm:text-sm">
+                <li className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+                  <span>Previous Qualifying Examination Marks Card</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+                  <span>Valid Family Income Certificate</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="size-1.5 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+                  <span>Passport-Size Photograph &amp; Admission Reference</span>
+                </li>
+              </ul>
+            </div>
+          </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
 

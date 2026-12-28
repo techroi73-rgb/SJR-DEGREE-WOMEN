@@ -2,11 +2,11 @@ export const instituteName = 'SJR College for Women';
 export const instituteNameFull = 'Sri Jagadguru Renukacharya College for Women';
 export const instituteNameKannada = 'ಎಸ್.ಜೆ.ಆರ್. ಮಹಿಳಾ ಕಾಲೇಜು, ರಾಜಾಜಿನಗರ';
 export const accreditation =
-  'Affiliated to Bengaluru City University, recognised by UGC and NAAC Accredited';
+  'Affiliated to Dr. Manmohansingh Bengaluru City University, recognised by UGC and NAAC Accredited';
 export const accreditationFull =
-  'Affiliated to Bengaluru City University, recognised by UGC under Sections 2(f) & 12(B), and NAAC Accredited (Cycle 4: B++ Grade, CGPA 2.95, valid 2023–2028; Cycle 3: A Grade, CGPA 3.09)';
-export const naacGrade = 'B++';
-export const naacCycleLabel = 'Cycle 4 (2023–2028)';
+  'Affiliated to Dr. Manmohansingh Bengaluru City University, recognised by UGC under Sections 2(f) & 12(B) (29th Jan 2002), and completed NAAC 4th cycle (2023–2028)';
+export const naacGrade = '4th Cycle';
+export const naacCycleLabel = 'Completed NAAC 4th cycle (2023–2028)';
 export const principalName = 'Dr. Prema Siddaraju';
 export const principalCredentials = 'Principal, SJR College for Women';
 
@@ -22,6 +22,7 @@ export const availableProgrammes = [
   { id: 'bcom', name: 'B.Com', fullName: 'Bachelor of Commerce', href: '/academics/bcom' },
   { id: 'bba', name: 'BBA', fullName: 'Bachelor of Business Administration', href: '/academics/bba' },
   { id: 'bca', name: 'BCA', fullName: 'Bachelor of Computer Applications', href: '/academics/bca' },
+  { id: 'bda', name: 'B.Com with BDA', fullName: 'Business Data Analytics', href: '/academics/bda' },
   { id: 'mcom', name: 'M.Com', fullName: 'Master of Commerce', href: '/academics/mcom' },
 ] as const;
 
@@ -35,9 +36,11 @@ export const instituteContact = {
   email: 'sjrwomenscollege@gmail.com',
   principalEmail: 'principal@sjrcw.edu.in',
   iqacEmail: 'iqac.sjrcw@gmail.com',
-  address: "1/D, 59th 'C' Cross, IV 'M' Block, Gopalapura, Rajajinagar, Bengaluru – 560010, Karnataka",
+  address: "1/D, 59th 'C' Cross Rd, IV 'M' Block, Gopalapura, Rajajinagar, Bengaluru, Karnataka 560023",
   website: 'https://www.sjrcw.edu.in/',
   youtube: 'https://www.youtube.com/channel/UCNfkDEB6xReoJkbGv8kOUOw',
   facebook: 'https://www.facebook.com/sjrcw',
-  timings: 'Mon–Fri: 8:30 AM – 4:00 PM | Sat: 8:30 AM – 1:00 PM',
+  instagram: 'https://www.instagram.com/',
+  linkedin: 'https://www.linkedin.com/',
+  timings: 'Mon–Fri: 8:30 AM – 3:30 PM | Sat: 8:30 AM – 12:30 PM',
 };

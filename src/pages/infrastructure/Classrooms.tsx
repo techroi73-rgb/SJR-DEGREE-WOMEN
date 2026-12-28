@@ -1,6 +1,6 @@
 import { BookOpen, Lightbulb, Monitor, Presentation, ScreenShare, Users, Wifi, Wind } from 'lucide-react';
 import { InfrastructureLayout } from '@/components/layout/InfrastructureLayout';
-import classroom from '@/assets/sjr-classroom.jpg';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { FacilityCards, FacilityIntro, FacilitySection } from './FacilityContent';
 
 const features = [
@@ -14,28 +14,76 @@ const features = [
   { icon: Lightbulb, title: 'Student-Friendly Layout', description: 'Seating faces the teaching area so students can follow board work and presentations.' },
 ];
 
-const Classrooms = () => (
-  <InfrastructureLayout pageTitle="Classrooms" showRelated={false}>
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:space-y-16 sm:py-14">
-      <FacilityIntro title="Technology-Enhanced Learning Spaces" photo={classroom} alt="Faculty member teaching students in a college classroom">
-        <p>Classrooms pair familiar board-based teaching with LCD projection and digital resources. Faculty can work through problems, share multimedia material, and lead discussions within the same lesson.</p>
-      </FacilityIntro>
-      <FacilitySection title="Classroom Features">
-        <FacilityCards items={features} columns="sm:grid-cols-2 lg:grid-cols-4" />
-      </FacilitySection>
-      <section className="grid gap-5 rounded-2xl bg-[#177249] p-6 text-white sm:grid-cols-[auto_1fr] sm:items-center sm:p-9">
-        <div className="sm:border-r sm:border-white/25 sm:pr-8">
-          <p className="text-4xl font-bold tabular-nums">21</p>
-          <p className="mt-1 text-sm">Lecture rooms reported</p>
+const classroomGallery = [
+  { src: '/images/submitted-infra/classroom-1.webp', caption: 'Interactive lecture with projector & board' },
+  { src: '/images/submitted-infra/classroom-2.webp', caption: 'Spacious ventilated lecture hall' },
+  { src: '/images/departments-drive/classroom-229.webp', caption: 'Engaged student classroom session' },
+];
+
+const Classrooms = () => {
+  useScrollReveal();
+
+  return (
+    <InfrastructureLayout pageTitle="Classrooms" showRelated={false}>
+      <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <FacilityIntro
+          title="Technology-Enhanced Learning Spaces"
+          photo="/images/submitted-infra/classroom-3.webp"
+          alt="Faculty member teaching students in a college classroom"
+        >
+          <p>
+            Classrooms pair familiar board-based teaching with LCD projection and digital resources. Faculty can work
+            through problems, share multimedia material, and lead discussions within the same lesson.
+          </p>
+        </FacilityIntro>
+
+        {/* 3-Photo Classroom Showcase */}
+        <section className="reveal-on-scroll acad-reveal">
+          <div className="mb-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ff8c00]">Teaching Environments</p>
+            <h2 className="text-2xl font-bold text-[#153b2a] sm:text-3xl">Inside Our Lecture Rooms</h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {classroomGallery.map(({ src, caption }) => (
+              <figure key={src} className="acad-card group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-xs">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={src}
+                    alt={caption}
+                    loading="lazy"
+                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <figcaption className="border-t-2 border-[#ff8c00] px-4 py-3 text-xs font-semibold text-[#153b2a]">
+                  {caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <div className="reveal-on-scroll acad-reveal">
+          <FacilitySection title="Classroom Features">
+            <FacilityCards items={features} columns="sm:grid-cols-2 lg:grid-cols-4" />
+          </FacilitySection>
         </div>
-        <div>
-          <h2 className="text-xl font-semibold sm:text-2xl">Room for Different Ways to Learn</h2>
-          <p className="mt-2 max-w-2xl leading-relaxed">The spaces support lectures, group discussions, and multimedia presentations. Faculty also share notes, assignments, and question banks for review after class.</p>
-          <a className="mt-3 inline-block text-sm font-medium underline underline-offset-4 hover:decoration-[#ff8c00]" href="https://sjrc.edu.in/wp-content/uploads/2023/06/SSR-2023-24.pdf#page=43" target="_blank" rel="noopener noreferrer">College Self-Study Report (PDF)</a>
-        </div>
-      </section>
-    </div>
-  </InfrastructureLayout>
-);
+
+        <section className="reveal-on-scroll acad-reveal grid gap-5 rounded-3xl border-b-4 border-b-[#ff8c00] bg-gradient-to-r from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-lg sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
+          <div className="sm:border-r sm:border-white/25 sm:pr-10">
+            <p className="text-5xl font-extrabold tabular-nums text-[#ffcf80]">22</p>
+            <p className="mt-1 text-sm font-semibold">Lecture rooms reported</p>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold sm:text-2xl">Room for Different Ways to Learn</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-green-50/90 sm:text-base">
+              The spaces support lectures, group discussions, and multimedia presentations. Faculty also share notes,
+              assignments, and question banks for review after class.
+            </p>
+          </div>
+        </section>
+      </div>
+    </InfrastructureLayout>
+  );
+};
 
 export default Classrooms;

@@ -3,20 +3,27 @@ import type { LucideIcon } from 'lucide-react';
 
 interface FacilityIntroProps {
   title: string;
-  photo: string;
-  alt: string;
+  photo?: string;
+  alt?: string;
   children: ReactNode;
 }
 
 export const FacilityIntro = ({ title, photo, alt, children }: FacilityIntroProps) => (
-  <section className="grid overflow-hidden rounded-2xl border border-[#177249]/15 bg-[#177249]/5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+  <section
+    className={`about-animate-up overflow-hidden rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] shadow-sm ${
+      photo ? 'grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]' : ''
+    }`}
+  >
     <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
-      <h2 className="border-l-4 border-[#ff8c00] pl-4 text-2xl font-bold leading-tight text-[#177249] sm:text-3xl lg:text-4xl">{title}</h2>
-      <div className="mt-5 space-y-3 leading-relaxed text-neutral-700">{children}</div>
+      <div className="mb-3 h-1 w-12 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+      <h2 className="text-2xl font-bold leading-tight text-[#153b2a] sm:text-3xl lg:text-4xl">{title}</h2>
+      <div className="mt-4 space-y-3 leading-relaxed text-[#43534a]">{children}</div>
     </div>
-    <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-72">
-      <img src={photo} alt={alt} className="absolute inset-0 size-full object-cover" />
-    </div>
+    {photo && (
+      <div className="group overflow-hidden bg-[#f8fbf8]">
+        <img src={photo} alt={alt ?? ''} className="aspect-[3/2] size-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105" />
+      </div>
+    )}
   </section>
 );
 
@@ -34,15 +41,15 @@ export interface FacilityFeature {
 }
 
 export const FacilityCards = ({ items, columns = 'sm:grid-cols-2 lg:grid-cols-3' }: { items: readonly FacilityFeature[]; columns?: string }) => (
-  <ul className={`grid gap-3 sm:gap-4 ${columns}`}>
+  <ul className={`grid gap-4 ${columns}`}>
     {items.map(({ icon: Icon, title, description }) => (
-      <li key={title} className="flex items-start gap-4 rounded-xl border border-[#177249]/15 bg-white p-4 sm:p-5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#177249]/10 text-[#177249]">
+      <li key={title} className="acad-card flex items-start gap-4 rounded-2xl border border-[#d6e6dc] bg-white p-5 shadow-xs">
+        <span className="acad-icon grid size-11 shrink-0 place-items-center rounded-xl bg-[#edf5ef] text-[#177249]">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h3 className="font-semibold leading-snug text-[#177249]">{title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-neutral-700">{description}</p>
+          <h3 className="font-bold leading-snug text-[#153b2a]">{title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[#43534a]">{description}</p>
         </div>
       </li>
     ))}

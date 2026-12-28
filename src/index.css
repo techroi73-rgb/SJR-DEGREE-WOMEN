@@ -299,3 +299,114 @@
     line-height: 1.15rem;
   }
 }
+
+/* About Inner Pages — Smooth Animations & Elevated Card Styles */
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.about-animate-up {
+  animation: aboutFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-animate-scale {
+  animation: aboutScaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(21, 59, 42, 0.12);
+  border-color: rgba(23, 114, 73, 0.45);
+}
+
+.about-stagger-1 { animation-delay: 0.04s; }
+.about-stagger-2 { animation-delay: 0.09s; }
+.about-stagger-3 { animation-delay: 0.14s; }
+.about-stagger-4 { animation-delay: 0.19s; }
+.about-stagger-5 { animation-delay: 0.24s; }
+.about-stagger-6 { animation-delay: 0.29s; }
+.about-stagger-7 { animation-delay: 0.34s; }
+.about-stagger-8 { animation-delay: 0.39s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-animate-up,
+  .about-animate-scale {
+    animation: none !important;
+  }
+  .about-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Academics Pages — Scroll Reveal, 3D Hover Lift & Icon Micro-interactions */
+.acad-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acad-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.acad-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.acad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px -10px rgba(21, 59, 42, 0.16);
+  border-color: rgba(23, 114, 73, 0.45);
+}
+
+.acad-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+.acad-card:hover .acad-icon {
+  transform: scale(1.1) rotate(-3deg);
+  background-color: #177249;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acad-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .acad-card:hover,
+  .acad-card:hover .acad-icon {
+    transform: none !important;
+  }
+}

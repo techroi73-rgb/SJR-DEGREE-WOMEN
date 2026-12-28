@@ -1,99 +1,121 @@
-import { Film, Youtube, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Play, X } from 'lucide-react';
 import { MediaCenterLayout } from '@/components/layout/MediaCenterLayout';
-import { instituteContact } from '@/data/institute';
-import campus from '@/assets/sjr-administrative-block.jpg';
-import classroom from '@/assets/sjr-teacher-guidance.jpg';
-import performance from '@/assets/gallery-cultural-fest.jpg';
 
-const clips = {
-  campus: {
+interface VideoItem {
+  id: string;
+  src: string;
+  title: string;
+  poster: string;
+}
+
+const videoItems: VideoItem[] = [
+  {
     id: 'campus-walkthrough',
+    src: '/media-center/campus-walkthrough.mp4',
     title: 'A walk through campus',
-    poster: campus,
-    description: 'Start outside the administrative block, then look inside a classroom and the library reading room.',
+    poster: '/images/submitted-infra/campus-alt1.webp',
   },
-  learning: {
+  {
     id: 'learning-in-action',
+    src: '/media-center/learning-in-action.mp4',
     title: 'Learning in action',
-    poster: classroom,
-    description: 'See faculty guidance in a classroom, students working on a computer lab project, and an interview preparation session.',
+    poster: '/images/departments-drive/classroom-229.webp',
   },
-  activities: {
+  {
     id: 'beyond-the-classroom',
+    src: '/media-center/beyond-the-classroom.mp4',
     title: 'Beyond the classroom',
-    poster: performance,
-    description: 'See a cultural performance, students playing table tennis, and a group photograph of a sports team.',
+    poster: '/images/gallery-drive/events-1.webp',
   },
-};
+  {
+    id: 'campus-laboratories',
+    src: '/media-center/learning-in-action.mp4',
+    title: 'Campus laboratories and library',
+    poster: '/images/gallery-drive/labs-1.webp',
+  },
+];
 
-const ClipPlayer = ({ clip }: { clip: typeof clips.campus }) => (
-  <video
-    controls
-    playsInline
-    preload="none"
-    poster={clip.poster}
-    aria-label={clip.title}
-    aria-describedby={`${clip.id}-description`}
-    className="block aspect-video w-full bg-[#153b2a] object-contain"
-  >
-    <source src={`/media-center/${clip.id}.mp4`} type="video/mp4" />
-    <a href={`/media-center/${clip.id}.mp4`} download>Download {clip.title}</a>
-  </video>
-);
+const Videos = () => {
+  const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null);
 
-const Videos = () => (
-  <MediaCenterLayout page="video" previewNote="These sample photo tours use campus photographs and contain no audio.">
-    <section aria-labelledby="campus-tour-video" className="grid overflow-hidden rounded-2xl border border-[#177249]/15 bg-[#177249]/5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center">
-      <div className="p-5 sm:p-8 lg:p-10">
-        <div className="mb-4 grid size-11 place-items-center rounded-lg bg-[#177249]/10 text-[#177249]">
-          <Film className="size-5" aria-hidden="true" />
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
+
+  return (
+    <MediaCenterLayout page="video" showRelated={false}>
+      <section aria-label="Video Gallery">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {videoItems.map(item => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveVideo(item)}
+              aria-label={`Play ${item.title}`}
+              className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#153b2a] shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8c00]"
+            >
+              <img
+                src={item.poster}
+                alt={item.title}
+                loading="lazy"
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#177249]"
+              >
+                <Play className="ml-0.5 size-5 fill-white text-white" />
+              </span>
+            </button>
+          ))}
         </div>
-        <h2 id="campus-tour-video" className="text-2xl font-bold text-[#177249] sm:text-3xl">{clips.campus.title}</h2>
-        <p id={`${clips.campus.id}-description`} className="mt-3 leading-relaxed text-neutral-700">{clips.campus.description}</p>
-      </div>
-      <ClipPlayer clip={clips.campus} />
-    </section>
+      </section>
 
-    <section aria-labelledby="more-campus-videos">
-      <h2 id="more-campus-videos" className="mb-5 border-b border-[#177249]/20 pb-3 text-2xl font-bold text-[#177249] sm:text-3xl">More campus photo tours</h2>
-      <div className="grid gap-5 sm:grid-cols-2">
-        {[clips.learning, clips.activities].map(clip => (
-          <article key={clip.id} className="overflow-hidden rounded-xl border border-[#177249]/15 bg-white">
-            <ClipPlayer clip={clip} />
-            <div className="p-5 sm:p-6">
-              <h3 className="text-lg font-bold text-[#177249]">{clip.title}</h3>
-              <p id={`${clip.id}-description`} className="mt-2 text-sm leading-relaxed text-neutral-700">{clip.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-    <section aria-labelledby="youtube-channel" className="mt-8 rounded-xl border border-[#c28422]/30 bg-gradient-to-br from-[#177249] to-[#0e271c] p-6 text-white sm:p-8">
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 text-[#dfa03e]">
-            <Youtube size={22} className="text-[#FF0000]" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-wider">Official YouTube Channel</span>
-          </div>
-          <h2 id="youtube-channel" className="mt-1 font-sans text-xl font-bold text-white sm:text-2xl">
-            Watch More on SJR College for Women YouTube
-          </h2>
-          <p className="mt-1 text-xs text-white/80">
-            Subscribe for campus events, annual day celebrations, student activities, and special guest lectures.
-          </p>
-        </div>
-        <a
-          href={instituteContact.youtube}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#ff8c00] px-4 py-2.5 text-xs font-bold text-white shadow transition-colors hover:bg-[#e67e00]"
+      {activeVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          onClick={() => setActiveVideo(null)}
         >
-          <span>Visit YouTube Channel</span>
-          <ArrowUpRight size={14} className="text-white" aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  </MediaCenterLayout>
-);
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-[#153b2a] shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveVideo(null)}
+              aria-label="Close video player"
+              className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-black/60 text-white transition-colors hover:bg-[#ff8c00]"
+            >
+              <X className="size-5" />
+            </button>
+            <video
+              key={activeVideo.id}
+              controls
+              autoPlay
+              playsInline
+              poster={activeVideo.poster}
+              className="block aspect-video w-full bg-black object-contain"
+            >
+              <source src={activeVideo.src} type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      )}
+    </MediaCenterLayout>
+  );
+};
 
 export default Videos;

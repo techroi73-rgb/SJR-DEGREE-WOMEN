@@ -7,6 +7,12 @@ export interface CourseCombination {
   labs?: string[];
 }
 
+export interface CourseHighlightCard {
+  title: string;
+  description?: string;
+  tag?: string;
+}
+
 export interface CourseDetails {
   level: 'undergraduate' | 'postgraduate';
   summary: string;
@@ -20,6 +26,9 @@ export interface CourseDetails {
   skills: string[];
   careers: string;
   benefits: { title: string; description: string }[];
+  specializations: CourseHighlightCard[];
+  whyChooseSjr: CourseHighlightCard[];
+  careerOpportunities: CourseHighlightCard[];
   syllabi: { label: string; href: string }[];
   sourceUrl: string;
 }
@@ -128,6 +137,32 @@ export const courseDetails: Record<AvailableProgramme['id'], CourseDetails> = {
       { title: 'Dedicated Science & Computing Labs', description: 'Well-equipped Physics, Chemistry, Botany, Biotechnology, Mathematics, and Computer Science laboratories.' },
       { title: 'Research & Academic Mentorship', description: 'Guided research projects, science exhibitions, seminars, and industrial/institutional visits.' },
     ],
+    specializations: [
+      { title: 'Physics, Mathematics & Computer Science', description: 'Classical & modern physics, analytical mathematics, and programming for computing domains.' },
+      { title: 'Physics, Chemistry & Mathematics', description: 'Core physical and chemical sciences paired with quantitative modelling and experimental methods.' },
+      { title: 'Chemistry, Botany & Biotechnology', description: 'Applied life sciences covering plant biology, green chemistry, nanoscience, and food biotechnology.' },
+      { title: 'Chemistry, Botany & Zoology', description: 'Biological and chemical sciences exploring biodiversity, physiology, and laboratory analysis.' },
+      { title: 'Mathematical & Computational Modelling', description: 'Solving mathematical problems and verifying outputs in the Mathematics computing laboratory.' },
+      { title: 'Research Projects & Open Electives', description: 'Guided student research alongside electives such as Green Chemistry and Physics for All.' },
+    ],
+    whyChooseSjr: [
+      { title: '6 dedicated Physics, Chemistry, Botany, Biotech, Zoology & Maths labs' },
+      { title: 'Wi-Fi enabled Computer Science laboratory for PMCS computing practicals' },
+      { title: 'Experienced Ph.D. & M.Phil. science faculty guiding student research' },
+      { title: 'Interdisciplinary open electives, science exhibitions & seminars' },
+      { title: 'Value-added Python certification and competitive exam workshops' },
+      { title: 'Disha Placement Cell & progression support for M.Sc. and research' },
+    ],
+    careerOpportunities: [
+      { title: 'Research Scientist' },
+      { title: 'Quality Control Analyst' },
+      { title: 'Project Assistant' },
+      { title: 'IT & Software Support' },
+      { title: 'Biotech Lab Analyst' },
+      { title: 'Microbiological Analyst' },
+      { title: 'Defence & Aerospace Tech' },
+      { title: 'Teaching & Higher Studies (M.Sc.)' },
+    ],
     syllabi: [
       { label: 'UG Courses Overview (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/ug-courses/' },
       { label: 'SJRCW Syllabus Archive', href: 'https://www.sjrcw.edu.in/syllabus/' },
@@ -160,6 +195,35 @@ export const courseDetails: Record<AvailableProgramme['id'], CourseDetails> = {
     benefits: [
       { title: 'Functional Business Laboratory', description: 'Hands-on exposure to commercial documents, banking workflows, and financial analysis.' },
       { title: 'Career & Add-On Support', description: 'Integrated enrichment programmes including Tally Prime with GST, Advanced Excel, and Disha placement support.' },
+    ],
+    specializations: [
+      { title: 'Financial Accounting', description: 'Preparation of financial statements, ledger management, and accounting standards.' },
+      { title: 'Corporate Accounting', description: 'Company accounts, corporate reporting, valuation, and statutory disclosures.' },
+      { title: 'Financial Management', description: 'Capital budgeting, working capital management, and corporate investment decisions.' },
+      { title: 'Income Tax', description: 'Direct tax computation, assessment procedures, deductions, and tax planning.' },
+      { title: 'Goods & Service Tax (GST)', description: 'GST framework, registration, invoicing, return filing, and compliance procedures.' },
+      { title: 'Management & Cost Accounting', description: 'Decision-making tools, ratio analysis, budgeting, and cost control techniques.' },
+      { title: 'Principles & Practice of Auditing', description: 'Audit planning, internal controls, verification procedures, and audit reporting.' },
+      { title: 'Strategic & Risk Management', description: 'Strategic business decisions, commercial regulation, and enterprise risk analysis.' },
+      { title: 'Business Lab & Banking Workflows', description: 'Practical exposure to commercial documents, banking instruments, and Tally Prime.' },
+    ],
+    whyChooseSjr: [
+      { title: 'Comprehensive commerce curriculum aligned with BCU & NEP 2020' },
+      { title: 'Functional Business Laboratory for hands-on commercial & banking practice' },
+      { title: 'Integrated Tally Prime with GST, Advanced Excel & BFSI certifications' },
+      { title: 'Experienced faculty mentoring university rank holders since 1990' },
+      { title: 'Ideal foundation for CA, CMA, CS, M.Com, and MBA pathways' },
+      { title: 'Disha Placement Cell assistance with leading corporate & finance recruiters' },
+    ],
+    careerOpportunities: [
+      { title: 'Tax & Audit Associate' },
+      { title: 'GST Practitioner' },
+      { title: 'Accounts Executive' },
+      { title: 'Banking & Insurance' },
+      { title: 'Business Valuation Analyst' },
+      { title: 'Practice Management' },
+      { title: 'Corporate Trainer' },
+      { title: 'M.Com / CA / CMA Pathway' },
     ],
     syllabi: [
       { label: 'B.Com Course Page (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/bcom/' },
@@ -194,6 +258,32 @@ export const courseDetails: Record<AvailableProgramme['id'], CourseDetails> = {
       { title: 'Enable Management Forum', description: 'Regular debates, business quizzes, case discussions, and management games build practical acumen.' },
       { title: 'Industry-Aligned Enrichment', description: 'Supported by add-on courses in Advanced Excel, Soft Skills, and BFSI training.' },
     ],
+    specializations: [
+      { title: 'Financial Management', description: 'Corporate finance, capital decisions, and financial performance analysis.' },
+      { title: 'Marketing & Brand Strategy', description: 'Consumer behaviour, market dynamics, branding, and sales management.' },
+      { title: 'Human Resource Management', description: 'People management, organizational behaviour, and workplace leadership.' },
+      { title: 'Entrepreneurship Development', description: 'Business planning, startup ideation, and small-enterprise management.' },
+      { title: 'Business Communication & Leadership', description: 'Executive presentation, negotiation, and interpersonal team skills.' },
+      { title: 'Operations & Management Cases', description: 'Applying management theory to real-world business problems via case discussions.' },
+    ],
+    whyChooseSjr: [
+      { title: 'Active “Enable” Management Forum for quizzes, debates & case competitions' },
+      { title: 'Structured industrial visits, seminars & management workshops' },
+      { title: 'KSDC-partnered Employability, Soft Skills & Communication training' },
+      { title: 'Value-added certifications in Advanced Excel and BFSI workflows' },
+      { title: 'Experienced management faculty focused on real-world business readiness' },
+      { title: 'Strong pathway to MBA, M.Com, corporate roles & entrepreneurship' },
+    ],
+    careerOpportunities: [
+      { title: 'Marketing Executive' },
+      { title: 'HR Coordinator' },
+      { title: 'General Administrator' },
+      { title: 'Accounts Executive' },
+      { title: 'Sales & Marketing Specialist' },
+      { title: 'Organizational Advisor' },
+      { title: 'Corporate Trainer' },
+      { title: 'Entrepreneur / MBA Pathway' },
+    ],
     syllabi: [
       { label: 'BBA Course Page (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/bba/' },
       { label: 'UG Courses Overview (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/ug-courses/' },
@@ -227,9 +317,94 @@ export const courseDetails: Record<AvailableProgramme['id'], CourseDetails> = {
       { title: 'Wi-Fi Enabled Computer Lab & Techno-Vision Club', description: 'Hands-on coding, debugging competitions, technical seminars, and Industry 4.0 workshops.' },
       { title: 'Placement Track Record', description: 'Active campus recruitment drives by IT employers and Q-Spiders Campus Connect.' },
     ],
+    specializations: [
+      { title: 'Programming & Data Structures', description: 'Structured coding, object-oriented programming, algorithms, and logic building.' },
+      { title: 'Database Management Systems', description: 'Relational database design, SQL querying, and enterprise data handling.' },
+      { title: 'Web Technologies', description: 'Front-end and back-end web application design and modern web tools.' },
+      { title: 'Software Engineering & Testing', description: 'Requirement analysis, software lifecycle practices, and application testing.' },
+      { title: 'Python & Modern Scripting', description: 'Practical Python programming for automation, scripting, and problem-solving.' },
+      { title: 'Cyber Ethics & Networking', description: 'Computer networks, cyber regulations, and collaborative software teamwork.' },
+    ],
+    whyChooseSjr: [
+      { title: 'Wi-Fi enabled Computer Science laboratory with modern workstations' },
+      { title: 'Active “Techno-Vision” IT Club for coding, debugging & Industry 4.0 seminars' },
+      { title: 'Pre-placement technical training via Q-Spiders Campus Connect' },
+      { title: 'Hands-on Python certification and project-based laboratory learning' },
+      { title: 'Focus on cyber regulations, professional ethics & team leadership' },
+      { title: 'Campus recruitment drives by leading IT companies via Disha Cell' },
+    ],
+    careerOpportunities: [
+      { title: 'Software Developer' },
+      { title: 'Software Tester / QA' },
+      { title: 'Web Application Developer' },
+      { title: 'Database Administrator' },
+      { title: 'Application Support Engineer' },
+      { title: 'IT Corporate Trainer' },
+      { title: 'Tech Entrepreneur' },
+      { title: 'MCA / M.Sc. (CS) Pathway' },
+    ],
     syllabi: [
       { label: 'UG Courses Overview (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/ug-courses/' },
       { label: 'Computer Science Department', href: 'https://www.sjrcw.edu.in/computer-science/' },
+    ],
+    sourceUrl: 'https://www.sjrcw.edu.in/ug-courses/',
+  },
+  bda: {
+    level: 'undergraduate',
+    summary: 'Newly added in 2026–27: Commerce combined with Business Data Analytics for data-driven careers.',
+    durationNote: 'Newly introduced in the academic year 2026–27 under Dr. Manmohansingh Bengaluru City University (verify current intake & semester scheme with the college office).',
+    eligibility: '10+2 / II PUC (Commerce / Science / equivalent) as per university norms',
+    affiliation: 'Dr. Manmohansingh Bengaluru City University',
+    introduction:
+      'Introduced in the academic year 2026–27, the B.Com with Business Data Analytics (BDA) programme equips students with core commerce foundations alongside modern business analytics, spreadsheet modelling, and data-driven decision-making skills.',
+    overview:
+      'Combining accounting, finance, and business fundamentals with analytics tools and practical laboratory training, B.Com with BDA prepares women graduates for emerging roles in business intelligence, financial analytics, consulting, and corporate operations.',
+    learning: [
+      { title: 'Core Commerce & Accounting', description: 'Financial accounting, taxation, corporate law, and business management foundations.' },
+      { title: 'Business Data Analytics', description: 'Data analysis, reporting, visualization, and quantitative decision-making for business.' },
+      { title: 'Practical Tool Training', description: 'Hands-on exposure to modern analytics, spreadsheet, and database tools.' },
+      { title: 'Industry Readiness', description: 'Project-oriented learning designed to align with contemporary analytics careers.' },
+    ],
+    skills: [
+      'Financial & business accounting fundamentals',
+      'Data analysis, interpretation, and business reporting',
+      'Analytical problem-solving and decision support',
+    ],
+    careers:
+      'Graduates can pursue careers as Business Analysts, Junior Data Analysts, Financial Analysts, Operations Executives, Accounting Analysts, or advance to postgraduate programmes in Commerce, Management, or Analytics.',
+    benefits: [
+      { title: 'Newly Launched 2026–27', description: 'Designed to blend traditional commerce strengths with high-demand business analytics skills.' },
+      { title: 'Holistic Support & Placements', description: 'Supported by computer labs, Disha Placement Cell, and add-on skill certifications.' },
+    ],
+    specializations: [
+      { title: 'Financial & Corporate Accounting', description: 'Core accounting principles, corporate reporting, and financial analysis.' },
+      { title: 'Business Data Analytics', description: 'Quantitative business analysis, metrics interpretation, and decision support.' },
+      { title: 'Spreadsheet Modelling', description: 'Advanced Excel modelling, pivot tables, lookup workflows, and forecasting.' },
+      { title: 'Data Visualization & Reporting', description: 'Structuring management dashboards and clear business intelligence reports.' },
+      { title: 'Database & Query Fundamentals', description: 'Working with structured commercial datasets and relational database tools.' },
+      { title: 'Taxation & Business Law', description: 'Foundational direct/indirect tax concepts and corporate regulatory awareness.' },
+    ],
+    whyChooseSjr: [
+      { title: 'Newly launched 2026–27 programme under Dr. Manmohansingh Bengaluru City University' },
+      { title: 'Blends core Commerce & Accounting with high-demand Business Data Analytics' },
+      { title: 'Jointly supported by Commerce faculty and Wi-Fi enabled Computer Labs' },
+      { title: 'Complementary certifications in Tally Prime, Advanced Excel & Python' },
+      { title: 'Project-oriented learning aligned with modern corporate analytics roles' },
+      { title: 'Disha Placement Cell career guidance and employability workshops' },
+    ],
+    careerOpportunities: [
+      { title: 'Business Analyst' },
+      { title: 'Junior Data Analyst' },
+      { title: 'Financial Analyst' },
+      { title: 'Accounting Analyst' },
+      { title: 'MIS & Reporting Executive' },
+      { title: 'Operations Executive' },
+      { title: 'Consulting Associate' },
+      { title: 'M.Com / MBA (Analytics)' },
+    ],
+    syllabi: [
+      { label: 'Admissions & Programme Enquiry', href: '/admissions/online-application' },
+      { label: 'Annual Report 2023–24 (PDF)', href: '/documents/Annual-Report-23-24.pdf' },
     ],
     sourceUrl: 'https://www.sjrcw.edu.in/ug-courses/',
   },
@@ -259,6 +434,32 @@ export const courseDetails: Record<AvailableProgramme['id'], CourseDetails> = {
     benefits: [
       { title: 'Consistent Academic Excellence', description: 'Documented 100% pass percentage since 2014–15 with 90%+ students passing with distinction (CGPA).' },
       { title: 'Utkarsha Newsletter & Rank Honours', description: 'Student-faculty newsletter "Utkarsha" and departmental recognition of university toppers.' },
+    ],
+    specializations: [
+      { title: 'Accounting & Taxation', description: 'Advanced corporate financial reporting, direct & indirect taxation, and auditing.' },
+      { title: 'Finance & Banking', description: 'Corporate finance, financial markets, banking operations, and investment analysis.' },
+      { title: 'Research Methodology', description: 'Research design, statistical analysis, and scholarly academic writing.' },
+      { title: 'Industrial Study & Project Report', description: 'Final-semester industrial visits and structured industrial project reporting.' },
+      { title: 'Capital & Stock Markets', description: 'Practical market workshops, portfolio concepts, and financial derivatives.' },
+      { title: 'Tally Prime & Python Add-Ons', description: 'Value-added software certifications alongside personality development.' },
+    ],
+    whyChooseSjr: [
+      { title: 'Documented 100% pass record since 2014–15 with 90%+ distinction (CGPA)' },
+      { title: 'Focused annual intake of 40 students ensuring personal academic mentorship' },
+      { title: 'Workshops on Research Methodology, Stock Markets & brainstorming sessions' },
+      { title: 'Final-semester industrial visits with guided industrial report preparation' },
+      { title: 'Departmental “Utkarsha” newsletter & university rank-holder recognition' },
+      { title: 'Strong preparation for UGC-NET/KSET, corporate finance & doctoral research' },
+    ],
+    careerOpportunities: [
+      { title: 'Corporate Accountant' },
+      { title: 'Tax & GST Consultant' },
+      { title: 'Financial Analyst' },
+      { title: 'Banking Officer' },
+      { title: 'Investment Analyst' },
+      { title: 'College Lecturer (NET/KSET)' },
+      { title: 'Entrepreneur' },
+      { title: 'Ph.D. Research Scholar' },
     ],
     syllabi: [
       { label: 'PG Courses Overview (sjrcw.edu.in)', href: 'https://www.sjrcw.edu.in/pg-courses/' },

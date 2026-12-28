@@ -3,4 +3,5 @@ export const collegeLinks = [
   { label: 'NAAC/IQAC', href: '/naac-iqac' },
   { label: 'Student Support', href: '/student-services/support' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Work With Us', href: '/work-with-us' },
 ];
