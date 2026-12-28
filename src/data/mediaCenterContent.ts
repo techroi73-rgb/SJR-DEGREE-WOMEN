@@ -7,6 +7,7 @@ export interface EventItem {
   category: string;
   image: string;
   alt: string;
+  gallery?: string[];
   summary: string;
   details: string;
 }
@@ -20,6 +21,7 @@ export interface NewsStory {
   venue: string;
   image: string;
   alt: string;
+  gallery?: string[];
   summary: string;
   details: string[];
 }
@@ -34,6 +36,12 @@ export const eventsList: EventItem[] = [
     category: 'Arts & Culture',
     image: '/images/submitted-infra/auditorium-1.webp',
     alt: 'College Auditorium stage for Student Arts & Cultural Showcase',
+    gallery: [
+      '/images/submitted-infra/auditorium-1.webp',
+      '/images/submitted-infra/auditorium-2.webp',
+      '/images/gallery-drive/events-1.webp',
+      '/images/gallery-drive/events-3.webp',
+    ],
     summary: 'A programme of music, theatre, dance, and spoken word performances by students across departments.',
     details:
       'A shared stage for performances in classical and contemporary music, theatre, dance, and spoken word. Includes an interval for students and faculty to interact with the performers.',
@@ -47,6 +55,12 @@ export const eventsList: EventItem[] = [
     category: 'Commerce',
     image: '/images/gallery-drive/events-2.webp',
     alt: 'Students and faculty during a seminar and workshop session',
+    gallery: [
+      '/images/gallery-drive/events-2.webp',
+      '/images/gallery-drive/events-3.webp',
+      '/images/submitted-infra/classroom-1.webp',
+      '/images/submitted-infra/classroom-2.webp',
+    ],
     summary: 'Student teams analyse retail and finance cases, weigh evidence, and present practical recommendations.',
     details:
       'An interactive department workshop where Commerce and Management teams examine real-world business scenarios and present structured recommendations to faculty mentors.',
@@ -60,6 +74,12 @@ export const eventsList: EventItem[] = [
     category: 'Sports',
     image: '/images/gallery-drive/sports-1.webp',
     alt: 'Students participating in campus sports and games',
+    gallery: [
+      '/images/gallery-drive/sports-1.webp',
+      '/images/gallery-drive/sports-2.webp',
+      '/images/gallery-drive/sports-3.webp',
+      '/images/submitted-infra/sports-2.webp',
+    ],
     summary: 'Friendly inter-class rounds of table tennis, chess, carrom, and outdoor court activities.',
     details:
       'Guided by the Department of Physical Education, students participate in indoor games and outdoor team sports with dedicated slots for newcomers.',
@@ -73,6 +93,12 @@ export const eventsList: EventItem[] = [
     category: 'Academics',
     image: '/images/gallery-drive/labs-1.webp',
     alt: 'Students presenting technical and research work in the laboratory',
+    gallery: [
+      '/images/gallery-drive/labs-1.webp',
+      '/images/submitted-infra/computer-lab-1.webp',
+      '/images/submitted-infra/computer-lab-2.webp',
+      '/images/submitted-infra/library-4.webp',
+    ],
     summary: 'Students present research questions, laboratory data, and project prototypes in brief poster sessions.',
     details:
       'Organised with the Research & Development Cell, undergraduate and postgraduate students showcase working models, science posters, and analytical findings.',
@@ -86,6 +112,12 @@ export const eventsList: EventItem[] = [
     category: 'Celebration',
     image: '/images/gallery-drive/events-1.webp',
     alt: 'Faculty and students gathered for institutional celebration',
+    gallery: [
+      '/images/gallery-drive/events-1.webp',
+      '/images/gallery-drive/events-2.webp',
+      '/images/submitted-infra/auditorium-1.webp',
+      '/images/submitted-infra/campus-alt1.webp',
+    ],
     summary: 'Institutional celebration honouring academic merit, endowment prizes, and student leadership.',
     details:
       'Annual gathering celebrating student achievements, endowment awards, cultural heritage, and institutional milestones at SJR College for Women.',
@@ -99,6 +131,12 @@ export const eventsList: EventItem[] = [
     category: 'Training',
     image: '/images/gallery-drive/events-3.webp',
     alt: 'Students participating in a skill development workshop',
+    gallery: [
+      '/images/gallery-drive/events-3.webp',
+      '/images/gallery-drive/events-2.webp',
+      '/images/submitted-infra/classroom-3.webp',
+      '/images/submitted-infra/auditorium-2.webp',
+    ],
     summary: 'Hands-on communication, aptitude, and career readiness workshop for final-year students.',
     details:
       'Conducted in collaboration with DISHA Placement Cell to strengthen résumé writing, group discussion confidence, and interview readiness.',
@@ -190,6 +228,12 @@ export const newsStories: NewsStory[] = [
     venue: 'Rajajinagar Campus',
     image: '/images/gallery-drive/events-3.webp',
     alt: 'Students participating in a skill development workshop',
+    gallery: [
+      '/images/gallery-drive/events-3.webp',
+      '/images/gallery-drive/events-2.webp',
+      '/images/submitted-infra/classroom-3.webp',
+      '/images/submitted-infra/auditorium-2.webp',
+    ],
     summary: 'New club notices make meeting times, locations and activities easier to find.',
     details: [
       'Students asked first-year classmates what information they needed before trying a club activity. The answers helped representatives put the date, room, format and any preparation at the top of each notice.',
