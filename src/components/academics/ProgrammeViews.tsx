@@ -101,19 +101,17 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
       {/* 1. Overview — Consistent Split Card on Every Academics Page */}
       <section
         aria-labelledby="programme-overview"
-        className="about-animate-up grid items-stretch gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2"
+        className="about-animate-up grid items-center gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-9 lg:grid-cols-2"
       >
-        <div className="flex flex-col justify-between gap-5">
-          <div className="space-y-3.5">
-            <div className="flex items-center gap-3">
-              <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
-              <h2 id="programme-overview" className="text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
-                Overview
-              </h2>
-            </div>
-            <p className="leading-relaxed text-[#43534a]">{course.introduction}</p>
-            <p className="leading-relaxed text-[#43534a]">{course.overview}</p>
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+            <h2 id="programme-overview" className="text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
+              Overview
+            </h2>
           </div>
+          <p className="leading-relaxed text-[#43534a]">{course.introduction}</p>
+          <p className="leading-relaxed text-[#43534a]">{course.overview}</p>
 
           <dl className="grid gap-3 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4 text-sm sm:grid-cols-3">
             <div>
@@ -132,20 +130,18 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
         </div>
 
         {/* Right: Dark Green Key Features Panel */}
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-md sm:p-7">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">{keyFeaturesMeta.subtitle}</p>
-            <h3 className="mt-1 text-2xl font-bold">Key Features</h3>
-          </div>
-          <ul className="flex flex-1 flex-col justify-between gap-3">
+        <div className="rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-5 text-white shadow-md sm:p-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">{keyFeaturesMeta.subtitle}</p>
+          <h3 className="mt-1 text-xl font-bold sm:text-2xl">Key Features</h3>
+          <ul className="mt-3.5 space-y-2.5">
             {keyFeaturesMeta.features.map(({ icon: Icon, title, detail }) => (
-              <li key={title} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
+              <li key={title} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-2.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold text-white">{title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-green-50/90">{detail}</p>
+                  <p className="text-sm font-bold leading-snug text-white">{title}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-green-50/90">{detail}</p>
                 </div>
               </li>
             ))}
