@@ -27,9 +27,9 @@ const EventDetail = () => {
 
   return (
     <MediaCenterLayout page="events" titleOverride={event.title} showRelated={false}>
-      <div className="grid items-stretch gap-8 lg:grid-cols-[1.15fr_1fr]">
+      <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
         {/* Left: Event Metadata, Description, Highlights & Back Button */}
-        <div className="flex flex-col justify-between space-y-5">
+        <div className="space-y-5">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-3.5 py-1 text-xs font-semibold text-[#177249]">
@@ -61,7 +61,7 @@ const EventDetail = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="pt-1">
             <Link
               to="/events"
               className="inline-flex items-center gap-2 rounded-lg bg-[#177249] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#11422c]"
@@ -72,12 +72,12 @@ const EventDetail = () => {
           </div>
         </div>
 
-        {/* Right: Single Event Image matching Left Column Height */}
-        <figure className="h-full min-h-[280px] overflow-hidden rounded-2xl border border-[#e3eee7] bg-[#edf5ef] shadow-sm">
+        {/* Right: Single Event Image */}
+        <figure className="overflow-hidden rounded-2xl border border-[#e3eee7] bg-[#edf5ef] shadow-sm">
           <img
             src={event.image}
             alt={event.alt}
-            className="size-full object-cover"
+            className="aspect-[16/10] w-full object-cover"
           />
         </figure>
       </div>
