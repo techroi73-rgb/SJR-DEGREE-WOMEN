@@ -133,32 +133,75 @@ export const FacultySection = () => {
                         </button>
                       </DialogTrigger>
 
-                      <DialogContent className="max-w-md border-[#177249]/30 bg-[#fdfcf9] p-6 text-[#177249]">
-                        <DialogTitle className="font-sans text-2xl font-bold text-[#177249]">
-                          {profile.name}
-                        </DialogTitle>
-                        <DialogDescription className="text-xs font-semibold uppercase tracking-wider text-[#ea580c]">
-                          {profile.field} · {profile.designation}
-                        </DialogDescription>
-                        <div className="mt-4 space-y-3 border-t border-[#e5dfce] pt-4 text-xs text-[#3d5044]">
-                          {profile.qualification && (
-                            <div>
-                              <strong className="block text-[11px] font-bold uppercase text-[#177249]">Qualification</strong>
-                              <span>{profile.qualification}</span>
+                      <DialogContent className="max-w-lg border-[#177249]/20 bg-white p-6 text-[#177249]">
+                        <div className="flex items-center gap-4 border-b border-neutral-200 pb-4">
+                          {photo ? (
+                            <img
+                              src={photo}
+                              alt={profile.name}
+                              className="h-20 w-20 shrink-0 rounded-xl border-2 border-[#177249] object-cover object-center"
+                            />
+                          ) : (
+                            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-[#177249]/30 bg-[#e6f0e9] text-xl font-bold text-[#177249]">
+                              {initialsOf(profile.name)}
                             </div>
                           )}
                           <div>
-                            <strong className="block text-[11px] font-bold uppercase text-[#177249]">Programme Affiliation</strong>
-                            <span>{profile.programme}</span>
+                            <DialogTitle className="font-sans text-xl font-bold text-[#177249]">
+                              {profile.name}
+                            </DialogTitle>
+                            <DialogDescription className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#ea580c]">
+                              {profile.field} · {profile.designation}
+                            </DialogDescription>
+                            <p className="mt-1 text-xs text-[#52645a]">
+                              {profile.programme}
+                            </p>
                           </div>
-                          <div>
-                            <strong className="block text-[11px] font-bold uppercase text-[#177249]">Department / Role</strong>
-                            <span>{profile.designation || 'Faculty Member'}</span>
+                        </div>
+
+                        <div className="mt-4 space-y-3 text-xs text-[#3d5044]">
+                          <div className="grid grid-cols-2 gap-3 rounded-lg border border-neutral-200 bg-[#f8fbf8] p-3">
+                            <div>
+                              <span className="block text-[11px] font-bold uppercase text-[#177249]">Qualification</span>
+                              <span className="font-medium text-neutral-800">{profile.qualification || 'Postgraduate'}</span>
+                            </div>
+                            <div>
+                              <span className="block text-[11px] font-bold uppercase text-[#177249]">Experience</span>
+                              <span className="font-medium text-neutral-800">{profile.experience || '10+ years'}</span>
+                            </div>
+                            {profile.university && (
+                              <div>
+                                <span className="block text-[11px] font-bold uppercase text-[#177249]">University</span>
+                                <span className="font-medium text-neutral-800">{profile.university}</span>
+                              </div>
+                            )}
+                            {profile.publications && (
+                              <div>
+                                <span className="block text-[11px] font-bold uppercase text-[#177249]">Publications</span>
+                                <span className="font-medium text-neutral-800">{profile.publications}</span>
+                              </div>
+                            )}
                           </div>
+
                           {profile.detail && (
                             <div>
-                              <strong className="block text-[11px] font-bold uppercase text-[#177249]">Academic Profile</strong>
-                              <p className="mt-1 text-xs leading-relaxed text-[#52645a]">{profile.detail}</p>
+                              <strong className="mb-1 block text-[11px] font-bold uppercase text-[#177249]">
+                                Profile &amp; Contributions
+                              </strong>
+                              <p className="leading-relaxed text-[#52645a]">{profile.detail}</p>
+                            </div>
+                          )}
+
+                          {profile.notes && (
+                            <div>
+                              <strong className="mb-1 block text-[11px] font-bold uppercase text-[#177249]">
+                                Publications &amp; Highlights
+                              </strong>
+                              <ul className="list-disc space-y-1 pl-4 leading-relaxed text-[#52645a]">
+                                {profile.notes.split('\n').filter(Boolean).map(line => (
+                                  <li key={line}>{line}</li>
+                                ))}
+                              </ul>
                             </div>
                           )}
                         </div>
