@@ -57,15 +57,15 @@ export function readServerConfig() {
     settings = parseEnv(contents);
   }
 
-  const rawPort = settings.PORT || process.env.PORT || '8123';
+  const rawPort = process.env.PORT || settings.PORT || '8123';
   const port = Number(rawPort);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error('Set PORT in .env to a valid port number (1-65535).');
+    throw new Error('Set PORT in .env or environment to a valid port number (1-65535).');
   }
 
-  const host = (settings.HOST || process.env.HOST || '127.0.0.1').trim();
+  const host = (process.env.HOST || settings.HOST || '127.0.0.1').trim();
 
-  const rawAllowed = settings.ALLOWED_HOSTS ?? process.env.ALLOWED_HOSTS ?? '*';
+  const rawAllowed = process.env.ALLOWED_HOSTS ?? settings.ALLOWED_HOSTS ?? '*';
   const parsedHosts = [...new Set(rawAllowed.split(',').map(normalizeHostname).filter(Boolean))];
 
   const allowAll = parsedHosts.length === 0 || parsedHosts.includes('*');

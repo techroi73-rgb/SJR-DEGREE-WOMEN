@@ -9,9 +9,22 @@ import { chatApp } from './chat.mjs';
 
 const { host, port, allowedHosts } = readServerConfig();
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-if (!existsSync(new URL('../dist/index.html', import.meta.url))) {
-  throw new Error('Build the site with npm run build before starting the server.');
+const indexHtml = new URL('../dist/index.html', import.meta.url);
+
+if (!existsSync(indexHtml)) {
+  try {
+    const { build } = await import('vite');
+    console.log('dist/index.html not found; running Vite production build...');
+    await build({ root: fileURLToPath(new URL('..', import.meta.url)) });
+  } catch (buildError) {
+    console.warn(
+      'Unable to auto-build dist/index.html:',
+      buildError instanceof Error ? buildError.message : String(buildError)
+    );
+  }
 }
+
+const hasDist = existsSync(indexHtml);
 
 const app = express();
 app.disable('x-powered-by');
@@ -27,9 +40,17 @@ app.use((request, response, next) => {
 app.use('/api/contact', contactApp);
 app.use('/api/careers', careersApp);
 app.use('/api/chat', chatApp);
-app.use(express.static(dist, { index: false, redirect: false }));
+if (hasDist) {
+  app.use(express.static(dist, { index: false, redirect: false }));
+}
 app.get(/.*/, (request, response, next) => {
   if (extname(request.path) || request.path.split('/').some(segment => segment.startsWith('.')) || !request.accepts('html')) return next();
+  if (!hasDist) {
+    return response
+      .status(503)
+      .type('html')
+      .send('<!doctype html><html><body><h1>Build Required</h1><p>Run <code>npm run build</code> to generate dist/index.html.</p></body></html>');
+  }
   response.set('Cache-Control', 'no-cache').sendFile('index.html', { root: dist });
 });
 
