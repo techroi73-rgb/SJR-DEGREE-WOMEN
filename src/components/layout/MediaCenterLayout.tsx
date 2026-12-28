@@ -26,7 +26,7 @@ export const MediaCenterLayout = ({ page, titleOverride, previewNote, showRelate
   return (
     <SectionPageLayout
       pageTitle={heroTitle}
-      breadcrumbPath={titleOverride ? [label, titleOverride] : label}
+      breadcrumbPath={heroTitle}
       section={{ label: 'Media Center', href: mediaCenterPages.events.href }}
       showFloatingApply={false}
       brandedBreadcrumb
