@@ -11,6 +11,7 @@ import { LanguageProvider } from '../contexts/LanguageContext';
 import { Gallery } from '../components/Gallery';
 import { PrincipalMessage } from '../components/PrincipalMessage';
 import { FacultySection } from '../components/Faculty';
+import { NewsAndEventsSection } from '../components/NewsAndEventsSection';
 import { Footer } from '../components/Footer';
 import { FloatingApplyButton } from '../components/FloatingApplyButton';
 import { NaacHighlight } from '../components/NaacHighlight';
@@ -72,6 +73,10 @@ const Index = () => {
 
         <div className="reveal-on-scroll">
           <FacultySection />
+        </div>
+
+        <div className="reveal-on-scroll">
+          <NewsAndEventsSection />
         </div>
 
         <div className="reveal-on-scroll">
