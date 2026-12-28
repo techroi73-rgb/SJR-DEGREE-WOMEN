@@ -24,7 +24,7 @@ const Events = () => {
         </div>
 
         {/* Upcoming Events List (No Images, Clean List Style) */}
-        <div className="mx-auto max-w-4xl rounded-2xl border border-[#d6e6dc] bg-white p-4 shadow-xs sm:p-5">
+        <div className="rounded-2xl border border-[#d6e6dc] bg-white p-4 shadow-xs sm:p-5">
           <ul className="space-y-3">
             {eventsList.map(event => (
               <li key={event.id}>

@@ -31,7 +31,7 @@ export const MediaCenterLayout = ({ page, titleOverride, previewNote, showRelate
       showFloatingApply={false}
       brandedBreadcrumb
     >
-      <div className="mx-auto max-w-6xl px-4 py-8 text-neutral-800 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 py-8 text-neutral-800 sm:px-6 sm:py-12 lg:px-8">
         {previewNote && (
           <p className="mb-5 rounded-r-lg border-l-4 border-[#ff8c00] bg-[#ff8c00]/10 px-4 py-2.5 text-sm leading-relaxed text-neutral-800">{previewNote}</p>
         )}

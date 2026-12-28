@@ -37,7 +37,7 @@ export const InfrastructureLayout = ({
       {children}
       {showRelated && (
         <section aria-labelledby="more-infrastructure" className="border-t border-[#177249]/15 bg-[#177249]/5 px-4 py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 id="more-infrastructure" className="mb-6 text-2xl font-bold text-[#177249] sm:text-3xl">Explore More Infrastructure</h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {infrastructureMenuData.filter(page => page.label !== pageTitle).map(({ label, href, description }) => (

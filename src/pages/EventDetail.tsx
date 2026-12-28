@@ -29,7 +29,7 @@ const EventDetail = () => {
 
   return (
     <MediaCenterLayout page="events" titleOverride={event.title} showRelated={false}>
-      <div className="mx-auto max-w-4xl space-y-10">
+      <div className="space-y-10">
         <div>
           <Link
             to="/events"

@@ -29,7 +29,7 @@ const NewsDetail = () => {
 
   return (
     <MediaCenterLayout page="news" titleOverride={story.title} showRelated={false}>
-      <div className="mx-auto max-w-4xl space-y-10">
+      <div className="space-y-10">
         <div>
           <Link
             to="/news"
