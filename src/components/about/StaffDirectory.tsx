@@ -258,20 +258,6 @@ export function StaffDirectory({
                     </ul>
                   </div>
                 )}
-
-                {activeModalMember.source && (
-                  <div className="border-t border-neutral-100 pt-2">
-                    <a
-                      href={activeModalMember.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#177249] underline underline-offset-4 hover:text-[#ea580c]"
-                    >
-                      <span>Official Source Documentation</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  </div>
-                )}
               </div>
             </DialogContent>
           )}
