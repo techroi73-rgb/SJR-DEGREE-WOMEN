@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, Award, BookOpen, BriefcaseBusiness,
   CheckCircle2, FlaskConical, GraduationCap, Lightbulb, Sparkles, Target, Users,
+  type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Lightbox } from '@/components/gallery/Lightbox';
@@ -15,7 +16,7 @@ import type { FacultyMember } from '@/data/publishedFaculty';
 export interface DeptViewProps {
   slug: DepartmentSlug;
   name: string;
-  Icon: React.ComponentType<{ size?: number; className?: string; 'aria-hidden'?: boolean }>;
+  Icon: LucideIcon;
   department: (typeof departmentDetails)[DepartmentSlug];
   enrichment: DepartmentEnrichment;
   faculty: FacultyMember[];

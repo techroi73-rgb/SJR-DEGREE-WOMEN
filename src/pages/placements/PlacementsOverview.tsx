@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   BookOpenCheck,
+  BriefcaseBusiness,
   Building2,
   Calculator,
   Calendar,
