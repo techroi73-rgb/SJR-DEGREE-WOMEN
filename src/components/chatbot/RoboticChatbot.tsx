@@ -30,10 +30,10 @@ const STARTER_QUESTIONS = [
   'What courses are available?',
   'How can I apply for admission?',
   'What are the eligibility requirements?',
-  'What facilities does the college provide?',
-  'Tell me about the departments.',
-  'What placement opportunities are available?',
+  'What documents are required for admission?',
   'What scholarships are offered?',
+  'What facilities does the college provide?',
+  'What placement opportunities are available?',
   'How can I contact the college?',
 ];
 

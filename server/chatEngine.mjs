@@ -26,11 +26,14 @@ const SYNONYM_MAP = {
   recruiters: 'recruiting companies placements',
   company: 'recruiting companies placements',
   companies: 'recruiting companies placements',
-  fee: 'admission fee',
-  fees: 'admission fee',
-  apply: 'admission application',
-  join: 'admission application',
-  enroll: 'admission application',
+  fee: 'fees admission refund',
+  fees: 'fees admission refund',
+  apply: 'admission application procedure',
+  join: 'admission application procedure',
+  enroll: 'admission application procedure',
+  docs: 'documents checklist',
+  document: 'documents checklist',
+  marksheet: 'marks card documents',
   location: 'contact address rajajinagar',
   where: 'contact address rajajinagar',
   phone: 'contact phone',
@@ -119,15 +122,44 @@ function buildEffectiveQuery(message, history = []) {
     return { effectiveText: message, contextText: '' };
   }
 
-  const recentUserTexts = history
+  const recentTexts = history
     .filter(item => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string')
     .slice(-4)
     .map(item => item.content);
 
   return {
-    effectiveText: `${message} ${recentUserTexts.slice(-2).join(' ')}`,
-    contextText: recentUserTexts.join(' '),
+    effectiveText: `${message} ${recentTexts.slice(-2).join(' ')}`,
+    contextText: recentTexts.join(' '),
   };
+}
+
+function computeIntentBoost(normDirect, chunkId) {
+  // High-precision intent routing for Admissions & Stream-specific queries
+  if (/\b(document|documents|marks card|marksheet|transfer certificate|tc|migration|aadhaar|checklist)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-documents') return 14;
+  }
+  if (/\b(eligib|qualification|criteria|who can apply|minimum marks|requirement)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-eligibility') return 13;
+  }
+  if (/\b(apply|application|procedure|process|how to join|admission step|admissions open|take admission)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-procedure') return 12;
+  }
+  if (/\b(scholarship|scholarships|ssp|nsp|fee concession|financial aid|endowment)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-scholarships') return 13;
+  }
+  if (/\b(fee|fees|tuition|refund|cancellation|withdrawal)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-fee-refund') return 13;
+  }
+  if (/\b(calendar|semester|exam|schedule|internal assessment)\b/.test(normDirect)) {
+    if (chunkId === 'admissions-calendar') return 12;
+  }
+  if (/\bcommerce\b/.test(normDirect) && !/\bbcom\b|\bmcom\b|\bbda\b/.test(normDirect)) {
+    if (chunkId === 'course-bcom' || chunkId === 'course-bda' || chunkId === 'course-mcom') return 9;
+  }
+  if (/\bscience\b/.test(normDirect) && !/\bcomputer science\b|\bbsc\b/.test(normDirect)) {
+    if (chunkId === 'course-bsc') return 9;
+  }
+  return 0;
 }
 
 export function retrieveKnowledge(message, history = [], topK = 4) {
@@ -141,7 +173,7 @@ export function retrieveKnowledge(message, history = [], topK = 4) {
     const keywordWords = chunk.keywords.flatMap(k => tokenize(k));
     const contentWords = tokenize(chunk.content);
 
-    let score = 0;
+    let score = computeIntentBoost(normDirect, chunk.id);
 
     // Exact phrase boost in keywords or title
     for (const kw of chunk.keywords) {
@@ -233,10 +265,10 @@ function synthesizeGroundedAnswer(message, matches) {
   if (special === 'greeting') {
     return {
       reply:
-        "Hello! Welcome to **SJR College for Women**, Rajajinagar, Bengaluru.\n\nI'm your **SJR AI Assistant**. I can help you explore our degree programmes (`B.Sc`, `B.Com`, `B.Com with BDA`, `BBA`, `BCA`, `M.Com`), admissions, scholarships, departments, campus facilities, placements, research, and contact details.\n\nWhat would you like to know?",
+        "Hello! Welcome to **SJR College for Women**, Rajajinagar, Bengaluru.\n\nI'm your **SJR AI Assistant**. Ask me about **Admissions** (application steps, eligibility, required documents, scholarships, fee refund policy), **Courses** (`B.Sc`, `B.Com`, `B.Com with BDA`, `BBA`, `BCA`, `M.Com`), **Departments**, **Facilities**, **Placements**, or **Contact Details**.",
       links: [
-        { label: 'Explore Academics', href: '/academics' },
         { label: 'Online Admission Application', href: '/admissions/online-application' },
+        { label: 'Explore Academics', href: '/academics' },
       ],
       followUps: starterQuestions.slice(0, 4),
     };
@@ -244,15 +276,18 @@ function synthesizeGroundedAnswer(message, matches) {
   if (special === 'thanks') {
     return {
       reply:
-        "You're welcome! Feel free to ask anytime if you have more questions about **SJR College for Women**, our programmes, admissions, or campus life.",
-      links: [{ label: 'Contact Us', href: '/contact' }],
-      followUps: ['What courses are available?', 'How can I apply for admission?'],
+        "You're welcome! Feel free to ask anytime if you have more questions about **SJR College for Women**, admissions, courses, or campus life.",
+      links: [
+        { label: 'Online Admission Application', href: '/admissions/online-application' },
+        { label: 'Contact Us', href: '/contact' },
+      ],
+      followUps: ['How can I apply for admission?', 'What courses are available?'],
     };
   }
 
   const norm = normalizeText(message);
 
-  // Special check for topics not listed on the website (e.g., hostel or exact current-year fee amounts)
+  // Special check for topics not listed on the website (e.g., hostel)
   if (/\b(hostel|accommodation|boarding|pg room)\b/.test(norm)) {
     return {
       reply:
@@ -271,33 +306,28 @@ function synthesizeGroundedAnswer(message, matches) {
         "I don't have verified information on that specific query in the **SJR College for Women** website records.\n\nFor accurate assistance, please reach out to our college office:\n- **Phone:** (+91) 80 2338 1734 / 2335 9474\n- **Email:** sjrwomenscollege@gmail.com\n- **Address:** 1/D, 59th 'C' Cross Rd, IV 'M' Block, Gopalapura, Rajajinagar, Bengaluru 560023",
       links: [
         { label: 'Contact Us', href: '/contact' },
-        { label: 'Academics Overview', href: '/academics' },
+        { label: 'Online Admission Application', href: '/admissions/online-application' },
       ],
       followUps: starterQuestions.slice(0, 3),
     };
   }
 
-  const topChunks = matches.map(m => m.chunk);
-  const primary = topChunks[0];
-  const secondary = topChunks.slice(1, 3);
+  const primary = matches[0];
+  const relevantSecondary = matches
+    .slice(1, 3)
+    .filter(m => m.score >= primary.score * 0.55 && m.chunk.category === primary.chunk.category);
 
-  const sections = [`### ${primary.title}\n\n${primary.content}`];
+  const usedChunks = [primary.chunk, ...relevantSecondary.map(m => m.chunk)];
+  const sections = [`### ${primary.chunk.title}\n\n${primary.chunk.content}`];
 
-  for (const extra of secondary) {
-    sections.push(`**${extra.title}:** ${extra.content}`);
-  }
-
-  // Add helpful note if user asks specifically about fee structure
-  if (/\b(fee|fees|tuition|cost)\b/.test(norm)) {
-    sections.push(
-      '**Note on Fee Schedules:** Exact academic-year fee schedules are confirmed by the college office during admission counselling. You can also review our Fee Refund Policy online.'
-    );
+  for (const extra of relevantSecondary) {
+    sections.push(`### ${extra.title}\n\n${extra.content}`);
   }
 
   return {
     reply: sections.join('\n\n'),
-    links: dedupeLinks(topChunks, 5),
-    followUps: dedupeFollowUps(topChunks, 3),
+    links: dedupeLinks(usedChunks, 5),
+    followUps: dedupeFollowUps(usedChunks, 3),
   };
 }
 

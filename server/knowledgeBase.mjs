@@ -14,7 +14,7 @@ export const knowledgeBase = [
       'women', 'society', 'sjres', 'introduction', 'highlights'
     ],
     content:
-      'Sri Jagadguru Renukacharya College for Women (SJR College for Women) in Rajajinagar, Bengaluru, was established in 1986 under the Sri Jagadguru Renukacharya Education Society (founded in 1945). It is affiliated to Dr. Manmohansingh Bengaluru City University (BCU), recognised by the UGC under Sections 2(f) and 12(B), and has completed its NAAC 4th Cycle (2023–2028). The college is dedicated to empowering women through quality undergraduate and postgraduate education.',
+      'Sri Jagadguru Renukacharya College for Women (SJR College for Women) in Rajajinagar, Bengaluru, was established in 1986 under the Sri Jagadguru Renukacharya Education Society (founded in 1945). It is affiliated to Dr. Manmohansingh Bengaluru City University (BCU), recognised by the UGC under Sections 2(f) and 12(B), and has completed its NAAC 4th Cycle (2023–2028).',
     links: [
       { label: 'About Overview', href: '/about/overview' },
       { label: 'Milestones', href: '/about/milestones' },
@@ -22,8 +22,8 @@ export const knowledgeBase = [
     ],
     followUps: [
       'What courses are available?',
+      'How can I apply for admission?',
       'Who is the Principal?',
-      'What is the Vision and Mission?',
     ],
   },
   {
@@ -40,14 +40,14 @@ export const knowledgeBase = [
       { label: 'About Overview', href: '/about/overview' },
     ],
     followUps: [
-      'Tell me about the Principal’s Message',
+      "Tell me about the Principal's Message",
       'What student clubs are available?',
     ],
   },
   {
     id: 'leadership-principal',
     category: 'About Us',
-    title: 'Leadership & Principal’s Message',
+    title: "Leadership & Principal's Message",
     keywords: [
       'principal', 'prema', 'siddaraju', 'president', 'secretary', 'chief patron',
       'management', 'office bearers', 'executive committee', 'ec members', 'leadership', 'head'
@@ -73,7 +73,7 @@ export const knowledgeBase = [
       'librarian', 'office staff', 'educators', 'qualifications', 'careers', 'work with us', 'job'
     ],
     content:
-      'SJR College for Women has 33 documented teaching faculty members across Science, Commerce, Management, Computer Science, Humanities, Languages, and Physical Education, led by experienced Heads of Departments (HODs) with M.Phil. and Ph.D. qualifications. Supporting administration, library, and laboratory teams are listed separately on the Non-Teaching Staff page. Candidates interested in joining the institution can apply via the Work With Us page.',
+      'SJR College for Women has 33 documented teaching faculty members across Science, Commerce, Management, Computer Science, Humanities, Languages, and Physical Education, led by experienced Heads of Departments (HODs) with M.Phil. and Ph.D. qualifications. Supporting administration, library, and laboratory teams are listed on the Non-Teaching Staff page. Candidates can apply for openings via Work With Us.',
     links: [
       { label: 'Teaching Faculty Directory', href: '/about/faculties' },
       { label: 'Non-Teaching Staff', href: '/about/non-teaching-staff' },
@@ -93,7 +93,7 @@ export const knowledgeBase = [
       'undergraduate', 'postgraduate', 'study', 'offer', 'available', 'streams'
     ],
     content:
-      'SJR College for Women offers 6 degree programmes affiliated to Dr. Manmohansingh Bengaluru City University: Undergraduate programmes — B.Sc (Bachelor of Science), B.Com (Bachelor of Commerce), B.Com with BDA (Business Data Analytics), BBA (Bachelor of Business Administration), and BCA (Bachelor of Computer Applications); and Postgraduate programme — M.Com (Master of Commerce). Value-added Certificate/Enrichment courses include Tally Prime with GST, Advanced Excel, Python, Employability & Soft Skills (KSDC), BFSI Training, Competitive Exam Workshops, and Communication Skills.',
+      'SJR College for Women offers 6 degree programmes affiliated to Dr. Manmohansingh Bengaluru City University:\n\n- **Undergraduate (UG):** `B.Sc` (Bachelor of Science), `B.Com` (Bachelor of Commerce), `B.Com with BDA` (Business Data Analytics), `BBA` (Bachelor of Business Administration), and `BCA` (Bachelor of Computer Applications).\n- **Postgraduate (PG):** `M.Com` (Master of Commerce · 4 Semesters).\n- **Enrichment Courses:** Tally Prime with GST, Advanced Excel, Python, Employability & Soft Skills (KSDC), BFSI Training, Competitive Exam Workshops, and Communication Skills.',
     links: [
       { label: 'Academics Overview', href: '/academics' },
       { label: 'B.Sc', href: '/academics/bsc' },
@@ -104,9 +104,9 @@ export const knowledgeBase = [
       { label: 'M.Com', href: '/academics/mcom' },
     ],
     followUps: [
-      'Tell me about Commerce courses (B.Com, BDA, M.Com)',
-      'What B.Sc combinations are offered?',
-      'What are the eligibility criteria for admission?',
+      'What are the eligibility requirements?',
+      'Tell me about commerce courses',
+      'How can I apply for admission?',
     ],
   },
   {
@@ -115,18 +115,17 @@ export const knowledgeBase = [
     title: 'B.Sc (Bachelor of Science)',
     keywords: [
       'bsc', 'b.sc', 'science', 'pmcs', 'cbz', 'cbbt', 'cbmb', 'physics', 'chemistry',
-      'mathematics', 'botany', 'zoology', 'biotechnology', 'microbiology', 'computer science'
+      'mathematics', 'botany', 'zoology', 'biotechnology', 'microbiology'
     ],
     content:
-      'The Bachelor of Science (B.Sc) programme offers four verified triple-subject combinations: PMCS (Physics, Mathematics, Computer Science), CBZ (Chemistry, Botany, Zoology), CBBt (Chemistry, Botany, Biotechnology), and CBMB (Chemistry, Botany, Microbiology). Eligibility: Pass in 10+2 / II PUC (Science stream) or equivalent. Students gain hands-on laboratory training across 11 specialized labs and prepare for careers in IT, life sciences, pharmaceuticals, research, and higher studies (M.Sc, MCA).',
+      'The **B.Sc (Bachelor of Science)** programme offers four verified triple-subject combinations:\n\n- **PMCS:** Physics, Mathematics & Computer Science\n- **CBZ:** Chemistry, Botany & Zoology\n- **CBBt:** Chemistry, Botany & Biotechnology\n- **CBMB:** Chemistry, Botany & Microbiology\n\n**Eligibility:** Pass in 10+2 / II PUC (Science stream) or equivalent from a recognised board.\n**Career Opportunities:** IT & Software, Pharmaceuticals, Biotechnology & Clinical Research, Laboratory Analysis, Environmental Science, Teaching, and higher studies (`M.Sc`, `MCA`).',
     links: [
       { label: 'B.Sc Programme Page', href: '/academics/bsc' },
-      { label: 'Online Application', href: '/admissions/online-application' },
+      { label: 'Apply Online', href: '/admissions/online-application' },
     ],
     followUps: [
       'What laboratories does the college have?',
-      'Tell me about the Science departments',
-      'How can I apply for admission?',
+      'How can I apply for B.Sc?',
     ],
   },
   {
@@ -138,7 +137,7 @@ export const knowledgeBase = [
       'audit', 'banking', 'ca', 'cs', 'cma', 'career'
     ],
     content:
-      'The Bachelor of Commerce (B.Com) programme builds strong foundations in financial accounting, corporate law, cost & management accounting, income tax, GST, auditing, and banking. Eligibility: Pass in 10+2 / II PUC (Commerce, Science, or Arts) or equivalent. Career opportunities include roles in Accounting & Auditing, Banking & Financial Services (BFSI), Corporate Finance, Tax Consulting, E-Commerce Operations, and preparation for CA, CS, CMA, MBA, or M.Com.',
+      'The **B.Com (Bachelor of Commerce)** programme builds expertise in financial accounting, corporate law, cost & management accounting, income tax, GST, auditing, and banking.\n\n- **Eligibility:** Pass in 10+2 / II PUC (Commerce, Science, or Arts) or equivalent with minimum qualifying marks.\n- **Career Opportunities:** Accounting & Auditing, Banking & Financial Services (BFSI), Corporate Finance, Tax Consulting, E-Commerce Operations, and higher studies (`M.Com`, `MBA`, `CA`, `CS`, `CMA`).',
     links: [
       { label: 'B.Com Programme Page', href: '/academics/bcom' },
       { label: 'B.Com with BDA', href: '/academics/bda' },
@@ -147,7 +146,7 @@ export const knowledgeBase = [
     followUps: [
       'Tell me about B.Com with BDA',
       'What about M.Com postgraduate programme?',
-      'What placement companies recruit commerce students?',
+      'How can I apply for B.Com?',
     ],
   },
   {
@@ -158,14 +157,15 @@ export const knowledgeBase = [
       'bda', 'business data analytics', 'analytics', 'bcom with bda', 'data', 'excel', 'power bi', 'commerce analytics'
     ],
     content:
-      'B.Com with Business Data Analytics (BDA) integrates core commerce, accounting, and finance with modern data analytics, spreadsheet modelling, statistical decision-making, and business intelligence tools. Eligibility: Pass in 10+2 / II PUC or equivalent. Graduates are prepared for roles such as Business Data Analyst, Financial Analyst, Operations & MIS Executive, and Corporate Strategy Associate.',
+      '**B.Com with Business Data Analytics (BDA)** integrates core commerce, accounting, and finance with modern data analytics, spreadsheet modelling, statistical decision-making, and business intelligence.\n\n- **Eligibility:** Pass in 10+2 / II PUC (Commerce, Science, or Arts) or equivalent.\n- **Career Opportunities:** Business Data Analyst, Financial Analyst, MIS & Operations Executive, Risk & Compliance Analyst, and Corporate Strategy Associate.',
     links: [
       { label: 'B.Com with BDA Page', href: '/academics/bda' },
       { label: 'B.Com Programme', href: '/academics/bcom' },
+      { label: 'Apply Online', href: '/admissions/online-application' },
     ],
     followUps: [
-      'What is the difference between B.Com and BBA?',
-      'How can I apply for B.Com with BDA?',
+      'What is the eligibility for B.Com with BDA?',
+      'What placement companies recruit students?',
     ],
   },
   {
@@ -176,10 +176,11 @@ export const knowledgeBase = [
       'bba', 'business administration', 'management', 'hr', 'marketing', 'entrepreneurship', 'leadership', 'mba'
     ],
     content:
-      'The Bachelor of Business Administration (BBA) programme develops managerial, leadership, marketing, human resource, financial management, and entrepreneurial skills through case studies, presentations, and industry interaction. Eligibility: Pass in 10+2 / II PUC or equivalent from any stream. Career paths include Management Trainee, HR Executive, Marketing & Brand Coordinator, Business Development Executive, Banking Associate, and MBA.',
+      'The **BBA (Bachelor of Business Administration)** programme develops managerial, leadership, marketing, HR, finance, and entrepreneurial capabilities through case studies and industry exposure.\n\n- **Eligibility:** Pass in 10+2 / II PUC or equivalent from any stream.\n- **Career Opportunities:** Management Trainee, HR Executive, Marketing & Brand Coordinator, Business Development Executive, Banking Associate, and `MBA`.',
     links: [
       { label: 'BBA Programme Page', href: '/academics/bba' },
       { label: 'Department of Business Administration', href: '/departments/business-administration' },
+      { label: 'Apply Online', href: '/admissions/online-application' },
     ],
     followUps: [
       'What placement training is provided?',
@@ -195,10 +196,11 @@ export const knowledgeBase = [
       'web development', 'database', 'it', 'tech', 'computing'
     ],
     content:
-      'The Bachelor of Computer Applications (BCA) programme equips students with programming skills (C, C++, Java, Python), database management, web technologies, software engineering, and computer networks, supported by Wi-Fi enabled computer laboratories. Eligibility: Pass in 10+2 / II PUC or equivalent (with Mathematics / Computer Science / Business Mathematics as per university norms). Career opportunities include Software Developer, Web & UI Developer, QA/Test Engineer (e.g., Q-Spiders Campus Connect drives), System Analyst, and MCA/M.Sc.',
+      'The **BCA (Bachelor of Computer Applications)** programme trains students in programming (C, C++, Java, Python), database management, web technologies, software engineering, and networks in Wi-Fi enabled computer labs.\n\n- **Eligibility:** Pass in 10+2 / II PUC or equivalent (with Mathematics / Computer Science / Business Mathematics as per university norms).\n- **Career Opportunities:** Software Developer, Web & UI Developer, QA / Test Engineer (including Q-Spiders Campus Connect drives), System Analyst, and `MCA`.',
     links: [
       { label: 'BCA Programme Page', href: '/academics/bca' },
       { label: 'Department of Computer Science', href: '/departments/computer-science' },
+      { label: 'Apply Online', href: '/admissions/online-application' },
     ],
     followUps: [
       'Tell me about Computer Science placements',
@@ -213,14 +215,15 @@ export const knowledgeBase = [
       'mcom', 'm.com', 'master of commerce', 'postgraduate', 'pg', 'masters', 'research commerce'
     ],
     content:
-      'The Master of Commerce (M.Com) is a 4-semester (2-year) postgraduate programme affiliated to Bengaluru City University, focusing on advanced accounting, corporate finance, taxation, business research methods, and strategic management. Eligibility: B.Com / BBA / BBM graduate from a recognised university meeting BCU postgraduate norms. Career opportunities include Senior Financial Analyst, Corporate Accountant, College Lecturer/Academician (NET/KSET), Tax Consultant, and Research Scholar.',
+      'The **M.Com (Master of Commerce)** is a 4-semester (2-year) postgraduate programme affiliated to Bengaluru City University, focusing on advanced accounting, corporate finance, taxation, business research methods, and strategic management.\n\n- **Eligibility:** B.Com / BBA / BBM graduate from a recognised university meeting Bengaluru City University PG norms.\n- **Career Opportunities:** Senior Financial Analyst, Corporate Accountant, College Lecturer (NET/KSET), Tax Consultant, and Research Scholar.',
     links: [
       { label: 'M.Com Programme Page', href: '/academics/mcom' },
       { label: 'Department of M.Com', href: '/departments/mcom' },
+      { label: 'Apply Online', href: '/admissions/online-application' },
     ],
     followUps: [
       'How do I apply for M.Com?',
-      'What research opportunities exist?',
+      'What documents are required for PG admission?',
     ],
   },
   {
@@ -232,7 +235,7 @@ export const knowledgeBase = [
       'soft skills', 'bfsi', 'communication', 'competitive exam', 'skill'
     ],
     content:
-      'Alongside degree programmes, the college offers value-added and skill-enrichment courses: Tally Prime with GST, Advanced Excel, Python Programming, Employability & Soft Skill Training (in association with Karnataka Skill Development Corporation - KSDC), Competitive Exam Preparation Workshops, BFSI Training, and Training on Communication Skills.',
+      'Alongside degree programmes, SJR College for Women offers skill-enrichment courses: **Tally Prime with GST**, **Advanced Excel**, **Python Programming**, **Employability & Soft Skill Training** (with Karnataka Skill Development Corporation - KSDC), **BFSI Training**, **Competitive Exam Workshops**, and **Communication Skills**.',
     links: [
       { label: 'Certificate Courses Overview', href: '/academics/certificates' },
       { label: 'Placement Training', href: '/placements/training' },
@@ -252,7 +255,7 @@ export const knowledgeBase = [
       'english', 'kannada', 'hindi', 'sanskrit', 'history', 'economics', 'physical education'
     ],
     content:
-      'SJR College for Women has 16 academic departments with dedicated faculty, semester-wise programme objectives and outcomes, laboratory/seminar activities, and student mentoring: Physics, Chemistry, Mathematics, Botany, Zoology, Computer Science, English, Kannada / Optional Kannada, Hindi, Sanskrit, History, Economics, Commerce, Business Administration, M.Com, and Physical Education.',
+      'SJR College for Women has 16 academic departments with dedicated faculty, semester-wise programme objectives and outcomes, and departmental activities: Physics, Chemistry, Mathematics, Botany, Zoology, Computer Science, English, Kannada / Optional Kannada, Hindi, Sanskrit, History, Economics, Commerce, Business Administration, M.Com, and Physical Education.',
     links: [
       { label: 'All Departments Overview', href: '/departments' },
       { label: 'Computer Science Dept', href: '/departments/computer-science' },
@@ -266,46 +269,120 @@ export const knowledgeBase = [
     ],
   },
   {
-    id: 'admissions-process',
+    id: 'admissions-procedure',
     category: 'Admissions',
-    title: 'Admission Procedure, Eligibility & Required Documents',
+    title: 'Admission Procedure & Online Application',
     keywords: [
-      'admission', 'admissions', 'apply', 'application', 'eligibility', 'eligible', 'documents',
-      'procedure', 'process', 'steps', 'how to apply', 'join', 'marks card', 'tc', 'transfer certificate',
-      'calendar', 'dates', 'fee', 'fees', 'refund', 'prospectus'
+      'admission', 'admissions', 'apply', 'application', 'procedure', 'process', 'steps',
+      'how to apply', 'join', 'enroll', 'admission open', 'seat', 'counselling', 'online form', 'prospectus'
     ],
     content:
-      'Admission to SJR College for Women follows a 5-step process: (1) Submit the Online Admission Application or collect the prospectus from the college office; (2) Faculty counselling and stream/combination selection; (3) Original document verification (10th/SSLC & 12th/II PUC marks cards, Transfer Certificate, Migration Certificate for non-Karnataka boards, Aadhaar Card, Caste/Income Certificate if applicable, Study/Conduct Certificate); (4) Merit approval per Bengaluru City University norms; (5) Fee remittance at the college office counter to confirm the seat. For current academic-year fee schedules and seat availability, contact the college office directly.',
+      'Admissions at SJR College for Women are open for UG and PG programmes through a clear **5-step process**:\n\n1. **Submit Application:** Fill out the 5-section Online Admission Application (personal, contact, 10th/12th academic details, programme choice, and document uploads up to 2MB each) or collect the prospectus from the college office.\n2. **Counselling & Stream Selection:** Discuss subject combinations and programme suitability with faculty counsellors.\n3. **Document Verification:** Present original marks cards, Transfer Certificate, and eligibility records at the college office.\n4. **Merit Approval:** Admission is approved as per Dr. Manmohansingh Bengaluru City University norms.\n5. **Fee Remittance & Seat Confirmation:** Complete fee payment at the office counter to confirm your seat.\n\nOnline applications are reviewed within 5–7 working days.',
     links: [
       { label: 'Online Admission Application', href: '/admissions/online-application' },
-      { label: 'Admission Guidelines & Documents', href: '/admissions/guidelines' },
-      { label: 'Academic Calendar', href: '/admissions/calendar' },
-      { label: 'Fee Refund Policy', href: '/admissions/fee-refund-policy' },
+      { label: 'Admissions Overview', href: '/admissions' },
+      { label: 'Admission Guidelines', href: '/admissions/guidelines' },
     ],
     followUps: [
+      'What are the eligibility requirements?',
+      'What documents are required for admission?',
       'What scholarships are offered?',
-      'What are the eligibility criteria for B.Sc and BCA?',
-      'How can I contact the admission office?',
     ],
   },
   {
-    id: 'scholarships',
+    id: 'admissions-eligibility',
+    category: 'Admissions',
+    title: 'Programme-Wise Admission Eligibility Criteria',
+    keywords: [
+      'eligibility', 'eligible', 'qualification', 'criteria', 'requirement', 'requirements',
+      'marks', 'percentage', 'puc', '12th', '10+2', 'who can apply', 'minimum'
+    ],
+    content:
+      'Eligibility requirements follow **Dr. Manmohansingh Bengaluru City University** norms:\n\n- **B.Sc (Bachelor of Science):** Pass in 10+2 / II PUC (Science stream) or equivalent with relevant core science subjects.\n- **B.Com & B.Com with BDA:** Pass in 10+2 / II PUC (Commerce, Science, or Arts) or equivalent with minimum qualifying marks.\n- **BBA (Management):** Pass in 10+2 / II PUC or equivalent from any stream.\n- **BCA (Computer Applications):** Pass in 10+2 / II PUC or equivalent (with Mathematics / Computer Science / Business Mathematics as per university norms).\n- **M.Com (Postgraduate · 4 Semesters):** B.Com / BBA / BBM graduate from a recognised university meeting BCU postgraduate eligibility norms.',
+    links: [
+      { label: 'Admission Guidelines', href: '/admissions/guidelines' },
+      { label: 'Online Admission Application', href: '/admissions/online-application' },
+    ],
+    followUps: [
+      'What documents are required for admission?',
+      'How can I apply for admission?',
+      'What courses are available?',
+    ],
+  },
+  {
+    id: 'admissions-documents',
+    category: 'Admissions',
+    title: 'Required Documents for Admission',
+    keywords: [
+      'documents', 'document', 'certificates', 'certificate', 'marks card', 'marksheet',
+      'tc', 'transfer certificate', 'migration', 'aadhaar', 'caste', 'income', 'photo', 'checklist'
+    ],
+    content:
+      'Applicants must keep the following documents ready for **Document Verification** (and upload scans up to 2MB in the Online Application):\n\n- **Academic Records:** Original SSLC / 10th Standard Marks Card, Original II PUC / 12th Standard Marks Card (or Degree marks cards for M.Com).\n- **Transfer & Migration:** Original Transfer Certificate (TC) from the previous institution, and Migration Certificate (for students from non-Karnataka boards/universities).\n- **Identity & Conduct:** Copy of Aadhaar Card, Study / Conduct Certificate, and recent passport-size photographs.\n- **Category / Income (if applicable):** Valid Caste & Income Certificate for SC / ST / Cat-I / OBC and scholarship applicants.',
+    links: [
+      { label: 'Admission Guidelines & Checklist', href: '/admissions/guidelines' },
+      { label: 'Online Admission Application', href: '/admissions/online-application' },
+    ],
+    followUps: [
+      'How can I apply for admission?',
+      'What scholarships are offered?',
+    ],
+  },
+  {
+    id: 'admissions-scholarships',
     category: 'Admissions',
     title: 'Scholarships & Financial Assistance',
     keywords: [
       'scholarship', 'scholarships', 'ssp', 'nsp', 'fee concession', 'financial aid',
-      'sc', 'st', 'obc', 'minority', 'ews', 'management scholarship', 'endowment', 'prize'
+      'sc', 'st', 'obc', 'minority', 'ews', 'management scholarship', 'endowment', 'prize', 'committee'
     ],
     content:
-      'Students at SJR College for Women can avail Government and Institutional scholarships: (1) State Scholarship Portal (SSP) – Karnataka Post-Matric and fee reimbursement for SC, ST, OBC, and Minority students; (2) National Scholarship Portal (NSP) – Central Sector & Minority schemes; (3) SJR Management Fee Concession for deserving and economically needy students; (4) Annual Endowment & Rank-Holder Prizes. The college Scholarship Committee assists students with portal registration, Aadhaar seeding, and document verification.',
+      'SJR College for Women facilitates both **Government** and **Institutional** scholarships:\n\n- **State Scholarship Portal (SSP):** Karnataka Post-Matric & fee reimbursement schemes for SC, ST, OBC, and Minority students.\n- **National Scholarship Portal (NSP):** Central Sector, Minority, and Pragati schemes.\n- **SJR Management Fee Concession:** Merit-cum-need fee assistance reviewed by the Management & Scholarship Committee.\n- **Endowment & Rank-Holder Prizes:** Annual awards recognising academic excellence.\n\n**Policy & Renewal Norms:** Requires minimum 75% attendance, passing all previous semester university exams, valid Income Certificate (for need-based aid), and timely submission.',
     links: [
       { label: 'Scholarships & Committee', href: '/admissions/scholarships' },
       { label: 'Management Scholarship Form', href: '/admissions/management-scholarship' },
       { label: 'Scholarship Policy', href: '/admissions/scholarship-policy' },
     ],
     followUps: [
-      'How do I apply for admission?',
-      'What documents are required?',
+      'How do I apply for the Management Scholarship?',
+      'What documents are required for admission?',
+    ],
+  },
+  {
+    id: 'admissions-fee-refund',
+    category: 'Admissions',
+    title: 'Admission Fee Schedule & Fee Refund Policy',
+    keywords: [
+      'fee', 'fees', 'tuition', 'cost', 'payment', 'refund', 'cancellation', 'withdrawal', 'receipt'
+    ],
+    content:
+      '**Fee Enquiry:** Current academic-year tuition and admission fee schedules are confirmed directly at the college office counter (`(+91) 80 2338 1734 / 2335 9474`) during admission counselling.\n\n**Fee Refund Policy (on written withdrawal request with original receipt & department clearance):**\n- **Before commencement of classes:** 100% refund (after deducting processing fee).\n- **Within 15 days of commencement:** 75% refund (subject to management approval).\n- **Within 30 days of commencement:** 50% refund (as per management discretion).\n- **After 30 days:** No refund.\n\nApproved refunds are processed via bank transfer.',
+    links: [
+      { label: 'Fee Refund Policy', href: '/admissions/fee-refund-policy' },
+      { label: 'Contact Office', href: '/contact' },
+      { label: 'Online Admission Application', href: '/admissions/online-application' },
+    ],
+    followUps: [
+      'What scholarships are offered?',
+      'How can I apply for admission?',
+    ],
+  },
+  {
+    id: 'admissions-calendar',
+    category: 'Admissions',
+    title: 'Academic Calendar & Semester Schedule',
+    keywords: [
+      'calendar', 'academic calendar', 'semester', 'term', 'dates', 'exam', 'internal assessment', 'schedule'
+    ],
+    content:
+      'SJR College for Women follows the semester academic calendar of **Dr. Manmohansingh Bengaluru City University**:\n\n- **Odd Semesters (I, III & V):** Orientation & commencement of classes, two Internal Assessment (IA) tests, practicals/project reviews, and university theory examinations.\n- **Even Semesters (II, IV & VI):** Bridge sessions, IA tests, seminars, NSS/cultural/sports events, final-year placement drives, project viva, and university examinations.',
+    links: [
+      { label: 'Academic Calendar', href: '/admissions/calendar' },
+      { label: 'Admissions Home', href: '/admissions' },
+    ],
+    followUps: [
+      'How can I apply for admission?',
+      'What courses are available?',
     ],
   },
   {
@@ -317,7 +394,7 @@ export const knowledgeBase = [
       'laboratories', 'computer lab', 'wifi', 'wi-fi', 'cctv', 'lift', 'accessibility', 'parking', 'metro', 'bus'
     ],
     content:
-      'The Rajajinagar campus features 22 well-ventilated ICT-enabled lecture rooms (with LCD projectors, green boards, and Wi-Fi), 11 specialized laboratories (Physics, Chemistry, Botany, Zoology, Biotechnology, Microbiology, and Wi-Fi enabled Computer Labs), lifts and barrier-free access, and CCTV surveillance across corridors, entrances, classrooms, and the library. The campus is easily reachable via Rajajinagar / Majestic Metro (Green Line), Kempegowda Bus Station, and KSR Bengaluru Railway Station.',
+      'The Rajajinagar campus features **22 well-ventilated ICT-enabled lecture rooms** (with LCD projectors, green boards, and Wi-Fi), **11 specialized laboratories** (Physics, Chemistry, Botany, Zoology, Biotechnology, Microbiology, and Wi-Fi enabled Computer Labs), lifts and barrier-free access, and CCTV surveillance across entrances, corridors, classrooms, and the library. Easily reachable via Rajajinagar / Majestic Metro, Kempegowda Bus Station, and KSR Bengaluru Railway Station.',
     links: [
       { label: 'Infrastructure Home', href: '/infrastructure' },
       { label: 'Campus Overview', href: '/infrastructure/campus-overview' },
@@ -338,14 +415,14 @@ export const knowledgeBase = [
       'british council', 'book bank', 'e-books', 'timings'
     ],
     content:
-      'The Central Library houses 30,000+ books across 12,000 titles and 6,500 reference books, along with newspapers, journals, and magazines. It uses the EASYLIB ADVANCED MULTIUSER library management system, offers internet-connected terminals, scanner access, British Council Library e-resources, a quiet reading hall, and a dedicated SC/ST Book Bank. Published Library Hours: Mon–Fri 8:30 am – 3:30 pm; Sat 8:30 am – 12:30 pm.',
+      'The **Central Library** houses **30,000+ books** across **12,000 titles** and **6,500 reference books**, along with newspapers, journals, and magazines. It uses **EASYLIB ADVANCED MULTIUSER**, offers internet-connected terminals, scanner access, **British Council Library** e-resources, a quiet reading hall, and an **SC/ST Book Bank**.\n\n**Published Library Hours:** Mon–Fri 8:30 AM – 3:30 PM | Sat 8:30 AM – 12:30 PM.',
     links: [
       { label: 'Library Page', href: '/infrastructure/library' },
       { label: 'Infrastructure Overview', href: '/infrastructure' },
     ],
     followUps: [
       'What are the campus timings?',
-      'Tell me about the classrooms and labs',
+      'Tell me about classrooms and labs',
     ],
   },
   {
@@ -354,10 +431,10 @@ export const knowledgeBase = [
     title: 'Auditorium & Campus Canteen',
     keywords: [
       'auditorium', 'hall', 'seminar hall', 'stage', 'green room', 'canteen', 'cafeteria',
-      'food', 'dining', 'breakfast', 'lunch', 'snacks', 'hostel'
+      'food', 'dining', 'breakfast', 'lunch', 'snacks'
     ],
     content:
-      'The College Auditorium seats 800 people and includes a built-in sound system, projection & AV setup, and 1 dedicated green room for seminars, cultural events, and convocations. The Campus Canteen provides a 20-member naturally lit vegetarian dining hall serving breakfast (idli, dosa, upma, poha), lunch (South & North Indian meals), and snacks, open Mon–Fri 8:30 am – 3:30 pm and Sat 8:30 am – 12:30 pm.',
+      'The **College Auditorium** seats **800 people** with built-in sound, projection & AV, and 1 dedicated green room. The **Campus Canteen** provides a 20-member naturally lit vegetarian dining hall serving breakfast (idli, dosa, upma, poha), lunch (South & North Indian meals), and snacks (Mon–Fri 8:30 AM – 3:30 PM; Sat 8:30 AM – 12:30 PM).',
     links: [
       { label: 'Auditorium Page', href: '/infrastructure/auditorium' },
       { label: 'Canteen Page', href: '/infrastructure/canteen' },
@@ -376,9 +453,9 @@ export const knowledgeBase = [
       'throwball', 'volleyball', 'badminton', 'chess', 'carrom', 'table tennis', 'judo', 'boxing'
     ],
     content:
-      'Sports Facilities include Indoor sports (Table Tennis, Chess, Carrom, Gymnasium with Physical Education Director guidance, and Yoga) and Outdoor sports (Kabaddi, Throwball, Volleyball, and Shuttle Badminton). In 2025–26 records, students won Gold Medals in BCU Intercollegiate Judo (Divya J, II B.Com) and Tamil Nadu State Boxing (Divya J & Divya A R), and 2nd place in Intercollegiate Yoga (Pallavi, II BBA, All India Inter-University participant).',
+      'Sports Facilities include **Indoor sports** (Table Tennis, Chess, Carrom, Gymnasium with Physical Education Director guidance, and Yoga) and **Outdoor sports** (Kabaddi, Throwball, Volleyball, and Shuttle Badminton). In 2025–26 records, students won Gold Medals in BCU Intercollegiate Judo and Tamil Nadu State Boxing, and 2nd place in Intercollegiate Yoga (All India Inter-University participant).',
     links: [
-      { label: 'Sports Facilities', href: '/infrastructure/sports' },
+      { label: 'Sports Facilities', href: '/infrastructure/sports-facilities' },
       { label: 'Sports Club', href: '/student-services/sports-club' },
     ],
     followUps: [
@@ -396,7 +473,7 @@ export const knowledgeBase = [
       'counselling', 'mentoring', 'welfare', 'extracurricular'
     ],
     content:
-      'SJR College for Women supports holistic student development through Student Support & Mentoring, Clubs (NSS – National Service Scheme, NCC – National Cadet Corps, Film Club, Health Club, Sports Club, Literary Club), Student Council, Alumni Association, Placement Cell, Research Promotion Cell, SC/ST Cell, Disciplinary Committee, and Anti-Ragging Cell.',
+      'SJR College for Women supports holistic student development through **Student Support & Mentoring**, **Clubs** (NSS, NCC, Film Club, Health Club, Sports Club, Literary Club), **Student Council**, **Alumni Association**, **Placement Cell**, **Research Promotion Cell**, **SC/ST Cell**, **Disciplinary Committee**, and **Anti-Ragging Cell**.',
     links: [
       { label: 'Student Support', href: '/student-services/support' },
       { label: 'Clubs Overview', href: '/student-services/clubs' },
@@ -419,7 +496,7 @@ export const knowledgeBase = [
       'nandi foundation', 'magic bus', 'internship', 'interview', 'statistics', 'brochure'
     ],
     content:
-      'The Placement Cell "Disha" prepares final-year students for careers through employability & soft-skills training (with Karnataka Skill Development Corporation / Nandi Foundation), mock interviews, aptitude coaching, and campus recruitment drives. Documented recruiters and partners include Q-Spiders Campus Connect (19 BCA/B.Sc CS students placed in Jan 2024; 20 B.Com/BBA students placed in Apr 2024), Magic Bus India Foundation (Tech Mahindra, Flipkart, Myntra, Paytm), ICICI Prudential Life Insurance, and DBWH Mega Job Fair.',
+      'The Placement Cell **"Disha"** prepares final-year students through employability & soft-skills training (KSDC / Nandi Foundation), mock interviews, aptitude coaching, and campus drives. Documented partners and recruiters include **Q-Spiders Campus Connect** (19 BCA/B.Sc CS students placed in Jan 2024; 20 B.Com/BBA students placed in Apr 2024), **Magic Bus India Foundation** (Tech Mahindra, Flipkart, Myntra, Paytm), **ICICI Prudential Life Insurance**, and **DBWH Mega Job Fair**.',
     links: [
       { label: 'Placements Overview', href: '/placements/overview' },
       { label: 'Recruiting Companies', href: '/placements/companies' },
@@ -441,7 +518,7 @@ export const knowledgeBase = [
       'seminars', 'conferences', 'workshops', 'faculty achievements', 'student achievements', 'enrollment'
     ],
     content:
-      'The Research & Development Cell fosters academic inquiry across departments through faculty publications, research guidance, patents, and student research projects. College records document 43 workshops, seminars, and conferences conducted between 2017–18 and 2021–22, alongside dedicated pages for Faculty Publications, Faculty Achievements, Student Achievements, Research Guides, Enrollment, and Patents.',
+      'The Research & Development Cell fosters academic inquiry across departments through faculty publications, research guidance, patents, and student research projects. College records document **43 workshops, seminars, and conferences** conducted between 2017–18 and 2021–22.',
     links: [
       { label: 'R&D Activities', href: '/research/activities' },
       { label: 'Faculty Publications', href: '/research/faculty-publications' },
@@ -462,7 +539,7 @@ export const knowledgeBase = [
       'celebrations', 'talents day', 'independence day', 'youtube'
     ],
     content:
-      'The Media Centre showcases campus life through Events & Activities, College News & Announcements, Photo Gallery (categorised across Infrastructure, Labs, Sports, and Events), and Video Gallery featuring campus programmes and institutional highlights.',
+      'The Media Centre showcases campus life through **Events & Activities**, **College News & Announcements**, **Photo Gallery** (Infrastructure, Labs, Sports, and Events), and **Video Gallery** featuring campus programmes and highlights.',
     links: [
       { label: 'Events', href: '/events' },
       { label: 'News', href: '/news' },
@@ -483,7 +560,7 @@ export const knowledgeBase = [
       'timings', 'hours', 'visit', 'reach', 'map', 'enquiry', 'office'
     ],
     content:
-      "SJR College for Women is located at 1/D, 59th 'C' Cross Rd, IV 'M' Block, Gopalapura, Rajajinagar, Bengaluru, Karnataka 560023. Phone: (+91) 80 2338 1734 / 2335 9474. General Email: sjrwomenscollege@gmail.com | Principal: principal@sjrcw.edu.in | IQAC: iqac.sjrcw@gmail.com. Office Timings: Mon–Fri 8:30 AM – 3:30 PM | Sat 8:30 AM – 12:30 PM.",
+      "SJR College for Women is located at **1/D, 59th 'C' Cross Rd, IV 'M' Block, Gopalapura, Rajajinagar, Bengaluru, Karnataka 560023**.\n\n- **Phone:** (+91) 80 2338 1734 / 2335 9474\n- **General Email:** sjrwomenscollege@gmail.com\n- **Principal Email:** principal@sjrcw.edu.in\n- **IQAC Email:** iqac.sjrcw@gmail.com\n- **Office Timings:** Mon–Fri 8:30 AM – 3:30 PM | Sat 8:30 AM – 12:30 PM",
     links: [
       { label: 'Contact Us Page', href: '/contact' },
       { label: 'Online Admission Application', href: '/admissions/online-application' },
@@ -499,9 +576,9 @@ export const starterQuestions = [
   'What courses are available?',
   'How can I apply for admission?',
   'What are the eligibility requirements?',
-  'What facilities does the college provide?',
-  'Tell me about the departments.',
-  'What placement opportunities are available?',
+  'What documents are required for admission?',
   'What scholarships are offered?',
+  'What facilities does the college provide?',
+  'What placement opportunities are available?',
   'How can I contact the college?',
 ];
