@@ -10,6 +10,7 @@ export interface EventItem {
   gallery?: string[];
   summary: string;
   details: string;
+  highlights: string[];
 }
 
 export interface NewsStory {
@@ -45,6 +46,11 @@ export const eventsList: EventItem[] = [
     summary: 'A programme of music, theatre, dance, and spoken word performances by students across departments.',
     details:
       'A shared stage for performances in classical and contemporary music, theatre, dance, and spoken word. Includes an interval for students and faculty to interact with the performers.',
+    highlights: [
+      'Solo and group classical, folk, and contemporary music & dance performances',
+      'Student-scripted short theatre skits and literary spoken-word presentations',
+      'Stage coordination, lighting, and sound managed with student cultural volunteers',
+    ],
   },
   {
     id: 'business-case-workshop',
@@ -64,6 +70,11 @@ export const eventsList: EventItem[] = [
     summary: 'Student teams analyse retail and finance cases, weigh evidence, and present practical recommendations.',
     details:
       'An interactive department workshop where Commerce and Management teams examine real-world business scenarios and present structured recommendations to faculty mentors.',
+    highlights: [
+      'Case-study analysis covering retail operations, financial ratios, and market strategy',
+      'Team presentations followed by structured Q&A and faculty mentor feedback',
+      'Practical takeaways connecting classroom commerce theory with industry practice',
+    ],
   },
   {
     id: 'campus-games-afternoon',
@@ -83,6 +94,11 @@ export const eventsList: EventItem[] = [
     summary: 'Friendly inter-class rounds of table tennis, chess, carrom, and outdoor court activities.',
     details:
       'Guided by the Department of Physical Education, students participate in indoor games and outdoor team sports with dedicated slots for newcomers.',
+    highlights: [
+      'Friendly inter-class matches in Table Tennis, Chess, and Carrom',
+      'Outdoor court practice sessions for Throwball, Volleyball, and Shuttle Badminton',
+      'Warm-up drills and fitness guidance led by the Physical Education Director',
+    ],
   },
   {
     id: 'research-poster-session',
@@ -102,6 +118,11 @@ export const eventsList: EventItem[] = [
     summary: 'Students present research questions, laboratory data, and project prototypes in brief poster sessions.',
     details:
       'Organised with the Research & Development Cell, undergraduate and postgraduate students showcase working models, science posters, and analytical findings.',
+    highlights: [
+      'Departmental poster presentations across Physical, Life, and Computer Sciences',
+      'Live demonstrations of student software prototypes and laboratory experiments',
+      'Interactive evaluation and mentoring from faculty research guides',
+    ],
   },
   {
     id: 'institutional-celebrations',
@@ -121,6 +142,11 @@ export const eventsList: EventItem[] = [
     summary: 'Institutional celebration honouring academic merit, endowment prizes, and student leadership.',
     details:
       'Annual gathering celebrating student achievements, endowment awards, cultural heritage, and institutional milestones at SJR College for Women.',
+    highlights: [
+      'Presentation of academic rank-holder prizes and institutional endowment awards',
+      'Address by college leadership, distinguished guests, and student council representatives',
+      'Cultural showcase celebrating campus talent and community spirit',
+    ],
   },
   {
     id: 'skill-creative-workshop',
@@ -140,6 +166,11 @@ export const eventsList: EventItem[] = [
     summary: 'Hands-on communication, aptitude, and career readiness workshop for final-year students.',
     details:
       'Conducted in collaboration with DISHA Placement Cell to strengthen résumé writing, group discussion confidence, and interview readiness.',
+    highlights: [
+      'Guided résumé structuring and communication skill-building activities',
+      'Simulated group discussions and mock interview rounds with constructive feedback',
+      'Career readiness tips aligned with campus recruitment drives and internships',
+    ],
   },
 ];
 

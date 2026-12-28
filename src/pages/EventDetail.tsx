@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarDays, Clock, MapPin } from 'lucide-react';
+import { ArrowLeft, CalendarDays, CheckCircle2, Clock, MapPin } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { MediaCenterLayout } from '@/components/layout/MediaCenterLayout';
 import { eventsList } from '@/data/mediaCenterContent';
@@ -27,27 +27,38 @@ const EventDetail = () => {
 
   return (
     <MediaCenterLayout page="events" titleOverride={event.title} showRelated={false}>
-      <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
-        {/* Left: Event Metadata, Description & Back Button */}
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-3.5 py-1 text-xs font-semibold text-[#177249]">
-              <CalendarDays className="size-3.5" aria-hidden="true" />
-              {event.dateLabel}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-3.5 py-1 text-xs font-semibold text-[#177249]">
-              <Clock className="size-3.5" aria-hidden="true" />
-              {event.time}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff7eb] px-3.5 py-1 text-xs font-semibold text-[#b85d00]">
-              <MapPin className="size-3.5" aria-hidden="true" />
-              {event.venue}
-            </span>
-          </div>
+      <div className="grid items-stretch gap-8 lg:grid-cols-[1.15fr_1fr]">
+        {/* Left: Event Metadata, Description, Highlights & Back Button */}
+        <div className="flex flex-col justify-between space-y-5">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-3.5 py-1 text-xs font-semibold text-[#177249]">
+                <CalendarDays className="size-3.5" aria-hidden="true" />
+                {event.dateLabel}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-3.5 py-1 text-xs font-semibold text-[#177249]">
+                <Clock className="size-3.5" aria-hidden="true" />
+                {event.time}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff7eb] px-3.5 py-1 text-xs font-semibold text-[#b85d00]">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                {event.venue}
+              </span>
+            </div>
 
-          <div className="space-y-3 text-sm leading-relaxed text-[#43534a] sm:text-base">
-            <p>{event.summary}</p>
-            <p>{event.details}</p>
+            <div className="space-y-3 text-sm leading-relaxed text-[#43534a] sm:text-base">
+              <p>{event.summary}</p>
+              <p>{event.details}</p>
+            </div>
+
+            <ul className="space-y-2 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4">
+              {event.highlights.map(point => (
+                <li key={point} className="flex items-start gap-2.5 text-sm text-[#1e3d2e]">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#177249]" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
@@ -61,12 +72,12 @@ const EventDetail = () => {
           </div>
         </div>
 
-        {/* Right: Single Event Image */}
-        <figure className="overflow-hidden rounded-2xl border border-[#e3eee7] bg-[#edf5ef] shadow-sm">
+        {/* Right: Single Event Image matching Left Column Height */}
+        <figure className="h-full min-h-[280px] overflow-hidden rounded-2xl border border-[#e3eee7] bg-[#edf5ef] shadow-sm">
           <img
             src={event.image}
             alt={event.alt}
-            className="aspect-[16/10] size-full object-cover"
+            className="size-full object-cover"
           />
         </figure>
       </div>
