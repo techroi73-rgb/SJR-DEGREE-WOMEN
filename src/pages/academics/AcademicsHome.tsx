@@ -40,25 +40,27 @@ export default function AcademicsHome({ level }: { level?: 'undergraduate' | 'po
     <SectionPageLayout section={academicSection} pageTitle={title} breadcrumbPath={level ? title : 'All Programmes'}>
       <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Featured Academic Hub Hero */}
-        <section className="about-animate-up grid items-center gap-8 rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] p-6 shadow-sm sm:p-10 lg:grid-cols-[1.15fr_0.95fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#177249]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#177249]">
-              <GraduationCap size={14} aria-hidden="true" />
-              Dr. Manmohansingh Bengaluru City University
-            </span>
-            <h2 className="mt-4 text-2xl font-bold leading-tight text-[#153b2a] sm:text-3xl lg:text-4xl">
-              Future-Ready Programmes Rooted in Academic Excellence
-            </h2>
-            <p className="mt-3 leading-relaxed text-[#43534a]">
-              Explore undergraduate and postgraduate degree programmes designed to blend strong disciplinary foundations,
-              hands-on laboratory and business training, and career-oriented skill certifications.
-            </p>
+        <section className="about-animate-up grid items-stretch gap-8 rounded-3xl border border-[#d6e6dc] bg-gradient-to-br from-[#f6fbf7] via-white to-[#fff9f1] p-6 shadow-sm sm:p-10 lg:grid-cols-2">
+          <div className="flex flex-col justify-between">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#177249]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#177249]">
+                <GraduationCap size={14} aria-hidden="true" />
+                Dr. Manmohansingh Bengaluru City University
+              </span>
+              <h2 className="mt-4 text-2xl font-bold leading-tight text-[#153b2a] sm:text-3xl lg:text-4xl">
+                Future-Ready Programmes Rooted in Academic Excellence
+              </h2>
+              <p className="mt-3 leading-relaxed text-[#43534a]">
+                Explore undergraduate and postgraduate degree programmes designed to blend strong disciplinary foundations,
+                hands-on laboratory and business training, and career-oriented skill certifications.
+              </p>
+            </div>
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { value: '6', label: 'Degree Programmes' },
                 { value: '11', label: 'Laboratories' },
                 { value: '22', label: 'Classrooms' },
-                { value: '1990', label: 'Est. Legacy' },
+                { value: '1986', label: 'Est. Legacy' },
               ].map(({ value, label }) => (
                 <div key={label} className="rounded-xl border border-[#d6e6dc] bg-white p-3 text-center shadow-2xs">
                   <dt className="text-[11px] font-medium text-[#52645a]">{label}</dt>
@@ -68,17 +70,46 @@ export default function AcademicsHome({ level }: { level?: 'undergraduate' | 'po
             </dl>
           </div>
 
-          <figure className="group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-md">
-            <img
-              src="/images/gallery-drive/infra-1.webp"
-              alt="SJR College for Women academic campus in Rajajinagar"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <figcaption className="flex items-center justify-between border-t-2 border-[#ff8c00] bg-white px-4 py-3 text-xs font-semibold text-[#153b2a]">
-              <span>SJR College for Women · Rajajinagar</span>
-              <span className="text-[#177249]">Completed NAAC 4th Cycle</span>
-            </figcaption>
-          </figure>
+          <div className="flex flex-col justify-between rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-md sm:p-7">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">SJR College for Women · Rajajinagar</p>
+              <h3 className="mt-1 text-2xl font-bold">Key Features</h3>
+              <ul className="mt-5 space-y-3.5">
+                {[
+                  {
+                    icon: Award,
+                    title: 'NAAC Accredited & BCU Affiliated',
+                    detail: 'Recognised under UGC Sections 2(f) & 12(B) with 4th Cycle NAAC accreditation.',
+                  },
+                  {
+                    icon: FlaskConical,
+                    title: '11 Specialized Labs & ICT Classrooms',
+                    detail: 'Dedicated Science, Computing, and 22 well-ventilated technology-enabled classrooms.',
+                  },
+                  {
+                    icon: Sparkles,
+                    title: 'Skill & Enrichment Certifications',
+                    detail: 'Tally Prime with GST, Advanced Excel, Python, BFSI & KSDC employability training.',
+                  },
+                  {
+                    icon: BriefcaseBusiness,
+                    title: 'DISHA Placement & Career Guidance',
+                    detail: 'Mock interviews, soft-skills coaching, and campus recruitment drives for graduates.',
+                  },
+                ].map(({ icon: Icon, title: featureTitle, detail }) => (
+                  <li key={featureTitle} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">{featureTitle}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-green-50/90">{detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* Degree Programmes Grid with Level Tabs */}

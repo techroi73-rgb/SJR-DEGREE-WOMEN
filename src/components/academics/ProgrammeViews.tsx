@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, BarChart3, BookOpen, BriefcaseBusiness,
-  Calculator, CheckCircle2, Database, FileText, FlaskConical,
-  GraduationCap, Layers, Target, TrendingUp, Users,
+  ArrowRight, ArrowUpRight, Atom, Award, BarChart3, BookOpen, BriefcaseBusiness,
+  Calculator, CheckCircle2, Code2, Cpu, Database, FileText, FlaskConical,
+  GraduationCap, Layers, LineChart, Microscope, ShieldCheck, Sparkles, Target, TrendingUp, Users,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { CourseDetails } from '@/data/courseDetails';
@@ -13,42 +13,71 @@ export interface ProgrammeViewProps {
   course: CourseDetails;
 }
 
-interface ProgrammeVisualMeta {
-  imageSrc: string;
-  imageAlt: string;
-  imageCaption: string;
+interface KeyFeatureItem {
+  icon: typeof BookOpen;
+  title: string;
+  detail: string;
 }
 
-const programmeMetaById: Record<AvailableProgramme['id'], ProgrammeVisualMeta> = {
+interface ProgrammeKeyFeaturesMeta {
+  subtitle: string;
+  features: KeyFeatureItem[];
+}
+
+const programmeFeaturesById: Record<AvailableProgramme['id'], ProgrammeKeyFeaturesMeta> = {
   bsc: {
-    imageSrc: '/images/gallery-drive/labs-3.webp',
-    imageAlt: 'Students conducting experiments in the Science Laboratory at SJR College for Women',
-    imageCaption: 'Dedicated Physics, Chemistry, Life Sciences & Computer Laboratories',
+    subtitle: 'Science, Laboratory & Research Highlights',
+    features: [
+      { icon: Atom, title: '4 Triple-Subject Combinations', detail: 'PMCS, CBZ, CBBt, and CBMB pathways across physical, life, and computing sciences.' },
+      { icon: Microscope, title: 'Dedicated Science Laboratories', detail: 'Hands-on practicals in Physics, Chemistry, Botany, Zoology, Biotechnology & Microbiology.' },
+      { icon: Cpu, title: 'Wi-Fi Computer Science Lab', detail: 'Integrated programming, computational problem-solving, and digital project work.' },
+      { icon: FlaskConical, title: 'Research & Project Readiness', detail: 'Faculty-guided experiments, poster presentations, and higher-study preparation (M.Sc / MCA).' },
+    ],
   },
   bcom: {
-    imageSrc: '/images/gallery-drive/infra-3.webp',
-    imageAlt: 'Students attending commerce lecture at SJR College for Women',
-    imageCaption: 'Functional Business Laboratory & Commerce Mentorship',
+    subtitle: 'Commerce, Accounting & Finance Highlights',
+    features: [
+      { icon: Calculator, title: 'Core Accounting & Taxation', detail: 'Strong foundation in financial accounting, corporate law, cost accounting, income tax & GST.' },
+      { icon: BriefcaseBusiness, title: 'Tally Prime & BFSI Readiness', detail: 'Practical exposure through Tally Prime with GST, Advanced Excel, and BFSI sector training.' },
+      { icon: TrendingUp, title: 'Professional Exam Foundation', detail: 'Structured academic grounding for CA, CS, CMA, M.Com, and MBA pathways.' },
+      { icon: Users, title: 'DISHA Placement Support', detail: 'Mock interviews, soft-skills workshops, and campus drives with commerce & corporate recruiters.' },
+    ],
   },
   bba: {
-    imageSrc: '/images/gallery-drive/events-2.webp',
-    imageAlt: 'Management and leadership interactive session at SJR College for Women',
-    imageCaption: 'Business Leadership, Case Studies & Management Forum',
+    subtitle: 'Management, Leadership & Enterprise Highlights',
+    features: [
+      { icon: BriefcaseBusiness, title: 'Core Management Disciplines', detail: 'Focused learning across Marketing, Human Resources, Finance, and Operations Management.' },
+      { icon: Users, title: 'Case Studies & Presentations', detail: 'Interactive seminars, business case workshops, and team leadership exercises.' },
+      { icon: Award, title: 'Employability & Soft Skills', detail: 'Communication, aptitude, and workplace readiness training with KSDC & industry mentors.' },
+      { icon: GraduationCap, title: 'Corporate & MBA Progression', detail: 'Prepares graduates for management trainee roles, entrepreneurship, and MBA admissions.' },
+    ],
   },
   bca: {
-    imageSrc: '/images/gallery-drive/labs-1.webp',
-    imageAlt: 'Students working in the Wi-Fi enabled Computer Science Laboratory',
-    imageCaption: 'Wi-Fi Enabled Computer Lab & Software Project Mentorship',
+    subtitle: 'Computing, Programming & IT Highlights',
+    features: [
+      { icon: Code2, title: 'Full-Stack & Core Programming', detail: 'Practical coding in C, C++, Java, Python, web technologies, and database management.' },
+      { icon: Cpu, title: 'Wi-Fi Enabled Computer Labs', detail: 'Dedicated computing laboratories for hands-on coding, software projects, and lab assessments.' },
+      { icon: Layers, title: 'Project & Prototype Building', detail: 'Student teams design, test, and demonstrate working software applications.' },
+      { icon: TrendingUp, title: 'IT Campus Recruitment Drives', detail: 'Placement preparation and campus drives with IT recruiters such as Q-Spiders Campus Connect.' },
+    ],
   },
   bda: {
-    imageSrc: '/images/submitted-infra/computer-lab-2.webp',
-    imageAlt: 'Students working with analytics tools in the computer laboratory',
-    imageCaption: 'Practical Analytics, Spreadsheet Modelling & Database Training',
+    subtitle: 'Commerce & Business Data Analytics Highlights',
+    features: [
+      { icon: LineChart, title: 'Commerce + Data Analytics Blend', detail: 'Combines financial accounting and business management with modern data analytics.' },
+      { icon: Database, title: 'Spreadsheet & BI Modelling', detail: 'Hands-on training in Advanced Excel, statistical decision-making, and business intelligence.' },
+      { icon: Cpu, title: 'Analytics Lab Practice', detail: 'Guided computer lab sessions analysing real-world retail, finance, and operational datasets.' },
+      { icon: BriefcaseBusiness, title: 'High-Demand Analytics Careers', detail: 'Prepares graduates for Business Data Analyst, MIS Executive, and Financial Analyst roles.' },
+    ],
   },
   mcom: {
-    imageSrc: '/images/gallery-drive/infra-2.webp',
-    imageAlt: 'Postgraduate reference and research resources in the central library',
-    imageCaption: '4-Semester CBCS Programme · Utkarsha Department Newsletter',
+    subtitle: 'Postgraduate Commerce & Research Highlights',
+    features: [
+      { icon: GraduationCap, title: '4-Semester CBCS Curriculum', detail: 'Advanced postgraduate study in corporate finance, taxation, and strategic management.' },
+      { icon: BookOpen, title: 'Research Methodology & Projects', detail: 'Dissertation work, research paper writing, and departmental academic seminars.' },
+      { icon: ShieldCheck, title: 'NET / KSET & Academic Rigour', detail: 'Prepares postgraduates for college teaching, doctoral research, and senior finance roles.' },
+      { icon: Sparkles, title: 'Central Library & E-Resources', detail: 'Access to 30,000+ books, EASYLIB catalogue, journals, and British Council Library resources.' },
+    ],
   },
 };
 
@@ -58,7 +87,7 @@ const whyIcons = [CheckCircle2, BookOpen, Target, Users, GraduationCap, Briefcas
 
 /** Unified layout used across all Academics programme pages so every page follows the exact same section order and format. */
 export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) {
-  const meta = programmeMetaById[programme.id];
+  const keyFeaturesMeta = programmeFeaturesById[programme.id];
 
   const [activeCode, setActiveCode] = useState(course.combinations?.[0]?.code ?? '');
   const activeCombo = course.combinations?.find(c => c.code === activeCode) ?? course.combinations?.[0];
@@ -72,17 +101,19 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
       {/* 1. Overview — Consistent Split Card on Every Academics Page */}
       <section
         aria-labelledby="programme-overview"
-        className="about-animate-up grid items-center gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-[1.15fr_0.95fr]"
+        className="about-animate-up grid items-stretch gap-8 rounded-3xl border border-[#d6e6dc] bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-2"
       >
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
-            <h2 id="programme-overview" className="text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
-              Overview
-            </h2>
+        <div className="flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-10 rounded-full bg-[#ff8c00]" aria-hidden="true" />
+              <h2 id="programme-overview" className="text-3xl font-bold leading-tight text-[#153b2a] sm:text-4xl">
+                Overview
+              </h2>
+            </div>
+            <p className="mt-4 leading-relaxed text-[#43534a]">{course.introduction}</p>
+            <p className="mt-3 leading-relaxed text-[#43534a]">{course.overview}</p>
           </div>
-          <p className="mt-4 leading-relaxed text-[#43534a]">{course.introduction}</p>
-          <p className="mt-3 leading-relaxed text-[#43534a]">{course.overview}</p>
 
           <dl className="mt-6 grid gap-3 rounded-2xl border border-[#d6e6dc] bg-[#f8fbf8] p-4 text-sm sm:grid-cols-3">
             <div>
@@ -100,16 +131,26 @@ export function UnifiedProgrammeView({ programme, course }: ProgrammeViewProps) 
           </dl>
         </div>
 
-        <figure className="group overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white shadow-md">
-          <img
-            src={meta.imageSrc}
-            alt={meta.imageAlt}
-            className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <figcaption className="border-t-2 border-[#ff8c00] bg-[#153b2a] px-4 py-3 text-xs font-semibold text-white">
-            {meta.imageCaption}
-          </figcaption>
-        </figure>
+        {/* Right: Dark Green Key Features Panel */}
+        <div className="flex flex-col justify-between rounded-2xl border-b-4 border-b-[#ff8c00] bg-gradient-to-br from-[#153b2a] via-[#177249] to-[#11422c] p-6 text-white shadow-md sm:p-7">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ffcf80]">{keyFeaturesMeta.subtitle}</p>
+            <h3 className="mt-1 text-2xl font-bold">Key Features</h3>
+            <ul className="mt-5 space-y-3.5">
+              {keyFeaturesMeta.features.map(({ icon: Icon, title, detail }) => (
+                <li key={title} className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#ff8c00]/20 text-[#ffcf80]">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-white">{title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-green-50/90">{detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
         {/* Subject Combinations (rendered inside Overview when present so all course pages have the exact same sections) */}
         {course.combinations && course.combinations.length > 0 && (
