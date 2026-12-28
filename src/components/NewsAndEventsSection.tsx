@@ -137,7 +137,7 @@ export const NewsAndEventsSection = () => (
               <CalendarDays className="size-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="text-lg font-bold leading-tight text-[#153b2a]">Campus Calendar &amp; Updates</h3>
+              <h3 className="text-lg font-bold leading-tight text-[#153b2a]">Campus News &amp; Updates</h3>
               <p className="text-xs text-[#5c6f65]">Upcoming news &amp; campus circulars</p>
             </div>
           </div>
