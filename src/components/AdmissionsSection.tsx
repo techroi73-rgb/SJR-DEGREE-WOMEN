@@ -9,6 +9,7 @@ import {
   Building2,
   ChartNoAxesCombined,
   ChevronRight,
+  Database,
   ExternalLink,
   GraduationCap,
   Laptop,
@@ -51,6 +52,16 @@ const academicOfferings: AcademicProgramme[] = [
     icon: ChartNoAxesCombined,
   },
   {
+    id: 'bda',
+    name: 'B.Com with BDA',
+    fullName: 'Business Data Analytics',
+    faculty: 'Faculty of Commerce & Analytics',
+    duration: '3 / 4-Yr NEP Honours',
+    summary: 'Core Commerce, Business Data Analytics, Spreadsheet Modelling & Database Tools',
+    href: '/academics/bda',
+    icon: Database,
+  },
+  {
     id: 'bba',
     name: 'BBA',
     fullName: 'Bachelor of Business Administration',
@@ -79,16 +90,6 @@ const academicOfferings: AcademicProgramme[] = [
     summary: 'Advanced Financial Management, Direct & Indirect Taxes & Research',
     href: '/academics/mcom',
     icon: GraduationCap,
-  },
-  {
-    id: 'enrichment',
-    name: 'Skill Add-ons',
-    fullName: 'Value-Added Certifications',
-    faculty: 'Career Readiness',
-    duration: 'Parallel Certifications',
-    summary: 'Tally Prime GST, Advanced Excel, Python & Professional Soft Skills',
-    href: '#enrichment-courses',
-    icon: BookOpenCheck,
   },
 ];
 
