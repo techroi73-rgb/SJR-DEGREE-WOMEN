@@ -4,9 +4,9 @@ export const instituteNameKannada = 'ಎಸ್.ಜೆ.ಆರ್. ಮಹಿಳಾ
 export const accreditation =
   'Affiliated to Dr. Manmohansingh Bengaluru City University, recognised by UGC and NAAC Accredited';
 export const accreditationFull =
-  'Affiliated to Dr. Manmohansingh Bengaluru City University, recognised by UGC under Sections 2(f) & 12(B) (29th Jan 2002), and completed NAAC 4th cycle (2023–2028)';
-export const naacGrade = '4th Cycle';
-export const naacCycleLabel = 'Completed NAAC 4th cycle (2023–2028)';
+  'Affiliated to Dr. Manmohansingh Bengaluru City University, recognised by UGC under Sections 2(f) & 12(B) (29th Jan 2002), and NAAC Accredited (Cycle 4: B++ Grade, CGPA 2.95, valid 2023–2028; Cycle 3: A Grade, CGPA 3.09)';
+export const naacGrade = 'B++';
+export const naacCycleLabel = 'Cycle 4 (2023–2028)';
 export const principalName = 'Dr. Prema Siddaraju';
 export const principalCredentials = 'Principal, SJR College for Women';
 
