@@ -48,7 +48,7 @@ const INITIAL_ASSISTANT_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm your **SJR AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, departments, admissions, scholarships, library, labs, placements, research, or contact details.",
+    "Hi! I'm your **SJRCW AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, departments, admissions, scholarships, library, labs, placements, research, or contact details.",
   links: [
     { label: 'Academics', href: '/academics' },
     { label: 'Admissions', href: '/admissions/online-application' },
@@ -132,7 +132,7 @@ export const RoboticChatbot = () => {
     setMessages([
       {
         ...INITIAL_ASSISTANT_MESSAGE,
-        content: `${greetingName} I'm your **SJR AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, departments, admissions, scholarships, library, labs, placements, research, or contact details.`,
+        content: `${greetingName} I'm your **SJRCW AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, departments, admissions, scholarships, library, labs, placements, research, or contact details.`,
       },
     ]);
     setInputValue('');
@@ -177,7 +177,7 @@ export const RoboticChatbot = () => {
     setMessages([
       {
         ...INITIAL_ASSISTANT_MESSAGE,
-        content: `Hi **${cleanName}**! I'm your **SJR AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, admissions, eligibility, scholarships, departments, facilities, placements, or contact details.`,
+        content: `Hi **${cleanName}**! I'm your **SJRCW AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, admissions, eligibility, scholarships, departments, facilities, placements, or contact details.`,
       },
     ]);
   };
@@ -280,7 +280,7 @@ export const RoboticChatbot = () => {
                 <X className="size-3" />
               </button>
               <p>
-                <span className="font-bold text-[#177249]">Hi!</span> I&apos;m your SJR AI Assistant. How can I help you?
+                <span className="font-bold text-[#177249]">Hi!</span> I&apos;m your SJRCW AI Assistant. How can I help you?
               </p>
             </div>
           )}
@@ -319,7 +319,7 @@ export const RoboticChatbot = () => {
                 <RobotAvatar size="sm" animated={!isMinimized} />
               </div>
               <div>
-                <h2 className="text-sm font-bold leading-tight">SJR AI Assistant</h2>
+                <h2 className="text-sm font-bold leading-tight">SJRCW AI Assistant</h2>
                 <p className="flex items-center gap-1.5 text-[11px] text-green-100/90">
                   <span className="size-2 rounded-full bg-[#4ade80]" aria-hidden="true" />
                   AI Campus Assistant · Instant Answers
