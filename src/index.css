@@ -480,3 +480,28 @@
     animation: none !important;
   }
 }
+
+/* Continuous Vertical News Ticker */
+@keyframes sjrVerticalTicker {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.sjr-vertical-ticker {
+  animation: sjrVerticalTicker 22s linear infinite;
+}
+
+.sjr-vertical-ticker-wrap:hover .sjr-vertical-ticker,
+.sjr-vertical-ticker-wrap:focus-within .sjr-vertical-ticker {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sjr-vertical-ticker {
+    animation: none !important;
+  }
+}

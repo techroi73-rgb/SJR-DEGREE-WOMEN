@@ -66,13 +66,17 @@ const upcomingNewsUpdates = [
 export const NewsAndEventsSection = () => (
   <section aria-labelledby="home-news-events-heading" className="bg-[#f9fbf9] py-14 sm:py-16">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      {/* Centered Section Header */}
+      {/* Centered Section Header using SJR Logo Color Combo (Emerald Green + Saffron Orange) */}
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#177249]">Stay Updated</p>
-        <h2 id="home-news-events-heading" className="mt-2 text-3xl font-extrabold tracking-tight text-[#153b2a] sm:text-4xl">
-          News &amp; Campus <span className="text-[#177249]">Events</span>
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#ff8c00]/30 bg-[#fff7eb] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#cc6d00]">
+          <span className="size-1.5 rounded-full bg-[#177249]" aria-hidden="true" />
+          Stay Updated
+        </span>
+        <h2 id="home-news-events-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-[#177249] sm:text-4xl">
+          News &amp; Campus <span className="text-[#ff8c00]">Events</span>
         </h2>
-        <p className="mt-2.5 text-sm text-[#43534a] sm:text-base">
+        <div className="mx-auto mt-2.5 h-1 w-16 rounded-full bg-gradient-to-r from-[#177249] to-[#ff8c00]" aria-hidden="true" />
+        <p className="mt-3 text-sm text-[#43534a] sm:text-base">
           Latest highlights, celebrations and co-curricular milestones at SJR College for Women.
         </p>
       </div>
@@ -138,17 +142,19 @@ export const NewsAndEventsSection = () => (
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#d6e6dc] bg-white p-3.5 shadow-xs">
-            <ul className="max-h-[372px] space-y-2.5 overflow-y-auto pr-1">
-              {upcomingNewsUpdates.map(news => (
-                <li key={news.title}>
+          <div className="sjr-vertical-ticker-wrap relative h-[372px] overflow-hidden rounded-2xl border border-[#d6e6dc] bg-white p-3.5 shadow-xs">
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-5 bg-gradient-to-b from-white to-transparent" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-white to-transparent" aria-hidden="true" />
+            <ul className="sjr-vertical-ticker space-y-2.5">
+              {[...upcomingNewsUpdates, ...upcomingNewsUpdates].map((news, idx) => (
+                <li key={`${news.title}-${idx}`}>
                   <Link
                     to="/news"
-                    className="block rounded-xl border border-[#e3eee7] bg-[#fbfdfb] px-4 py-3 transition-all duration-200 hover:border-[#177249]/50 hover:bg-[#f2f9f4]"
+                    className="block rounded-xl border border-[#e3eee7] bg-[#fbfdfb] px-4 py-3 transition-all duration-200 hover:border-[#ff8c00]/60 hover:bg-[#fff9f1]"
                   >
                     <p className="text-sm font-bold leading-snug text-[#153b2a]">{news.title}</p>
                     <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[#5c6f65]">
-                      <CalendarDays className="size-3.5 shrink-0 text-[#177249]" aria-hidden="true" />
+                      <CalendarDays className="size-3.5 shrink-0 text-[#ff8c00]" aria-hidden="true" />
                       <span>{news.dateLabel}</span>
                       <span aria-hidden="true">•</span>
                       <span className="font-medium text-[#177249]">{news.category}</span>
