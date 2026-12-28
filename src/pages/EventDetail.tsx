@@ -47,7 +47,7 @@ const EventDetail = () => {
         </div>
 
         {/* Event Description */}
-        <div className="max-w-4xl space-y-3 text-sm leading-relaxed text-[#43534a] sm:text-base">
+        <div className="space-y-3 text-sm leading-relaxed text-[#43534a] sm:text-base">
           <p>{event.summary}</p>
           <p>{event.details}</p>
         </div>
