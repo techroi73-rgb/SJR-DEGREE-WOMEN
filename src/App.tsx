@@ -8,6 +8,12 @@ import { BackToTop } from "./components/BackToTop";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RoboticChatbot } from "./components/chatbot/RoboticChatbot";
 import Index from "./pages/Index";
+import Events from "./pages/Events";
+import EventDetail from "./pages/EventDetail";
+import News from "./pages/News";
+import NewsDetail from "./pages/NewsDetail";
+import Gallery from "./pages/Gallery";
+import Videos from "./pages/Videos";
 import { availableProgrammes } from "./data/institute";
 import { departmentsDropdownData } from "./data/navigation/departmentsMenuData";
 import { researchPages } from "./data/navigation/researchMenuData";
@@ -91,12 +97,6 @@ const IndustrialCollaboration = lazy(() => import("./pages/placements/Industrial
 const PlacementPhotos = lazy(() => import("./pages/placements/PlacementPhotos"));
 
 const StudentServicesPage = lazy(() => import("./pages/student-services/StudentServicesPage").then(m => ({ default: m.StudentServicesPage })));
-const Gallery = lazy(() => import("./pages/Gallery"));
-const Events = lazy(() => import("./pages/Events"));
-const EventDetail = lazy(() => import("./pages/EventDetail"));
-const News = lazy(() => import("./pages/News"));
-const NewsDetail = lazy(() => import("./pages/NewsDetail"));
-const Videos = lazy(() => import("./pages/Videos"));
 const NaacIqac = lazy(() => import("./pages/NaacIqac"));
 const DisclosurePage = lazy(() => import("./pages/mandatory-disclosure/DisclosurePage").then(m => ({ default: m.DisclosurePage })));
 const Sitemap = lazy(() => import("./pages/Sitemap"));
@@ -136,7 +136,13 @@ const App = () => {
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        <Suspense fallback={<div className="min-h-screen bg-[#faf8f2]" />}>
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center bg-[#faf8f2]">
+              <div className="size-10 animate-spin rounded-full border-4 border-[#d6e6dc] border-t-[#177249]" />
+            </div>
+          }
+        >
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/contact" element={<Contact />} />
