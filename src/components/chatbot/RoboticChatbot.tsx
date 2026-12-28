@@ -188,7 +188,13 @@ export const RoboticChatbot = () => {
   const showStarterGrid = messages.length <= 1;
 
   return (
-    <div className="fixed bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+4rem)] right-[max(1rem,env(safe-area-inset-right))] z-40 sm:right-[max(1.5rem,env(safe-area-inset-right))]">
+    <div
+      className={`fixed right-[max(1rem,env(safe-area-inset-right))] z-[70] sm:right-[max(1.5rem,env(safe-area-inset-right))] ${
+        isOpen
+          ? 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))]'
+          : 'bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+4rem)]'
+      }`}
+    >
       {/* Floating Robot Launcher & Welcome Speech Bubble */}
       {!isOpen && (
         <div className="relative flex flex-col items-end gap-2.5">
@@ -231,8 +237,8 @@ export const RoboticChatbot = () => {
             isMinimized
               ? 'w-[290px] sm:w-[320px]'
               : isExpanded
-                ? 'h-[min(82vh,680px)] w-[calc(100vw-2rem)] sm:w-[540px]'
-                : 'h-[min(78vh,580px)] w-[calc(100vw-2rem)] sm:w-[400px]'
+                ? 'h-[min(78dvh,640px)] max-h-[calc(100dvh-9.5rem)] w-[calc(100vw-2rem)] sm:w-[520px]'
+                : 'h-[min(72dvh,520px)] max-h-[calc(100dvh-9.5rem)] w-[calc(100vw-2rem)] sm:w-[400px]'
           }`}
         >
           {/* Header */}
