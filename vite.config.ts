@@ -5,16 +5,19 @@ import { componentTagger } from "lovable-tagger";
 import { readServerConfig } from "./server/config.mjs";
 import { contactApp } from "./server/contact.mjs";
 import { careersApp } from "./server/careers.mjs";
+import { chatApp } from "./server/chat.mjs";
 
 const contactEnquiries: Plugin = {
   name: "contact-enquiries",
   configureServer: server => {
     server.middlewares.use("/api/contact", contactApp);
     server.middlewares.use("/api/careers", careersApp);
+    server.middlewares.use("/api/chat", chatApp);
   },
   configurePreviewServer: server => {
     server.middlewares.use("/api/contact", contactApp);
     server.middlewares.use("/api/careers", careersApp);
+    server.middlewares.use("/api/chat", chatApp);
   },
 };
 

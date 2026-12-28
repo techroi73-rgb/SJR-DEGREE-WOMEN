@@ -410,3 +410,73 @@
     transform: none !important;
   }
 }
+
+/* SJR Robotic AI Assistant Animations */
+@keyframes sjrBotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sjrBotHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-2.5deg);
+  }
+  70% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes sjrBotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes sjrChatPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sjr-bot-float {
+  animation: sjrBotFloat 3.4s ease-in-out infinite;
+}
+
+.sjr-bot-head {
+  transform-origin: 48px 46px;
+  animation: sjrBotHeadTilt 5.5s ease-in-out infinite;
+}
+
+.sjr-bot-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: sjrBotBlink 4.8s ease-in-out infinite;
+}
+
+.sjr-chat-panel-in {
+  animation: sjrChatPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sjr-bot-float,
+  .sjr-bot-head,
+  .sjr-bot-eye,
+  .sjr-chat-panel-in {
+    animation: none !important;
+  }
+}

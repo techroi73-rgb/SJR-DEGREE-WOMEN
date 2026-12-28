@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { BackToTop } from "./components/BackToTop";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { RoboticChatbot } from "./components/chatbot/RoboticChatbot";
 import Index from "./pages/Index";
 import { availableProgrammes } from "./data/institute";
 import { departmentsDropdownData } from "./data/navigation/departmentsMenuData";
@@ -281,6 +282,7 @@ const App = () => {
           </Routes>
         </Suspense>
         <BackToTop />
+        <RoboticChatbot />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

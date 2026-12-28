@@ -5,6 +5,7 @@ import express from 'express';
 import { isHostAllowed, readServerConfig } from './config.mjs';
 import { contactApp } from './contact.mjs';
 import { careersApp } from './careers.mjs';
+import { chatApp } from './chat.mjs';
 
 const { host, port, allowedHosts } = readServerConfig();
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -25,6 +26,7 @@ app.use((request, response, next) => {
 
 app.use('/api/contact', contactApp);
 app.use('/api/careers', careersApp);
+app.use('/api/chat', chatApp);
 app.use(express.static(dist, { index: false, redirect: false }));
 app.get(/.*/, (request, response, next) => {
   if (extname(request.path) || request.path.split('/').some(segment => segment.startsWith('.')) || !request.accepts('html')) return next();
