@@ -120,61 +120,60 @@ const Events = () => {
           </p>
         </div>
 
-        {/* Stacked Content + Image Event Cards (One Below Another) */}
-        <div className="mx-auto max-w-4xl space-y-8">
+        {/* 3-Column Event Card Grid (Content Above, Image Below) */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {eventsList.map((event, idx) => (
             <article
               key={event.id}
-              className="acad-card group overflow-hidden rounded-3xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white shadow-sm"
+              className="acad-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d6e6dc] border-t-4 border-t-[#177249] bg-white shadow-xs"
             >
               {/* Content Block */}
-              <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-full bg-[#177249] px-3 py-1 text-xs font-bold text-white">
-                      {String(idx + 1).padStart(2, '0')}
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf5ef] px-2.5 py-0.5 text-[11px] font-bold text-[#177249]">
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
+                      <span>·</span>
+                      <span>{event.category}</span>
                     </span>
-                    <span className="rounded-full border border-[#ff8c00]/35 bg-[#fff7eb] px-3 py-1 text-xs font-bold text-[#b85d00]">
-                      {event.category}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#52645a]">
-                    <span className="inline-flex items-center gap-1.5 text-[#153b2a]">
-                      <CalendarDays className="size-4 text-[#ff8c00]" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#153b2a]">
+                      <CalendarDays className="size-3.5 text-[#ff8c00]" aria-hidden="true" />
                       {event.dateLabel}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="size-4 text-[#177249]" aria-hidden="true" />
-                      {event.time}
-                    </span>
                   </div>
+
+                  <h3 className="mt-3 text-lg font-bold leading-snug text-[#153b2a] transition-colors group-hover:text-[#177249]">
+                    {event.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#43534a]">
+                    {event.summary}
+                  </p>
                 </div>
 
-                <h3 className="mt-4 text-xl font-bold leading-snug text-[#153b2a] sm:text-2xl">
-                  {event.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#43534a] sm:text-base">
-                  {event.details}
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8efe9] pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52645a]">
-                    <MapPin className="size-4 shrink-0 text-[#ff8c00]" aria-hidden="true" />
-                    {event.venue}
-                  </span>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e8efe9] pt-3 text-xs">
+                  <div className="space-y-1 text-[#52645a]">
+                    <p className="flex items-center gap-1.5">
+                      <Clock className="size-3.5 shrink-0 text-[#177249]" aria-hidden="true" />
+                      <span>{event.time}</span>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <MapPin className="size-3.5 shrink-0 text-[#ff8c00]" aria-hidden="true" />
+                      <span>{event.venue}</span>
+                    </p>
+                  </div>
                   <button
                     type="button"
                     onClick={() => setSelectedEvent(event)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#edf5ef] px-4 py-2 text-xs font-bold text-[#177249] transition-colors hover:bg-[#177249] hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#edf5ef] px-3 py-1.5 text-xs font-bold text-[#177249] transition-colors hover:bg-[#177249] hover:text-white"
                   >
-                    Event Details
+                    Details
                     <ArrowRight className="size-3.5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
 
-              {/* Image Directly Below Content */}
-              <div className="aspect-[16/9] max-h-[380px] w-full overflow-hidden border-t border-[#e8efe9] bg-[#edf5ef]">
+              {/* Image Below Content */}
+              <div className="aspect-[16/10] w-full overflow-hidden border-t border-[#e8efe9] bg-[#edf5ef]">
                 <img
                   src={event.image}
                   alt={event.alt}
