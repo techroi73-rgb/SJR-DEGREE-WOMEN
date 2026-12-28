@@ -16,7 +16,6 @@ const filters = ['All Faculty', 'Botany', 'Commerce', 'Computer Science', 'Physi
 
 // Map high-definition faculty portraits to their matching profiles
 const facultyImageMap: Record<string, string> = {
-  'Dr. Prema Siddaraju': '/images/principal/dr-prema-siddaraju.jpg',
   'Dr. Nikki Kumari': nikkiKumari,
   'Shubha B. G.': shubhaBg,
   'Sujatha Naik': sujathaNaik,
@@ -94,8 +93,8 @@ export const FacultySection = () => {
                           aria-label={`View profile for ${profile.name}`}
                           className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-[#dce5dd] bg-white text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#177249] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#177249]"
                         >
-                          {/* Photo or Initials Header */}
-                          <div className="aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#eef4f0]">
+                          {/* Photo or Initials Header — taller portrait framing */}
+                          <div className="aspect-[4/5] w-full shrink-0 overflow-hidden bg-[#eef4f0]">
                             {photo ? (
                               <img
                                 src={photo}
