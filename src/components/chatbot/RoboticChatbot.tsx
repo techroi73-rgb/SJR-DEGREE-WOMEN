@@ -24,7 +24,14 @@ interface ChatMessage {
   retryQuery?: string;
 }
 
+interface VisitorInfo {
+  name: string;
+  phone: string;
+  email?: string;
+}
+
 const STORAGE_KEY = 'sjrcw_ai_chat_history_v1';
+const VISITOR_KEY = 'sjrcw_ai_visitor_v1';
 
 const STARTER_QUESTIONS = [
   'What courses are available?',
@@ -61,11 +68,30 @@ function loadStoredMessages(): ChatMessage[] {
   return [INITIAL_ASSISTANT_MESSAGE];
 }
 
+function loadStoredVisitor(): VisitorInfo | null {
+  try {
+    const raw = sessionStorage.getItem(VISITOR_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.name === 'string' && typeof parsed.phone === 'string') {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
 export const RoboticChatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showGreetingBubble, setShowGreetingBubble] = useState(true);
+  const [visitor, setVisitor] = useState<VisitorInfo | null>(loadStoredVisitor);
+  const [visitorName, setVisitorName] = useState('');
+  const [visitorPhone, setVisitorPhone] = useState('');
+  const [visitorEmail, setVisitorEmail] = useState('');
+  const [visitorError, setVisitorError] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>(loadStoredMessages);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -102,13 +128,58 @@ export const RoboticChatbot = () => {
   };
 
   const handleClearChat = () => {
-    setMessages([INITIAL_ASSISTANT_MESSAGE]);
+    const greetingName = visitor?.name ? `Hi **${visitor.name}**!` : 'Hi!';
+    setMessages([
+      {
+        ...INITIAL_ASSISTANT_MESSAGE,
+        content: `${greetingName} I'm your **SJR AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, departments, admissions, scholarships, library, labs, placements, research, or contact details.`,
+      },
+    ]);
     setInputValue('');
     try {
       sessionStorage.removeItem(STORAGE_KEY);
     } catch {
       // Ignore
     }
+  };
+
+  const handleVisitorSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = visitorName.trim();
+    const cleanPhone = visitorPhone.trim();
+    const cleanEmail = visitorEmail.trim();
+
+    if (cleanName.length < 2) {
+      setVisitorError('Please enter your name.');
+      return;
+    }
+    if (!/^[+\d\s()-]{7,18}$/.test(cleanPhone) || cleanPhone.replace(/\D/g, '').length < 10) {
+      setVisitorError('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setVisitorError('Please enter a valid email address or leave it blank.');
+      return;
+    }
+
+    const savedVisitor: VisitorInfo = {
+      name: cleanName,
+      phone: cleanPhone,
+      ...(cleanEmail ? { email: cleanEmail } : {}),
+    };
+    setVisitorError('');
+    setVisitor(savedVisitor);
+    try {
+      sessionStorage.setItem(VISITOR_KEY, JSON.stringify(savedVisitor));
+    } catch {
+      // Ignore storage errors
+    }
+    setMessages([
+      {
+        ...INITIAL_ASSISTANT_MESSAGE,
+        content: `Hi **${cleanName}**! I'm your **SJR AI Assistant** for **SJR College for Women**, Rajajinagar.\n\nAsk me anything about our courses, admissions, eligibility, scholarships, departments, facilities, placements, or contact details.`,
+      },
+    ]);
   };
 
   const handleCopy = async (id: string, text: string) => {
@@ -192,7 +263,7 @@ export const RoboticChatbot = () => {
       className={`fixed right-[max(1rem,env(safe-area-inset-right))] z-[70] sm:right-[max(1.5rem,env(safe-area-inset-right))] ${
         isOpen
           ? 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))]'
-          : 'bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+4rem)]'
+          : 'bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+3.75rem)]'
       }`}
     >
       {/* Floating Robot Launcher & Welcome Speech Bubble */}
@@ -218,13 +289,13 @@ export const RoboticChatbot = () => {
             type="button"
             onClick={handleOpen}
             aria-label="Open SJR AI Robotic Assistant"
-            className="group relative flex items-center justify-center rounded-full border-2 border-[#d6e6dc] bg-white/95 p-1.5 shadow-xl backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-[#ff8c00] hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#177249] focus-visible:ring-offset-2"
+            className="group relative flex size-12 items-center justify-center rounded-full border-2 border-[#d6e6dc] bg-white/95 p-1 shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-[#ff8c00] hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#177249] focus-visible:ring-offset-2"
           >
-            <span className="absolute -right-0.5 -top-0.5 flex size-3.5" aria-hidden="true">
+            <span className="absolute -right-0.5 -top-0.5 flex size-3" aria-hidden="true">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff8c00] opacity-75" />
-              <span className="relative inline-flex size-3.5 rounded-full border-2 border-white bg-[#ff8c00]" />
+              <span className="relative inline-flex size-3 rounded-full border-2 border-white bg-[#ff8c00]" />
             </span>
-            <RobotAvatar size="lg" animated />
+            <RobotAvatar size="sm" animated />
           </button>
         </div>
       )}
@@ -266,7 +337,87 @@ export const RoboticChatbot = () => {
               >
                 <Trash2 className="size-4" />
               </button>
-              {!isMinimized && (
+              {!isMinimized && !visitor && (
+            <form onSubmit={handleVisitorSubmit} className="flex flex-1 flex-col justify-between overflow-y-auto bg-[#f7fbf8] p-5">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 rounded-2xl border border-[#d6e6dc] bg-white p-3.5 shadow-2xs">
+                  <div className="shrink-0 rounded-full bg-[#edf5ef] p-1">
+                    <RobotAvatar size="md" animated />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#153b2a]">Welcome to SJR College for Women!</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#43534a]">
+                      Please share your details below to start chatting with our AI Assistant.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 rounded-2xl border border-[#d6e6dc] bg-white p-4 shadow-2xs">
+                  <div>
+                    <label htmlFor="sjr-chat-name" className="block text-xs font-bold text-[#153b2a]">
+                      Full Name <span className="text-[#ff8c00]">*</span>
+                    </label>
+                    <input
+                      id="sjr-chat-name"
+                      type="text"
+                      required
+                      value={visitorName}
+                      onChange={e => setVisitorName(e.target.value)}
+                      placeholder="Enter your name"
+                      maxLength={80}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="sjr-chat-phone" className="block text-xs font-bold text-[#153b2a]">
+                      Phone Number <span className="text-[#ff8c00]">*</span>
+                    </label>
+                    <input
+                      id="sjr-chat-phone"
+                      type="tel"
+                      required
+                      value={visitorPhone}
+                      onChange={e => setVisitorPhone(e.target.value)}
+                      placeholder="Enter 10-digit mobile number"
+                      maxLength={18}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="sjr-chat-email" className="block text-xs font-bold text-[#153b2a]">
+                      Email Address <span className="font-normal text-[#5c6f65]">(Optional)</span>
+                    </label>
+                    <input
+                      id="sjr-chat-email"
+                      type="email"
+                      value={visitorEmail}
+                      onChange={e => setVisitorEmail(e.target.value)}
+                      placeholder="Enter your email (optional)"
+                      maxLength={120}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  {visitorError && (
+                    <p role="alert" className="text-xs font-semibold text-red-600">
+                      {visitorError}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-4 w-full rounded-xl bg-[#177249] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#11422c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#177249] focus-visible:ring-offset-2"
+              >
+                Start Chatting
+              </button>
+            </form>
+          )}
+
+          {!isMinimized && visitor && (
                 <button
                   type="button"
                   onClick={() => setIsExpanded(prev => !prev)}
@@ -298,7 +449,87 @@ export const RoboticChatbot = () => {
             </div>
           </header>
 
-          {!isMinimized && (
+          {!isMinimized && !visitor && (
+            <form onSubmit={handleVisitorSubmit} className="flex flex-1 flex-col justify-between overflow-y-auto bg-[#f7fbf8] p-5">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 rounded-2xl border border-[#d6e6dc] bg-white p-3.5 shadow-2xs">
+                  <div className="shrink-0 rounded-full bg-[#edf5ef] p-1">
+                    <RobotAvatar size="md" animated />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#153b2a]">Welcome to SJR College for Women!</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[#43534a]">
+                      Please share your details below to start chatting with our AI Assistant.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3 rounded-2xl border border-[#d6e6dc] bg-white p-4 shadow-2xs">
+                  <div>
+                    <label htmlFor="sjr-chat-name" className="block text-xs font-bold text-[#153b2a]">
+                      Full Name <span className="text-[#ff8c00]">*</span>
+                    </label>
+                    <input
+                      id="sjr-chat-name"
+                      type="text"
+                      required
+                      value={visitorName}
+                      onChange={e => setVisitorName(e.target.value)}
+                      placeholder="Enter your name"
+                      maxLength={80}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="sjr-chat-phone" className="block text-xs font-bold text-[#153b2a]">
+                      Phone Number <span className="text-[#ff8c00]">*</span>
+                    </label>
+                    <input
+                      id="sjr-chat-phone"
+                      type="tel"
+                      required
+                      value={visitorPhone}
+                      onChange={e => setVisitorPhone(e.target.value)}
+                      placeholder="Enter 10-digit mobile number"
+                      maxLength={18}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="sjr-chat-email" className="block text-xs font-bold text-[#153b2a]">
+                      Email Address <span className="font-normal text-[#5c6f65]">(Optional)</span>
+                    </label>
+                    <input
+                      id="sjr-chat-email"
+                      type="email"
+                      value={visitorEmail}
+                      onChange={e => setVisitorEmail(e.target.value)}
+                      placeholder="Enter your email (optional)"
+                      maxLength={120}
+                      className="mt-1 w-full rounded-xl border border-[#d6e6dc] bg-[#f7fbf8] px-3 py-2 text-sm text-[#153b2a] placeholder:text-[#6e8277] focus:border-[#177249] focus:bg-white focus:outline-none"
+                    />
+                  </div>
+
+                  {visitorError && (
+                    <p role="alert" className="text-xs font-semibold text-red-600">
+                      {visitorError}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-4 w-full rounded-xl bg-[#177249] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#11422c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#177249] focus-visible:ring-offset-2"
+              >
+                Start Chatting
+              </button>
+            </form>
+          )}
+
+          {!isMinimized && visitor && (
             <>
               {/* Messages Body */}
               <div className="flex-1 space-y-4 overflow-y-auto bg-[#f7fbf8] p-4">
